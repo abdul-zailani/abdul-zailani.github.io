@@ -1,13 +1,29 @@
 ---
 layout: post
-title: "Dosa Fatal di Kubernetes: Mengapa Menyimpan Password di ConfigMap Bikin SRE Merinding"
-date: 2026-08-30 09:00:00 +0700
-categories: [DevOps, Security]
-tags: [Kubernetes, Security, DevSecOps, SRE, ConfigMap, Secrets Management]
-description: "Membongkar bahaya menyimpan password di ConfigMap Kubernetes. Dari risiko plaintext etcd, kebocoran RBAC, hingga panduan migrasi ke External Secrets Operator."
-excerpt: "Menyimpan kredensial di ConfigMap bukan sekadar kelalaian sintaksis, melainkan celah keamanan fatal. Simak bedah risiko, matriks solusi, dan panduan remediasinya."
-reading_time: "⏱️ 6 min read"
-image: "/assets/images/passwords-in-configmaps.png"
+title: >-
+  Dosa Fatal di Kubernetes: Mengapa Menyimpan Password di ConfigMap Bikin SRE
+  Merinding
+date: '2026-08-30 09:00:00 +0700'
+categories:
+  - DevOps
+  - Security
+tags:
+  - Kubernetes
+  - Security
+  - DevSecOps
+  - SRE
+  - ConfigMap
+  - Secrets Management
+description: >-
+  Membongkar bahaya menyimpan password di ConfigMap Kubernetes. Dari risiko
+  plaintext etcd, kebocoran RBAC, hingga panduan migrasi ke External Secrets
+  Operator.
+excerpt: >-
+  Menyimpan kredensial di ConfigMap bukan sekadar kelalaian sintaksis, melainkan
+  celah keamanan fatal. Simak bedah risiko, matriks solusi, dan panduan
+  remediasinya.
+reading_time: 6 min read
+image: /assets/images/passwords-in-configmaps.webp
 mermaid: true
 ---
 

@@ -19,7 +19,7 @@ description: >-
 excerpt: >-
   Error budget adalah kuota kegagalan yang dapat diterima. Pelajari cara
   menghitung, memonitor, dan menegakkannya di produksi dengan SLO 99.5%.
-reading_time: 7 min read
+reading_time: 8 min read
 mermaid: true
 image: /assets/images/error-budget-in-production.webp
 ---

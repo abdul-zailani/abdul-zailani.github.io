@@ -13,7 +13,7 @@ tags:
 description: >-
   Penerapan alur kerja AI tanpa pembenahan proses bisnis internal hanya akan
   mempercepat kekacauan operasional organisasi Anda.
-reading_time: 5 min read
+reading_time: 6 min read
 image: /assets/images/xplore_day_2026_photo_1.webp
 mermaid: true
 ---

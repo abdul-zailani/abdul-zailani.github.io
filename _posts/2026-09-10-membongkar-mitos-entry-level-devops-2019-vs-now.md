@@ -1,13 +1,28 @@
 ---
 layout: post
-title: "Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026"
-date: 2026-09-10 09:00:00 +0700
-categories: [DevOps, Karier]
-tags: [DevOps, SRE, Karier, Kubernetes, MLOps, Platform Engineering, Cloud Native]
-description: "Mengapa lowongan Entry-Level DevOps kini terasa seperti permainan bertahan hidup Squid Game? Simak bedah kualifikasi, inflasi skill, dan panduan navigasi kariernya."
-excerpt: "Tahun 2019 cukup Linux, Git, dan Jenkins. Kini? Multi-cloud, Kubernetes, MLOps, hingga GPU infrastructure. Simak cara talenta baru menembus labirin DevOps modern."
-reading_time: "⏱️ 7 min read"
-image: "/assets/images/entry-level-devops-2019-vs-now.png"
+title: 'Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026'
+date: '2026-09-10 09:00:00 +0700'
+categories:
+  - DevOps
+  - Karier
+tags:
+  - DevOps
+  - SRE
+  - Karier
+  - Kubernetes
+  - MLOps
+  - Platform Engineering
+  - Cloud Native
+description: >-
+  Mengapa lowongan Entry-Level DevOps kini terasa seperti permainan bertahan
+  hidup Squid Game? Simak bedah kualifikasi, inflasi skill, dan panduan navigasi
+  kariernya.
+excerpt: >-
+  Tahun 2019 cukup Linux, Git, dan Jenkins. Kini? Multi-cloud, Kubernetes,
+  MLOps, hingga GPU infrastructure. Simak cara talenta baru menembus labirin
+  DevOps modern.
+reading_time: 7 min read
+image: /assets/images/entry-level-devops-2019-vs-now.webp
 mermaid: true
 ---
 

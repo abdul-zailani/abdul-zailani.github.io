@@ -1,12 +1,31 @@
 ---
 layout: post
-title: "Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD di Era AI"
-date: 2026-12-18 09:00:00 +0700
-categories: [DevSecOps, Security]
-tags: [CI-CD, SupplyChainSecurity, DevSecOps, SRE, Cybersecurity, ZeroTrust, OIDC, AIAgents]
-description: "Mengapa indikator pipeline sukses (hijau) dan bukti SLSA attestation bukan jaminan integritas build environment. Simak bedah risiko supply-chain 2026 dan checklist 30 menit hardening CI/CD."
-excerpt: "Attestation hanya memverifikasi alur build telah berjalan, bukan integritas pipeline itu sendiri. Pelajari 4 pilar pengamanan CI/CD & AI agent untuk tim DevOps & SRE."
-reading_time: "⏱️ 8 min read"
+title: >-
+  Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD di Era
+  AI
+date: '2026-12-18 09:00:00 +0700'
+categories:
+  - DevSecOps
+  - Security
+tags:
+  - CI-CD
+  - SupplyChainSecurity
+  - DevSecOps
+  - SRE
+  - Cybersecurity
+  - ZeroTrust
+  - OIDC
+  - AIAgents
+description: >-
+  Mengapa indikator pipeline sukses (hijau) dan bukti SLSA attestation bukan
+  jaminan integritas build environment. Simak bedah risiko supply-chain 2026 dan
+  checklist 30 menit hardening CI/CD.
+excerpt: >-
+  Attestation hanya memverifikasi alur build telah berjalan, bukan integritas
+  pipeline itu sendiri. Pelajari 4 pilar pengamanan CI/CD & AI agent untuk tim
+  DevOps & SRE.
+reading_time: 7 min read
+image: /assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp
 mermaid: true
 ---
 
