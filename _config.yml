@@ -1,8 +1,31 @@
 title: Abdul Aziz Zailani
-description: Catatan & Opini seputar SRE, DevOps, dan Otomasi Infrastruktur.
+tagline: Senior SRE, DevOps & Cloud Infra Specialist
+description: "Portofolio & Catatan Teknis Abdul Aziz Zailani — Senior Site Reliability Engineer (SRE), DevOps, Cloud Infrastructure (AWS/GCP), Kubernetes, & Platform Engineering."
 url: "https://abdul-zailani.github.io"
+lang: id-ID
 theme: minima
 future: true
+
+# Metadata Penulis & Social Media untuk jekyll-seo-tag & Schema JSON-LD
+author:
+  name: Abdul Aziz Zailani
+  twitter: aazizzailani
+  picture: "https://avatars.githubusercontent.com/u/15291772?v=4"
+
+twitter:
+  username: aazizzailani
+  card: summary_large_image
+
+social:
+  name: Abdul Aziz Zailani
+  links:
+    - https://github.com/abdul-zailani
+    - https://x.com/aazizzailani
+    - https://www.linkedin.com/in/aazizzailani/
+
+# Default Open Graph Image
+image: /assets/images/infra-preview.png
+
 # Konfigurasi sosial media bawaan Minima (opsional, akan tampil di footer)
 twitter_username: aazizzailani
 github_username: abdul-zailani

@@ -7,22 +7,44 @@
     "@type": "Person",
     "@id": "{{ site.url }}/#person",
     "name": "{{ site.title }}",
-    "alternateName": "Aziz",
-    "jobTitle": "Site Reliability Engineer & DevOps Specialist",
+    "alternateName": ["Aziz", "Abdul Aziz Zailani"],
+    "jobTitle": "Senior Site Reliability Engineer & Cloud DevOps Specialist",
     "description": "{{ site.description }}",
     "url": "{{ site.url }}",
     "image": "https://avatars.githubusercontent.com/u/15291772?v=4",
     "sameAs": [
       "https://github.com/{{ site.github_username }}",
-      "https://x.com/{{ site.twitter_username }}"
+      "https://x.com/{{ site.twitter_username }}",
+      "https://www.linkedin.com/in/aazizzailani/"
     ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Jakarta",
+      "addressCountry": "ID"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Lion Parcel"
+    },
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "Universitas Indraprasta PGRI (UNINDRA)"
+    },
+    "knowsLanguage": ["Indonesian", "English"],
     "knowsAbout": [
-      "Site Reliability Engineering",
+      "Site Reliability Engineering (SRE)",
       "DevOps",
+      "Cloud Infrastructure",
       "Kubernetes",
       "AWS Cloud Infrastructure",
-      "CI/CD Automation",
-      "Observability & Monitoring"
+      "Google Cloud Platform (GCP)",
+      "Infrastructure as Code (IaC)",
+      "Terraform",
+      "Ansible",
+      "CI/CD Pipeline Automation",
+      "Platform Engineering",
+      "Observability & Monitoring",
+      "Linux System Administration"
     ]
   }
   {%- elsif page.layout == 'post' -%}
@@ -61,7 +83,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "{{ site.title }} - SRE & DevOps Engineering",
+  "name": "Abdul Aziz Zailani - SRE, DevOps & Cloud Infrastructure",
+  "alternateName": "Abdul Aziz Zailani Portfolio & Engineering Blog",
   "url": "{{ site.url }}/",
   "potentialAction": {
     "@type": "SearchAction",
