@@ -18,7 +18,8 @@
     "audit:a11y": "npx -y pa11y-ci",
     "audit:site": "npx -y unlighthouse --site _site",
     "build": "npm run build:css && npm run optimize:images && npm run optimize:posts && npm run build:seo",
-    "postbuild:site": "npm run build:search && npm run merge:sitemap && npm run minify:html"
+    "postbuild:site": "npm run build:search && npm run merge:sitemap && npm run minify:html",
+    "deploy": "./build-deploy.sh"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.0",
