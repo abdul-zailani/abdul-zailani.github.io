@@ -1,9 +1,6 @@
 name: Lighthouse CI & UI/UX Audit
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
