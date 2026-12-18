@@ -21,7 +21,10 @@ async function generateLlms() {
     // Format permalink Jekyll: /:year/:month/:day/:title/
     const dateMatch = file.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/);
     let url = BASE_URL;
-    if (dateMatch) {
+    if (data.permalink) {
+      url = `${BASE_URL}${data.permalink.startsWith('/') ? '' : '/'}${data.permalink}`;
+      if (!url.endsWith('/')) url += '/';
+    } else if (dateMatch) {
       const [, y, m, d, slug] = dateMatch;
       url = `${BASE_URL}/${y}/${m}/${d}/${slug}/`;
     }

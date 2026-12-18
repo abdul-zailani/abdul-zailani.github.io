@@ -36,8 +36,15 @@ async function optimizePosts() {
       modified = true;
     }
 
-    // 2. Cek image header/frontmatter jika ada versi .webp
-    if (parsed.data.image && typeof parsed.data.image === 'string') {
+    // 2. Cek/set image header/frontmatter jika kosong atau ada versi .webp
+    const dateMatch = file.match(/^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$/);
+    const slug = dateMatch ? dateMatch[4] : file.replace(/\.md$/, '');
+
+    if (!parsed.data.image) {
+      // Auto-assign OG image default jika frontmatter 'image' belum diisi
+      parsed.data.image = `/assets/images/og/${slug}.webp`;
+      modified = true;
+    } else if (typeof parsed.data.image === 'string') {
       const imgPath = parsed.data.image;
       if (imgPath.match(/\.(png|jpg|jpeg)$/i)) {
         const webpPath = imgPath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
