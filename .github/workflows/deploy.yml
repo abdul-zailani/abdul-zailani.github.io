@@ -74,8 +74,8 @@ jobs:
           cd _site
           touch .nojekyll
           git init -b gh-pages
-          git -c credential.helper= config user.name "github-actions[bot]"
-          git -c credential.helper= config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -c credential.helper= config user.name "abdul-zailani-bot"
+          git -c credential.helper= config user.email "noreply@abdul-zailani.github.io"
           git add -A
           git commit -m "deploy: ${GITHUB_SHA} [skip ci]" || echo "No changes to commit"
           git -c credential.helper= push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

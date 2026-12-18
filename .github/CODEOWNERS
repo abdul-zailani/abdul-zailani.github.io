@@ -1,0 +1,5 @@
+# CODEOWNERS file for abdul-zailani.github.io
+# Setting to prevent AI agents from adding Co-Authored-By trailer
+
+# Skip auto-trailer for AI agents
+* @claude
