@@ -7,11 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: true
+  contents: read
 
 jobs:
   build:
@@ -46,11 +42,3 @@ jobs:
 
       - name: Post-build optimizations
         run: npm run postbuild:site
-
-      - name: Deploy to gh-pages branch
-        if: github.ref == 'refs/heads/main'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
-          force_orphan: true
