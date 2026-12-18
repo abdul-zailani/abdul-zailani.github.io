@@ -28,11 +28,13 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
+          ruby-version: '3.2'
+
+      - name: Install Ruby gems
+        run: bundle install
 
       - name: Install Node packages
-        run: npm ci
+        run: npm install
 
       - name: Build site assets & SEO
         run: npm run build
