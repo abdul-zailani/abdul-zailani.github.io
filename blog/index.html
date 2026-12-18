@@ -1,39 +1,70 @@
 ---
 layout: default
-title: Blog
+title: Blog & Engineering Insights
 permalink: /blog/
 ---
 <!-- Main Canvas -->
-<main class="flex-grow py-16 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
-<header class="mb-12">
-<h1 class="font-h1-mobile text-h1-mobile md:font-h1 md:text-h1 text-primary mb-4">Blog &amp; Catatan Teknis</h1>
-<p class="font-body-lg text-body-lg text-text-muted max-w-2xl">Reflections on site reliability, infrastructure architecture, and building resilient systems.</p>
-</header>
-<!-- Blog List -->
-<div class="flex flex-col gap-0 border-t border-border-subtle">
-{% for post in site.posts %}
-<article class="group py-8 border-b border-border-subtle hover:bg-surface-secondary transition-colors duration-200 px-4 -mx-4 rounded">
-<a class="flex flex-col gap-3" href="{{ post.url | relative_url }}">
-<div class="flex items-center gap-3 text-text-muted font-label-sm text-label-sm">
-<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="calendar_today" aria-hidden="true">calendar_today</span> {{ post.date | date: "%b %d, %Y" }}</span>
-<span class="">•</span>
-<span class="">{% if post.reading_time %}{{ post.reading_time }}{% else %}{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min read{% endif %}</span>
-{% if post.featured %}
-<span class="">•</span>
-<span class="text-green-600 font-semibold">Featured</span>
-{% endif %}
-</div>
-<h2 class="font-h3 text-h3 text-primary group-hover:text-secondary transition-colors duration-200">{{ post.title }}</h2>
-<p class="font-body-md text-body-md text-text-muted">
-{% if post.description %}
-{{ post.description }}
-{% else %}
-{{ post.excerpt | strip_html | truncatewords: 30 }}
-{% endif %}
-</p>
-</a>
-</article>
-{% endfor %}
-</div>
+<main class="flex-grow py-12 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
+  <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold mb-3">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">edit_note</span>
+        <span>SRE Architecture &amp; Platform Notes</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 mb-3">
+        Blog &amp; Catatan Teknis
+      </h1>
+      <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+        Deep dives into site reliability engineering, production architecture, database migrations, and cloud platform infrastructure.
+      </p>
+    </div>
+
+    <button onclick="document.getElementById('search-open-button')?.click()" class="btn-secondary w-fit">
+      <span class="material-symbols-outlined text-lg text-blue-600 dark:text-blue-400">search</span>
+      <span>Search Posts</span>
+    </button>
+  </header>
+
+  <!-- Blog Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+    {% for post in site.posts %}
+    <article class="card-modern card-glow-border flex flex-col justify-between">
+      <a class="flex flex-col gap-3 group" href="{{ post.url | relative_url }}">
+        <div class="flex items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px] text-blue-600 dark:text-blue-400" aria-hidden="true">calendar_today</span>
+              {{ post.date | date: "%b %d, %Y" }}
+            </span>
+            <span>•</span>
+            <span>{% if post.reading_time %}{{ post.reading_time }}{% else %}{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min read{% endif %}</span>
+          </div>
+
+          {% if post.featured %}
+          <span class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Featured</span>
+          {% endif %}
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+          {{ post.title }}
+        </h2>
+
+        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+          {% if post.description %}
+            {{ post.description }}
+          {% else %}
+            {{ post.excerpt | strip_html | truncatewords: 28 }}
+          {% endif %}
+        </p>
+      </a>
+
+      <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+        <a href="{{ post.url | relative_url }}" class="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+          Read Full Article
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
 </main>
-<!-- Footer handled by layout default -->

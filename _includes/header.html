@@ -1,59 +1,62 @@
-<header class="sticky top-0 left-0 w-full z-50 bg-surface-primary/90 dark:bg-[#1E293B]/90 backdrop-blur-md border-b border-border-subtle dark:border-[#475569] shadow-sm transition-all duration-200">
+<header class="sticky top-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-all duration-300">
   <div class="max-w-[1200px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-    <!-- Brand Name (Aligned with Left Column) -->
+    <!-- Brand Logo / Name -->
     <div class="flex items-center">
-      <a class="text-xl md:text-2xl font-bold tracking-tight text-primary dark:text-[#F8FAFC] hover:text-secondary dark:hover:text-[#60A5FA] transition-colors duration-200" href="/">
-        Abdul Aziz Zailani
+      <a class="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200 flex items-center gap-2 group" href="/">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-400 group-hover:scale-125 transition-transform duration-300"></span>
+        <span class="text-gradient font-bold">Abdul Aziz Zailani</span>
       </a>
     </div>
-    
-    <!-- Desktop Navigation (Aligned with Right Column) -->
-    <nav class="hidden md:flex items-center gap-6 lg:gap-8">
-      <a class="text-[0.95rem] font-semibold {% if page.url == '/' or page.url == '/index.html' %}text-secondary dark:text-[#60A5FA] border-b-2 border-secondary dark:border-[#60A5FA]{% else %}text-on-surface dark:text-[#CBD5E1] hover:text-secondary dark:hover:text-[#60A5FA]{% endif %} pb-1 transition-colors duration-200" href="/">About</a>
-      <a class="text-[0.95rem] font-semibold {% if page.url contains '/projects/' %}text-secondary dark:text-[#60A5FA] border-b-2 border-secondary dark:border-[#60A5FA]{% else %}text-on-surface dark:text-[#CBD5E1] hover:text-secondary dark:hover:text-[#60A5FA]{% endif %} pb-1 transition-colors duration-200" href="/projects/">Projects</a>
-      <a class="text-[0.95rem] font-semibold {% if page.url contains '/blog/' %}text-secondary dark:text-[#60A5FA] border-b-2 border-secondary dark:border-[#60A5FA]{% else %}text-on-surface dark:text-[#CBD5E1] hover:text-secondary dark:hover:text-[#60A5FA]{% endif %} pb-1 transition-colors duration-200" href="/blog/">Blog</a>
-      <a class="text-[0.95rem] font-semibold {% if page.url contains '/terminal/' %}text-secondary dark:text-[#60A5FA] border-b-2 border-secondary dark:border-[#60A5FA]{% else %}text-on-surface dark:text-[#CBD5E1] hover:text-secondary dark:hover:text-[#60A5FA]{% endif %} pb-1 transition-colors duration-200" href="/terminal/">Terminal CV</a>
-      
-      <!-- Search Button (Desktop) -->
-      <button id="search-open-button" class="flex items-center gap-2 px-3 py-1.5 text-xs text-text-muted hover:text-primary dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] bg-surface-secondary dark:bg-[#334155] border border-border-subtle dark:border-[#475569] rounded-lg transition-colors duration-200" aria-label="Search posts (Cmd+K)">
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url == '/' or page.url == '/index.html' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/">About</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/projects/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/projects/">Projects</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/blog/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/blog/">Blog</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/terminal/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/terminal/">Terminal CV</a>
+
+      <div class="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+
+      <!-- Search Trigger Button -->
+      <button id="search-open-button" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 bg-slate-100/90 dark:bg-slate-900/90 hover:bg-slate-200/80 dark:hover:bg-slate-800/80 border border-slate-200/80 dark:border-slate-800/80 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Search posts (Cmd+K)">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
         <span>Search</span>
-        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-surface-primary dark:bg-[#1E293B] border border-border-subtle dark:border-[#475569] rounded shadow-xs">⌘K</kbd>
+        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded shadow-2xs text-slate-500 dark:text-slate-400">⌘K</kbd>
       </button>
     </nav>
-    
+
     <!-- Mobile Navigation Actions -->
     <div class="flex items-center gap-2 md:hidden">
-      <button id="mobile-search-open-button" class="text-primary dark:text-[#F8FAFC] hover:text-secondary p-2 focus:outline-none rounded-lg" aria-label="Search">
+      <button id="mobile-search-open-button" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 p-2 focus:outline-none rounded-xl" aria-label="Search">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
       </button>
-      <button id="mobile-menu-button" class="text-primary dark:text-[#F8FAFC] hover:text-secondary p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-lg" aria-label="Toggle Menu" aria-expanded="false">
+      <button id="mobile-menu-button" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl" aria-label="Toggle Menu" aria-expanded="false">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-border-subtle dark:border-[#475569] bg-surface-primary dark:bg-[#1E293B] px-4 py-4 space-y-3">
-    <a class="block text-base font-semibold {% if page.url == '/' or page.url == '/index.html' %}text-secondary dark:text-[#60A5FA]{% else %}text-on-surface-variant dark:text-[#CBD5E1]{% endif %}" href="/">About</a>
-    <a class="block text-base font-semibold {% if page.url contains '/projects/' %}text-secondary dark:text-[#60A5FA]{% else %}text-on-surface-variant dark:text-[#CBD5E1]{% endif %}" href="/projects/">Projects</a>
-    <a class="block text-base font-semibold {% if page.url contains '/blog/' %}text-secondary dark:text-[#60A5FA]{% else %}text-on-surface-variant dark:text-[#CBD5E1]{% endif %}" href="/blog/">Blog</a>
-    <a class="block text-base font-semibold {% if page.url contains '/terminal/' %}text-secondary dark:text-[#60A5FA]{% else %}text-on-surface-variant dark:text-[#CBD5E1]{% endif %}" href="/terminal/">Terminal CV</a>
+  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-4 space-y-2 animate-fade-in-down">
+    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url == '/' or page.url == '/index.html' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/">About</a>
+    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url contains '/projects/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
+    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url contains '/blog/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
+    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url contains '/terminal/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/terminal/">Terminal CV</a>
   </div>
 
   <!-- Search Modal Overlay -->
-  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4">
-    <div id="search-modal-card" class="bg-surface-primary dark:bg-[#1E293B] border border-border-subtle dark:border-[#475569] rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-border-subtle dark:border-[#475569]">
-        <div class="flex items-center gap-2 text-primary dark:text-[#F8FAFC] font-semibold text-sm">
-          <span class="material-symbols-outlined text-[20px]">search</span>
+  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4 transition-opacity duration-300">
+    <div id="search-modal-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden animate-scale-in">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5 text-slate-900 dark:text-slate-100 font-semibold text-sm">
+          <span class="material-symbols-outlined text-[20px] text-blue-600 dark:text-blue-400">search</span>
           <span>Search Articles & Content</span>
         </div>
-        <button id="search-close-button" class="text-text-muted hover:text-primary dark:hover:text-[#F8FAFC] p-1 rounded-lg hover:bg-surface-secondary dark:hover:bg-[#334155] transition-colors" aria-label="Close search">
+        <button id="search-close-button" class="text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close search">
           <span class="material-symbols-outlined text-[20px]">close</span>
         </button>
       </div>
-      <div class="p-4 overflow-y-auto max-h-[calc(80vh-60px)]">
+      <div class="p-5 overflow-y-auto max-h-[calc(80vh-65px)]">
         <div id="pagefind-search-container"></div>
       </div>
     </div>
@@ -86,7 +89,7 @@
       function initPagefind() {
         if (pagefindInitialized) return;
         pagefindInitialized = true;
-        
+
         // Lazy load Pagefind UI script
         const script = document.createElement('script');
         script.src = "{{ '/pagefind/pagefind-ui.js' | relative_url }}";

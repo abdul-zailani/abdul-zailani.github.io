@@ -43,6 +43,8 @@ module.exports = {
         md: "0.375rem",
         lg: "0.5rem",
         xl: "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.5rem",
         full: "9999px"
       },
       maxWidth: {
@@ -61,6 +63,7 @@ module.exports = {
         "margin-mobile": "16px"
       },
       fontFamily: {
+        sans: ["Geist", "system-ui", "sans-serif"],
         "body-lg": ["Geist", "sans-serif"],
         mono: ["Geist Mono", "Geist", "monospace"],
         h3: ["Geist", "sans-serif"],
@@ -81,6 +84,52 @@ module.exports = {
         "h1-mobile": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
         h1: ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
         "label-md": ["14px", { lineHeight: "1.2", fontWeight: "500" }]
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' }
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        fadeInDown: {
+          '0%': { opacity: '0', transform: 'translateY(-12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        scaleIn: {
+          '0%': { opacity: '0', transform: 'scale(0.96)' },
+          '100%': { opacity: '1', transform: 'scale(1)' }
+        },
+        pulseGlow: {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.6', transform: 'scale(1.08)' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' }
+        },
+        gradientFlow: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' }
+        }
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out forwards',
+        'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in-down': 'fadeInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'scale-in': 'scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+        'float': 'float 4s ease-in-out infinite',
+        'gradient-flow': 'gradientFlow 8s ease infinite'
+      },
+      boxShadow: {
+        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.05)',
+        'glass-hover': '0 20px 40px -15px rgba(37, 99, 235, 0.15)',
+        'glow-sm': '0 0 15px -3px rgba(37, 99, 235, 0.3)',
+        'glow-md': '0 0 25px -5px rgba(37, 99, 235, 0.4)'
       }
     }
   },

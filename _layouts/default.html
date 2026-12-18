@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang | default: "en" }}" class="scroll-smooth">
   {%- include head.html -%}
-  <body class="antialiased min-h-screen flex flex-col pt-16 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 transition-colors duration-200">
+  <body class="antialiased min-h-screen flex flex-col pt-16 bg-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
     {%- include header.html -%}
     <div class="flex-1 flex flex-col w-full">
       {{ content }}
     </div>
     {%- include footer.html -%}
+
+    <!-- Scroll Reveal Animation Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+          observer.observe(el);
+        });
+      });
+    </script>
   </body>
 </html>

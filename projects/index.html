@@ -1,77 +1,105 @@
 ---
 layout: default
-title: Projects
+title: Projects & Engineering Showcase
 permalink: /projects/
 ---
 <!-- Main Canvas -->
-<main class="flex-grow py-16 px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
-<!-- Header Section -->
-<section class="mb-12">
-<h1 class="font-h1-mobile md:font-h1 text-h1-mobile md:text-h1 text-primary mb-4">Projects &amp; Engineering Showcase</h1>
-<p class="font-body-lg text-body-lg text-text-muted max-w-2xl">A collection of production-grade infrastructure tools and software engineering projects.</p>
-</section>
-<!-- Projects Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Project Card 1: Plafon -->
-<article class="bg-surface-primary border border-border-subtle rounded-lg overflow-hidden flex flex-col hover:border-outline-variant transition-colors group">
-<div class="w-full aspect-[1.79] overflow-hidden bg-surface-container-low border-b border-border-subtle p-3">
-<img alt="Plafon Kubernetes and Observability SRE Dashboard interface" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 rounded" src="{{ '/assets/images/plafon-preview.png' | relative_url }}" loading="lazy">
-</div>
-<div class="p-6 flex flex-col flex-grow">
-<h2 class="font-h3 text-h3 text-primary mb-2">Plafon</h2>
-<p class="font-body-md text-body-md text-text-muted mb-6 flex-grow">A professional Kubernetes and Observability dashboard featuring complex metrics graphs, RBAC matrix tables, and database audit logs.</p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Go</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Next.js 16</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">AWS Cognito</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">PostgreSQL</span>
-</div>
-<div class="flex gap-3">
-<a href="{{ '/projects/plafon/' | relative_url }}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Live Demo</a>
-<a href="{{ '/2026/08/21/modern-identity-and-auth-handbook/' | relative_url }}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Case Study</a>
-</div>
-</div>
-</article>
-<!-- Project Card 2: Resume-as-Code -->
-<article class="bg-surface-primary border border-border-subtle rounded-lg overflow-hidden flex flex-col hover:border-outline-variant transition-colors group">
-<div class="w-full aspect-[1.79] overflow-hidden bg-surface-container-low border-b border-border-subtle">
-<img alt="Resume-as-Code interactive JSON editor and resume preview interface" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" src="{{ '/assets/images/resume-preview.png' | relative_url }}" loading="lazy">
-</div>
-<div class="p-6 flex flex-col flex-grow">
-<h2 class="font-h3 text-h3 text-primary mb-2">Resume-as-Code</h2>
-<p class="font-body-md text-body-md text-text-muted mb-6 flex-grow">A modern web application featuring a split-view interface with a JSON code editor and a beautifully formatted PDF resume preview.</p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">React</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Tailwind</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">JSON</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">TypeScript</span>
-</div>
-<div class="flex gap-3">
-<a href="https://abdul-zailani.github.io/resume-as-code/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Live Demo</a>
-<a href="https://github.com/abdul-zailani/resume-as-code" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Source Code</a>
-</div>
-</div>
-</article>
-<!-- Project Card 3: aws-context-switcher -->
-<article class="bg-surface-primary border border-border-subtle rounded-lg overflow-hidden flex flex-col hover:border-outline-variant transition-colors group">
-<div class="w-full aspect-[1.79] overflow-hidden bg-surface-container-low border-b border-border-subtle p-3">
-<img alt="aws-context-switcher Rust CLI terminal interface" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500 rounded" src="{{ '/assets/images/aws-context-switcher-preview.png' | relative_url }}" loading="lazy">
-</div>
-<div class="p-6 flex flex-col flex-grow">
-<h2 class="font-h3 text-h3 text-primary mb-2">aws-context-switcher</h2>
-<p class="font-body-md text-body-md text-text-muted mb-6 flex-grow">A blazing-fast interactive CLI tool in Rust to switch AWS profiles, Kubernetes (kubectl) contexts, and regions in a single command with auto-discovery and automatic SSO login.</p>
-<div class="flex flex-wrap gap-2 mb-6">
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Rust</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">AWS CLI</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Kubernetes</span>
-<span class="bg-surface-secondary px-2.5 py-1 rounded font-label-sm text-label-sm text-on-surface">Crates.io</span>
-</div>
-<div class="flex gap-3">
-<a href="https://crates.io/crates/aws-context-switcher" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Crates.io</a>
-<a href="https://github.com/abdul-zailani/aws-context-switcher" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex justify-center items-center border border-border-subtle bg-transparent hover:bg-surface-secondary text-primary font-label-md text-label-md py-2 px-3 rounded text-center transition-colors focus-visible:ring-2 focus-visible:ring-secondary">Source Code</a>
-</div>
-</div>
-</article>
-</div>
+<main class="flex-grow py-12 px-4 md:px-8 w-full max-w-[1200px] mx-auto">
+  <!-- Header Section -->
+  <section class="mb-10 reveal-on-scroll">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold mb-3">
+      <span class="material-symbols-outlined text-sm" aria-hidden="true">deployed_code</span>
+      <span>Engineering Portfolio</span>
+    </div>
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 mb-3">
+      Projects &amp; Engineering Showcase
+    </h1>
+    <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+      A curated collection of production-grade infrastructure automation tools, control planes, and software engineering systems.
+    </p>
+  </section>
+
+  <!-- Projects Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal-on-scroll">
+    <!-- Project Card 1: Plafon -->
+    <article class="card-modern card-glow-border !p-0 flex flex-col h-full">
+      <div class="w-full aspect-[1.79] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80 p-3">
+        <img alt="Plafon Kubernetes and Observability SRE Dashboard interface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl" src="{{ '/assets/images/plafon-preview.png' | relative_url }}" loading="lazy">
+      </div>
+      <div class="p-6 flex flex-col flex-grow justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Control Plane</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">Plafon</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">A professional Kubernetes and Observability dashboard featuring complex metrics graphs, RBAC matrix tables, and database audit logs.</p>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="badge-tech">Go</span>
+            <span class="badge-tech">Next.js 16</span>
+            <span class="badge-tech">AWS Cognito</span>
+            <span class="badge-tech">PostgreSQL</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="{{ '/projects/plafon/' | relative_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 text-xs">Live Demo</a>
+            <a href="{{ '/2026/08/21/modern-identity-and-auth-handbook/' | relative_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost flex-1 text-xs border border-slate-200 dark:border-slate-700">Case Study</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project Card 2: Resume-as-Code -->
+    <article class="card-modern card-glow-border !p-0 flex flex-col h-full">
+      <div class="w-full aspect-[1.79] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80 p-3">
+        <img alt="Resume-as-Code interactive JSON editor and resume preview interface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl" src="{{ '/assets/images/resume-preview.png' | relative_url }}" loading="lazy">
+      </div>
+      <div class="p-6 flex flex-col flex-grow justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Developer Tooling</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">Resume-as-Code</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">A modern web application featuring a split-view interface with a JSON code editor and a beautifully formatted PDF resume preview.</p>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="badge-tech">React</span>
+            <span class="badge-tech">Tailwind</span>
+            <span class="badge-tech">JSON</span>
+            <span class="badge-tech">TypeScript</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://abdul-zailani.github.io/resume-as-code/" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 text-xs">Live Demo</a>
+            <a href="https://github.com/abdul-zailani/resume-as-code" target="_blank" rel="noopener noreferrer" class="btn-ghost flex-1 text-xs border border-slate-200 dark:border-slate-700">Source Code</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project Card 3: aws-context-switcher -->
+    <article class="card-modern card-glow-border !p-0 flex flex-col h-full">
+      <div class="w-full aspect-[1.79] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80 p-3">
+        <img alt="aws-context-switcher Rust CLI terminal interface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl" src="{{ '/assets/images/aws-context-switcher-preview.png' | relative_url }}" loading="lazy">
+      </div>
+      <div class="p-6 flex flex-col flex-grow justify-between">
+        <div>
+          <span class="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Systems &amp; CLI</span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">aws-context-switcher</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">A blazing-fast interactive CLI tool in Rust to switch AWS profiles, Kubernetes (kubectl) contexts, and regions in a single command with auto-discovery and automatic SSO login.</p>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-6">
+            <span class="badge-tech">Rust</span>
+            <span class="badge-tech">AWS CLI</span>
+            <span class="badge-tech">Kubernetes</span>
+            <span class="badge-tech">Crates.io</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="https://crates.io/crates/aws-context-switcher" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 text-xs">Crates.io</a>
+            <a href="https://github.com/abdul-zailani/aws-context-switcher" target="_blank" rel="noopener noreferrer" class="btn-ghost flex-1 text-xs border border-slate-200 dark:border-slate-700">Source Code</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
 </main>
-<!-- Footer handled by layout default -->
