@@ -16,7 +16,7 @@ description: >-
 reading_time: 6 min read
 image: /assets/images/xplore_day_2026_photo_1.webp
 mermaid: true
-last_modified_at: '2026-12-18'
+last_modified_at: '2026-12-19'
 ---
 
 ### Menanti Dampak Nyata Setelah Pesta Peluncuran

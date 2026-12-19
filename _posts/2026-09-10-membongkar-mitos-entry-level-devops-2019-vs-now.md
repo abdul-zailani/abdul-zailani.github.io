@@ -24,7 +24,7 @@ excerpt: >-
 reading_time: 7 min read
 image: /assets/images/entry-level-devops-2019-vs-now.webp
 mermaid: true
-last_modified_at: '2026-12-18'
+last_modified_at: '2026-12-19'
 ---
 
 Pernahkah Anda membuka portal lowongan kerja dan menemukan judul: *"Entry-Level DevOps Engineer — Syarat: Minimal 5 tahun pengalaman produksi"*?

@@ -197,11 +197,3 @@ Dengan mengembalikan praktik dasar ke standar *Zero Trust*, kita dapat memastika
 * [CISA Advisory — Supply Chain & CI/CD Hardening Guidance](https://www.cisa.gov/resources-tools/all-resources/alerts-advisories)
 * [SLSA Framework (Supply-chain Levels for Software Artifacts) Specifications](https://slsa.dev)
 * [GitHub Docs — About security hardening for GitHub Actions (OIDC & SHA Pinning)](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions)
-
----
-
-## 📝 Tentang Penulis
-
-Abdul Zailani adalah seorang **SRE & Platform Engineer** yang berfokus pada keamanan *platform engineering*, otomatisasi CI/CD, dan keandalan sistem terdistribusi. Artikel ini ditulis berdasarkan praktik dan riset langsung dari lanskap DevSecOps modern 2026.
-
-**Terakhir diperbarui:** 18 Desember 2026 — Menambahkan checklist OIDC dan validasi teknis 100%.

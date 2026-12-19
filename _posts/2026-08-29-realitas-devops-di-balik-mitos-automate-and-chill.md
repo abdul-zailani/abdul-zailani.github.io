@@ -25,7 +25,7 @@ excerpt: >-
 reading_time: 8 min read
 image: /assets/images/real-devops-job-vs-myth.webp
 mermaid: true
-last_modified_at: '2026-08-30'
+last_modified_at: '2026-12-19'
 ---
 
 Dulu saya sempat mempercayai janji manis materi promosi di internet: tulis skrip Terraform, pasang pipeline CI/CD, nyalakan kluster Kubernetes, lalu nikmati kopi hangat sembari menunggu gaji masuk. Istilah populernya: *automate and chill*. 
