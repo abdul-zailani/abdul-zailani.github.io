@@ -1,6 +1,6 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-19T06:08:42.852Z
+Generated At: 2026-12-19T06:18:43.943Z
 
 ---
 
@@ -17,8 +17,8 @@ Membongkar ketidakrealistisan kualifikasi lowongan kerja DevOps Engineer modern 
 <div class="my-8 text-center">
   <img
     src="{{ '/assets/images/devops-team-for-5-companies.webp' | relative_url }}"
-    width="800"
-    height="1000"
+    width="720"
+    height="907"
     loading="eager"
     fetchpriority="high"
     decoding="async"

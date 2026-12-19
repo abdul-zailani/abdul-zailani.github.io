@@ -28,8 +28,8 @@ last_modified_at: '2026-12-19'
 <div class="my-8 text-center">
   <img
     src="{{ '/assets/images/devops-team-for-5-companies.webp' | relative_url }}"
-    width="800"
-    height="1000"
+    width="720"
+    height="907"
     loading="eager"
     fetchpriority="high"
     decoding="async"
