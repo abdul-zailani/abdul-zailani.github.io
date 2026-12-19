@@ -9,6 +9,8 @@ future: true
 # Metadata Penulis & Social Media untuk jekyll-seo-tag & Schema JSON-LD
 author:
   name: Abdul Aziz Zailani
+  role: Senior Site Reliability Engineer (SRE) & DevOps
+  bio: Site Reliability Engineer yang berfokus pada Kubernetes, Otomasi CI/CD, Cloud Infrastructure (AWS/GCP), dan Observability.
   twitter: aazizzailani
   picture: "https://avatars.githubusercontent.com/u/15291772?v=4"
 

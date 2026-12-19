@@ -27,6 +27,7 @@ excerpt: >-
 reading_time: 10 min read
 image: /assets/images/jenkins-shared-library-anti-pattern.webp
 mermaid: true
+last_modified_at: '2026-12-18'
 ---
 
 Bayangkan tim rekayasa perangkat lunak Anda mengelola lebih dari 200 repositori *microservices*. Setiap kali ada pembaruan standar keamanan atau perbaikan parameter lingkungan di sistem CI/CD, tim Platform Engineering atau SRE harus memodifikasi 200 berkas pipeline satu per satu secara manual.

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
 
@@ -62,10 +63,21 @@ async function optimizePosts() {
       }
     }
 
+    // 3. Sync last_modified_at from Git commit history automatically
+    try {
+      const gitDate = execSync(`git log -1 --format="%cs" -- "${filePath}"`, { encoding: 'utf8' }).trim();
+      if (gitDate && parsed.data.last_modified_at !== gitDate) {
+        parsed.data.last_modified_at = gitDate;
+        modified = true;
+      }
+    } catch {
+      // Ignore git errors if file is untracked
+    }
+
     if (modified) {
       const newFileContent = matter.stringify(parsed.content, parsed.data);
       await fs.writeFile(filePath, newFileContent, 'utf8');
-      console.log(`  ✓ [Updated] ${file} (reading_time: ${newReadingTime}, image: ${parsed.data.image || '-'})`);
+      console.log(`  ✓ [Updated] ${file} (reading_time: ${newReadingTime}, last_modified_at: ${parsed.data.last_modified_at || '-'})`);
       updatedCount++;
     }
   }

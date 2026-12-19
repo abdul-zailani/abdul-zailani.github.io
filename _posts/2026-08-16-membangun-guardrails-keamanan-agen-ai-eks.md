@@ -17,6 +17,7 @@ description: >-
 reading_time: 5 min read
 image: /assets/images/og/membangun-guardrails-keamanan-agen-ai-eks.webp
 mermaid: true
+last_modified_at: '2026-12-19'
 ---
 
 <div class="my-8 text-center">

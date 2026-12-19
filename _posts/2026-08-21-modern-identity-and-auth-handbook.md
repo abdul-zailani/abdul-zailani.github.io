@@ -23,6 +23,7 @@ description: >-
 reading_time: 11 min read
 image: /assets/images/infra-preview.webp
 mermaid: true
+last_modified_at: '2026-12-19'
 ---
 
 <div class="my-8 text-center">

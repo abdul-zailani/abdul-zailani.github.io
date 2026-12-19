@@ -35,12 +35,18 @@ layout: default
         <div class="post-meta flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
           {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
           {%- assign pdate = page.date | date_to_xmlschema -%}
-          <time class="dt-published" datetime="{{ pdate }}" itemprop="datePublished">
-            📅 {{ pdate | date: date_format }}
+          <time class="dt-published" datetime="{{ pdate }}" itemprop="datePublished" title="Tanggal Diterbitkan">
+            📅 Diterbitkan: {{ pdate | date: date_format }}
           </time>
+          {%- if page.last_modified_at -%}
+            <span class="bullet-divider text-slate-400" aria-hidden="true" role="presentation">•</span>
+            <time class="dt-modified" datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified" title="Terakhir Diperbarui">
+              🔄 Diperbarui: {{ page.last_modified_at | date: date_format }}
+            </time>
+          {%- endif -%}
           {%- if page.reading_time -%}
             <span class="bullet-divider text-slate-400" aria-hidden="true" role="presentation">•</span>
-            <span class="reading-time">{{ page.reading_time }}</span>
+            <span class="reading-time">⏱️ {{ page.reading_time }}</span>
           {%- endif -%}
         </div>
       </header>
@@ -510,14 +516,8 @@ layout: default
         });
       </script>
 
-      <!-- Author Profile Card at bottom of article -->
-      <div class="author-card author-profile-box mt-12 p-6 rounded-lg bg-surface-secondary border border-border-subtle flex items-center gap-5">
-        <div class="profile-avatar w-16 h-16 rounded-full bg-cover border border-border-subtle flex-shrink-0" style="background-image: url('https://avatars.githubusercontent.com/u/15291772?v=4');"></div>
-        <div>
-          <p class="profile-name font-bold text-primary text-sm mb-1">Abdul Aziz Zailani</p>
-          <p class="profile-bio text-xs text-text-muted leading-relaxed">Site Reliability Engineer interested in Kubernetes, Automation, Cloud Infrastructure, and Observability.</p>
-        </div>
-      </div>
+      <!-- Author Profile Card at bottom of article (Reusable Component) -->
+      {% include author-card.html %}
 
       <!-- Custom Giscus Comment System with IntersectionObserver -->
       <div id="comments-container" class="comments-section mt-12 border-t border-border-subtle pt-8">

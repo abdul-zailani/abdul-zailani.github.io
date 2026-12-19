@@ -27,6 +27,7 @@ excerpt: >-
 reading_time: 7 min read
 image: /assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp
 mermaid: true
+last_modified_at: '2026-12-19'
 ---
 
 <div class="my-8 text-center">

@@ -25,6 +25,7 @@ excerpt: >-
 reading_time: 6 min read
 image: /assets/images/passwords-in-configmaps.webp
 mermaid: true
+last_modified_at: '2026-12-18'
 ---
 
 Di lingkungan *staging*, semuanya berawal dari niat sederhana: "Biar cepat, masukkan koneksi database ke ConfigMap dulu." Beberapa minggu kemudian, konfigurasi darurat tersebut tanpa sengaja lolos ke repositori utama dan meluncur mulus ke kluster produksi. 
