@@ -5,8 +5,10 @@ echo "🚀 Starting full build & deploy process locally..."
 
 # 1. Install dependencies
 echo "📦 Checking dependencies..."
-npm install
-bundle install
+if [ ! -d "node_modules" ]; then
+  npm ci || npm install
+fi
+bundle check || bundle install
 
 # 2. Run build pipeline
 echo "🎨 Building Tailwind CSS..."
