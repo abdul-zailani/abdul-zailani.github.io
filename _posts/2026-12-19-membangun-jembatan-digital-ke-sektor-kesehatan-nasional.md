@@ -25,6 +25,21 @@ excerpt: >-
 reading_time: 4 min read
 image: /assets/images/og/membangun-jembatan-digital-ke-sektor-kesehatan-nasional.webp
 last_modified_at: '2026-12-19'
+
+---
+
+<div class="my-8 text-center">
+  <img
+    src="{{ '/assets/images/og/membangun-jembatan-digital-ke-sektor-kesehatan-nasional.webp' | relative_url }}"
+    width="800"
+    height="420"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    alt="Ilustrasi infrastruktur digital yang menghubungkan berbagai fasyankes di seluruh Indonesia"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
 ---
 
 <div class="my-8 text-center">
