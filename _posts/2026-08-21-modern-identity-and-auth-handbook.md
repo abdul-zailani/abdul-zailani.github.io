@@ -25,6 +25,19 @@ image: /assets/images/infra-preview.webp
 mermaid: true
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/infra-preview.webp' | relative_url }}" 
+    width="800" 
+    height="450" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Modern Identity and Authentication Infrastructure"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 Autentikasi dan Single Sign-On (SSO) merupakan komponen infrastruktur krusial yang berdampak langsung pada ketersediaan sistem (availability) dan postur keamanan organisasi. Kegagalan pada sistem autentikasi bertindak sebagai titik kegagalan tunggal (single point of failure) yang dapat melumpuhkan seluruh layanan mikro, sekaligus menjadi target utama serangan kebocoran kredensial dan eksploitasi token.
 
 Buku panduan (handbook) ini disusun khusus untuk **Site Reliability Engineering (SRE), DevOps, dan Security Engineers**. Fokus pembahasan meliputi perbandingan pola deployment, analisis kerentanan sistemik infrastruktur autentikasi internal, arsitektur backend-for-frontend (BFF) proxy, panduan penanganan insiden produksi (incident runbook), serta strategi migrasi basis data identitas tanpa downtime.

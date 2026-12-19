@@ -19,6 +19,19 @@ image: /assets/images/ai-superpower-junior.webp
 mermaid: true
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/ai-superpower-junior.webp' | relative_url }}" 
+    width="800" 
+    height="500" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Junior Engineer Superpower di Era AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Pergeseran Standar di Titik Masuk Industri Perangkat Lunak
 
 Pasar kerja rekayasa perangkat lunak telah bertransformasi secara fundamental. Peran tradisional *junior developer* yang hanya bertugas menulis kode *boilerplate*, membuat dokumen manual, atau menghafal sintaks API kini semakin tergerus oleh kehadiran asisten kecerdasan buatan (*AI code assistants*).

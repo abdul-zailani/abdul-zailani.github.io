@@ -18,6 +18,19 @@ image: /assets/images/thinking-vs-understanding.webp
 mermaid: true
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/thinking-vs-understanding.webp' | relative_url }}" 
+    width="800" 
+    height="500" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Outsource Thinking vs Deep Understanding di Era AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Ilusi Produktivitas Instan
 
 Di era *generative AI*, menghasilkan 50 baris kode atau konfigurasi Kubernetes hanya butuh waktu 5 detik. Salin perintah kesalahan (*error message*), tempel ke *chatbot*, dan salin balik solusinya ke editor kode.

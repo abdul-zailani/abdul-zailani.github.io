@@ -19,6 +19,19 @@ image: /assets/images/og/mendesain-alur-kerja-agentic-ai.webp
 mermaid: true
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/mendesain-alur-kerja-agentic-ai.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Mendesain Alur Kerja Agentic AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Dilema Delegasi Kontrol pada Agen AI
 
 Sebagai *Site Reliability Engineer (SRE)* yang mengelola klaster produksi, kita selalu menghadapi dilema klasik otomatisasi: **kita ingin memangkas waktu pemulihan insiden (*MTTR*), tetapi kita takut kehilangan kendali sistem**.

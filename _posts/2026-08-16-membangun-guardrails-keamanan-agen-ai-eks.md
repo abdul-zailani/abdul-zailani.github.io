@@ -14,10 +14,23 @@ tags:
 description: >-
   Panduan membangun guardrails keamanan Agen AI pada klaster Amazon EKS untuk
   membatasi hak akses sistem otonom secara terprogram.
-reading_time: 4 min read
+reading_time: 5 min read
 image: /assets/images/og/membangun-guardrails-keamanan-agen-ai-eks.webp
 mermaid: true
 ---
+
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/membangun-guardrails-keamanan-agen-ai-eks.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Guardrails Keamanan Agen AI di Kubernetes EKS"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
 
 ### Menghadapi Risiko Akses Otonom Agen AI
 

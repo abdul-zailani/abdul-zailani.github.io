@@ -1,6 +1,6 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-19T00:13:54.845Z
+Generated At: 2026-12-19T00:35:56.053Z
 
 ---
 
@@ -14,6 +14,19 @@ Tags: CI-CD, SupplyChainSecurity, DevSecOps, SRE, Cybersecurity, ZeroTrust, OIDC
 Mengapa indikator pipeline sukses (hijau) dan bukti SLSA attestation bukan jaminan integritas build environment. Simak bedah risiko supply-chain 2026 dan checklist 30 menit hardening CI/CD.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Pipeline Hijau Bukan Pipeline Aman Keamanan CI/CD"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 Setiap praktisi DevOps dan SRE pasti merasa lega ketika melihat deretan centang hijau di dasbor CI/CD. Indikator tersebut menandakan bahwa seluruh tahapan pengujian lolos, artefak berhasil dikompilasi, dan aplikasi siap meluncur ke lingkungan produksi.
 
 Namun, memasuki lanskap infrastruktur modern tahun 2026, muncul satu kenyataan pahit yang harus dihadapi oleh tim *platform engineering*: **pipeline yang sukses ("hijau") tidak lagi otomatis berarti pipeline yang aman.**
@@ -1403,6 +1416,19 @@ Tags: handbook, sre, authentication, security, aws-cognito, bff, identity-fabric
 Buku panduan arsitektur modern identity, authentication infrastructure, Cognito, BFF proxy, dan SRE runbook mitigasi kegagalan sistemik.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/infra-preview.webp' | relative_url }}" 
+    width="800" 
+    height="450" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Modern Identity and Authentication Infrastructure"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 Autentikasi dan Single Sign-On (SSO) merupakan komponen infrastruktur krusial yang berdampak langsung pada ketersediaan sistem (availability) dan postur keamanan organisasi. Kegagalan pada sistem autentikasi bertindak sebagai titik kegagalan tunggal (single point of failure) yang dapat melumpuhkan seluruh layanan mikro, sekaligus menjadi target utama serangan kebocoran kredensial dan eksploitasi token.
 
 Buku panduan (handbook) ini disusun khusus untuk **Site Reliability Engineering (SRE), DevOps, dan Security Engineers**. Fokus pembahasan meliputi perbandingan pola deployment, analisis kerentanan sistemik infrastruktur autentikasi internal, arsitektur backend-for-frontend (BFF) proxy, panduan penanganan insiden produksi (incident runbook), serta strategi migrasi basis data identitas tanpa downtime.
@@ -1647,6 +1673,19 @@ Tags: Karir, Junior Engineer, AI, Productivity, Software Engineering
 Strategi praktis bagi junior engineer untuk memanfaatkan kecerdasan buatan sebagai pengungkit karir tanpa kehilangan esensi kemampuan teknis mendasar.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/ai-superpower-junior.webp' | relative_url }}" 
+    width="800" 
+    height="500" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Junior Engineer Superpower di Era AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Pergeseran Standar di Titik Masuk Industri Perangkat Lunak
 
 Pasar kerja rekayasa perangkat lunak telah bertransformasi secara fundamental. Peran tradisional *junior developer* yang hanya bertugas menulis kode *boilerplate*, membuat dokumen manual, atau menghafal sintaks API kini semakin tergerus oleh kehadiran asisten kecerdasan buatan (*AI code assistants*).
@@ -1749,6 +1788,19 @@ Tags: AI, Engineering, Mindset, Career
 Mengapa mengandalkan AI untuk berpikir kritis adalah jebakan berbahaya bagi insinyur perangkat lunak dan bagaimana membangun pemahaman mendalam.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/thinking-vs-understanding.webp' | relative_url }}" 
+    width="800" 
+    height="500" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Outsource Thinking vs Deep Understanding di Era AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Ilusi Produktivitas Instan
 
 Di era *generative AI*, menghasilkan 50 baris kode atau konfigurasi Kubernetes hanya butuh waktu 5 detik. Salin perintah kesalahan (*error message*), tempel ke *chatbot*, dan salin balik solusinya ke editor kode.
@@ -1855,6 +1907,19 @@ Tags: DevOps, Platform Engineering, SRE, IDP, Kubernetes
 Mengapa tumpukan alat DevOps yang terlalu banyak justru menurunkan produktivitas pengembang dan bagaimana Platform Engineering menjadi jalan keluarnya.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/overload-tooling-devops-modern.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Overload Tooling dalam DevOps Modern"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Terjebak dalam Labirin Lanskap Cloud Native
 
 Buka lanskap *Cloud Native Computing Foundation (CNCF)* hari ini, dan Anda akan melihat ribuan logo alat yang saling bersaing. Mulai dari orkestrasi kontainer, *service mesh*, *GitOps*, *observability*, hingga manajemen rahasia (*secret management*).
@@ -1965,6 +2030,19 @@ Tags: AI, Agentic AI, Workflow, Ops, SRE
 Bagaimana cara mendelegasikan wewenang keputusan kepada Agentic AI secara aman tanpa kehilangan kontrol operasional infrastruktur Anda.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/mendesain-alur-kerja-agentic-ai.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Mendesain Alur Kerja Agentic AI"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Dilema Delegasi Kontrol pada Agen AI
 
 Sebagai *Site Reliability Engineer (SRE)* yang mengelola klaster produksi, kita selalu menghadapi dilema klasik otomatisasi: **kita ingin memangkas waktu pemulihan insiden (*MTTR*), tetapi kita takut kehilangan kendali sistem**.
@@ -2081,13 +2159,26 @@ Bagaimana dengan sistem di organisasi Anda saat ini? Apakah Anda sudah siap mend
 # Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS
 URL: https://abdul-zailani.github.io/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/
 Date: 2026-08-16 09:30:00 +0700
-Reading Time: 4 min read
+Reading Time: 5 min read
 Tags: AI, Agentic AI, SRE, Kubernetes, EKS
 
 ## Summary
 Panduan membangun guardrails keamanan Agen AI pada klaster Amazon EKS untuk membatasi hak akses sistem otonom secara terprogram.
 
 ## Content
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/membangun-guardrails-keamanan-agen-ai-eks.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Guardrails Keamanan Agen AI di Kubernetes EKS"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Menghadapi Risiko Akses Otonom Agen AI
 
 Ketika kita mulai mempercayakan penanganan gangguan (*incident mitigation*) kepada agen AI otonom, mimpi buruk terbesar setiap *Site Reliability Engineer (SRE)* adalah satu: **kehilangan kendali sistem produksi**.

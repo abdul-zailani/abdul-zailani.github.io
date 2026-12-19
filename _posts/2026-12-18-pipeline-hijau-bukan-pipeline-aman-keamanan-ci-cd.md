@@ -29,6 +29,19 @@ image: /assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp
 mermaid: true
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Pipeline Hijau Bukan Pipeline Aman Keamanan CI/CD"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 Setiap praktisi DevOps dan SRE pasti merasa lega ketika melihat deretan centang hijau di dasbor CI/CD. Indikator tersebut menandakan bahwa seluruh tahapan pengujian lolos, artefak berhasil dikompilasi, dan aplikasi siap meluncur ke lingkungan produksi.
 
 Namun, memasuki lanskap infrastruktur modern tahun 2026, muncul satu kenyataan pahit yang harus dihadapi oleh tim *platform engineering*: **pipeline yang sukses ("hijau") tidak lagi otomatis berarti pipeline yang aman.**

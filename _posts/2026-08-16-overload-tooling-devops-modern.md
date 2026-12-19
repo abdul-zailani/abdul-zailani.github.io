@@ -20,6 +20,19 @@ mermaid: true
 image: /assets/images/og/overload-tooling-devops-modern.webp
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/overload-tooling-devops-modern.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Overload Tooling dalam DevOps Modern"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 ### Terjebak dalam Labirin Lanskap Cloud Native
 
 Buka lanskap *Cloud Native Computing Foundation (CNCF)* hari ini, dan Anda akan melihat ribuan logo alat yang saling bersaing. Mulai dari orkestrasi kontainer, *service mesh*, *GitOps*, *observability*, hingga manajemen rahasia (*secret management*).
