@@ -21,13 +21,13 @@ excerpt: >-
   berbeda? Simak analisis fenomena credential inflation dan panduan navigasi
   kariernya.
 reading_time: 5 min read
-image: /assets/images/devops-team-for-5-companies.webp
+image: /assets/images/devops-team-for-5-companies-cropped.webp
 last_modified_at: '2026-12-19'
 ---
 
 <div class="my-8 text-center">
   <img
-    src="{{ '/assets/images/devops-team-for-5-companies.webp' | relative_url }}"
+    src="{{ '/assets/images/devops-team-for-5-companies-cropped.webp' | relative_url }}"
     width="720"
     height="907"
     loading="eager"
