@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply antialiased text-slate-900 dark:text-slate-100 bg-surface dark:bg-slate-950 selection:bg-blue-500/20 selection:text-blue-600 dark:selection:text-blue-300;
+    @apply antialiased text-slate-900 dark:text-slate-100 bg-surface dark:bg-slate-950 selection:bg-emerald-500/20 selection:text-emerald-600 dark:selection:text-emerald-300;
   }
 }
 
@@ -21,21 +21,21 @@
 
   /* Interactive Hover Lift Card */
   .card-modern {
-    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-500/40 dark:hover:border-blue-400/40 relative overflow-hidden;
+    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500/40 dark:hover:border-emerald-400/40 relative overflow-hidden;
   }
 
   /* Subtle Gradient Glow Top Border for Featured Cards */
   .card-glow-border {
-    @apply relative before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-blue-600 before:via-indigo-500 before:to-sky-400 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300;
+    @apply relative before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-emerald-600 before:via-teal-500 before:to-green-400 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300;
   }
 
   /* Modern Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 hover:from-blue-500 hover:via-blue-500 hover:to-indigo-500 shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:via-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
   }
 
   .btn-ghost {
@@ -49,11 +49,11 @@
 
   /* Gradient Text Accent */
   .text-gradient {
-    @apply bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 dark:from-white dark:via-slate-100 dark:to-blue-200 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-900 dark:from-white dark:via-slate-100 dark:to-emerald-200 bg-clip-text text-transparent;
   }
 
   .text-gradient-accent {
-    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 dark:from-blue-400 dark:via-indigo-400 dark:to-sky-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-emerald-600 via-teal-600 to-green-500 dark:from-emerald-400 dark:via-teal-400 dark:to-green-300 bg-clip-text text-transparent;
   }
 
   /* Post Content Typography & Reading Comfort Tuning */
@@ -102,11 +102,11 @@
   }
 
   .post-content a {
-    @apply text-blue-600 dark:text-blue-400 font-medium underline underline-offset-4 decoration-blue-500/40 hover:decoration-blue-500 transition-colors;
+    @apply text-emerald-600 dark:text-emerald-400 font-medium underline underline-offset-4 decoration-emerald-500/40 hover:decoration-emerald-500 transition-colors;
   }
 
   .post-content blockquote {
-    @apply my-8 pl-5 py-3 border-l-4 border-blue-500 italic bg-slate-50/90 dark:bg-slate-900/60 rounded-r-xl text-slate-700 dark:text-slate-300 shadow-sm;
+    @apply my-8 pl-5 py-3 border-l-4 border-emerald-500 italic bg-slate-50/90 dark:bg-slate-900/60 rounded-r-xl text-slate-700 dark:text-slate-300 shadow-sm;
   }
 
   .post-content blockquote p {
