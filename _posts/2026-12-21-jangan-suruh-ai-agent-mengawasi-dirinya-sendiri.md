@@ -18,22 +18,28 @@ excerpt: >-
   Mengapa prompt guardrails tidak cukup mengamankan AI Agent? Bedah filosofi
   isolasi sistem dan pergeseran entitas tepercaya di era agen otonom.
 reading_time: 3 min read
-image: /assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.webp
+image: /assets/images/ai-agent-sandboxing-isolation.webp
 last_modified_at: '2026-12-22'
 ---
 
-<div class="my-8 text-center">
-  <img 
-    src="{{ '/assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.webp' | relative_url }}" 
-    width="800" 
-    height="420" 
-    loading="eager" 
-    fetchpriority="high" 
-    decoding="async" 
-    alt="Ilustrasi Jangan Suruh AI Agent Mengawasi Dirinya Sendiri"
-    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
-  >
-</div>
+<figure class="my-8">
+  <picture>
+    <source srcset="{{ '/assets/images/ai-agent-sandboxing-isolation.webp' | relative_url }}" type="image/webp">
+    <img 
+      src="{{ '/assets/images/ai-agent-sandboxing-isolation.jpg' | relative_url }}" 
+      width="1200" 
+      height="801" 
+      loading="eager" 
+      fetchpriority="high" 
+      decoding="async" 
+      alt="Ilustrasi Infrastruktur Isolasi Sistem dan Server Sandbox AI Agent"
+      class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto w-full object-cover max-h-[480px]"
+    >
+  </picture>
+  <figcaption class="text-center text-sm text-slate-500 dark:text-slate-400 mt-3">
+    Ilustrasi infrastruktur isolasi sistem dan batas keamanan (sandboxing) untuk beban kerja AI Agent otonom. (Foto: Alexey Turenkov via Unsplash)
+  </figcaption>
+</figure>
 
 Sepuluh tahun belakangan, kerumitan sistem operasi rapi dibungkus di balik *cloud* dan Kubernetes. Kebanyakan engineer terbiasa tidak lagi memikirkan bagaimana izin berkas, memori, atau isolasi proses bekerja di level bawah. Selama kontainer berjalan dan fitur rilis tepat waktu, abstraksi itu dianggap cukup.
 
