@@ -1,13 +1,13 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-21T22:07:32.307Z
+Generated At: 2026-12-21T22:07:44.221Z
 
 ---
 
 # Jangan Suruh AI Agent Mengawasi Dirinya Sendiri
 URL: https://abdul-zailani.github.io/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/
 Date: 2026-12-21 21:30:00 +0700
-Reading Time: 2 min read
+Reading Time: 3 min read
 Tags: AI Agent, Sandboxing, Linux, DevSecOps, Mindset
 
 ## Summary

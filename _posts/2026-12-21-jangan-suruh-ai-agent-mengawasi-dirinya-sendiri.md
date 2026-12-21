@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Jangan Suruh AI Agent Mengawasi Dirinya Sendiri'
+title: Jangan Suruh AI Agent Mengawasi Dirinya Sendiri
 date: '2026-12-21 21:30:00 +0700'
 categories:
   - DevOps
@@ -12,12 +12,14 @@ tags:
   - DevSecOps
   - Mindset
 description: >-
-  Mengapa prompt guardrail selalu gagal? Keamanan agen AI otonom menuntut isolasi sistem dan jaringan dari luar agen.
+  Mengapa prompt guardrail selalu gagal? Keamanan agen AI otonom menuntut
+  isolasi sistem dan jaringan dari luar agen.
 excerpt: >-
-  Mengapa prompt guardrails tidak cukup mengamankan AI Agent? Bedah filosofi isolasi sistem dan pergeseran entitas tepercaya di era agen otonom.
-reading_time: 2 min read
+  Mengapa prompt guardrails tidak cukup mengamankan AI Agent? Bedah filosofi
+  isolasi sistem dan pergeseran entitas tepercaya di era agen otonom.
+reading_time: 3 min read
 image: /assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.webp
-last_modified_at: '2026-12-21'
+last_modified_at: '2026-12-22'
 ---
 
 <div class="my-8 text-center">
