@@ -1,6 +1,8 @@
 ---
 layout: post
-title: 'Bahaya Shortcut DevOps: Mengapa Belajar Terraform & AI Tanpa Fondasi Linux Bikin Debugging Jadi Neraka'
+title: >-
+  Bahaya Shortcut DevOps: Mengapa Belajar Terraform & AI Tanpa Fondasi Linux
+  Bikin Debugging Jadi Neraka
 date: '2026-12-19 14:00:00 +0700'
 categories:
   - DevOps
@@ -15,12 +17,16 @@ tags:
   - Cloud Native
   - AI
 description: >-
-  Membongkar jebakan lompat tangga dalam karier DevOps. Mengapa belajar Terraform dan AI tanpa fondasi OS, networking, dan containerization hanya menciptakan sistem yang rapuh dan insiden produksi yang tak terpecahkan.
+  Membongkar jebakan lompat tangga dalam karier DevOps. Mengapa belajar
+  Terraform dan AI tanpa fondasi OS, networking, dan containerization hanya
+  menciptakan sistem yang rapuh dan insiden produksi yang tak terpecahkan.
 excerpt: >-
-  Mengapa belajar Terraform dan prompt AI tanpa fondasi Linux & networking bikin debugging di produksi jadi neraka? Bedah 8 tangga pembelajaran DevOps yang wajib dipahami.
+  Mengapa belajar Terraform dan prompt AI tanpa fondasi Linux & networking bikin
+  debugging di produksi jadi neraka? Bedah 8 tangga pembelajaran DevOps yang
+  wajib dipahami.
 reading_time: 7 min read
 image: /assets/images/devops-shortcuts-basics.webp
-last_modified_at: '2026-12-19'
+last_modified_at: '2026-12-21'
 ---
 
 Pernahkah Anda melihat seorang insinyur muda yang mampu melakukan *provisioning* kluster Kubernetes lengkap dengan database terkelola di cloud hanya dalam waktu 10 menit menggunakan Terraform dan bantuan prompt ChatGPT, tetapi mendadak lumpuh total saat aplikasi tersebut mengalami error `504 Gateway Timeout` di lingkungan produksi?
