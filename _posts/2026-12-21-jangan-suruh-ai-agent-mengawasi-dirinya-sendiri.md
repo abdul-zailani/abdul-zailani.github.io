@@ -20,6 +20,19 @@ image: /assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.webp
 last_modified_at: '2026-12-21'
 ---
 
+<div class="my-8 text-center">
+  <img 
+    src="{{ '/assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.webp' | relative_url }}" 
+    width="800" 
+    height="420" 
+    loading="eager" 
+    fetchpriority="high" 
+    decoding="async" 
+    alt="Ilustrasi Jangan Suruh AI Agent Mengawasi Dirinya Sendiri"
+    class="rounded-xl shadow-md border border-slate-200 dark:border-slate-800 mx-auto"
+  >
+</div>
+
 Sepuluh tahun belakangan, kerumitan sistem operasi rapi dibungkus di balik *cloud* dan Kubernetes. Kebanyakan engineer terbiasa tidak lagi memikirkan bagaimana izin berkas, memori, atau isolasi proses bekerja di level bawah. Selama kontainer berjalan dan fitur rilis tepat waktu, abstraksi itu dianggap cukup.
 
 Masalahnya, abstraksi hanya menyembunyikan kompleksitas, tidak menghilangkannya. Saat AI Agent hadir, kenyamanan itu mendadak hilang.
