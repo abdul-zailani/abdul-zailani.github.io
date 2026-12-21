@@ -1,6 +1,6 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-21T16:28:07.833Z
+Generated At: 2026-12-21T16:40:57.041Z
 
 ---
 
@@ -8,39 +8,40 @@ Generated At: 2026-12-21T16:28:07.833Z
 URL: https://abdul-zailani.github.io/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/
 Date: 2026-12-21 21:30:00 +0700
 Reading Time: 2 min read
-Tags: AI Agent, Sandboxing, Linux, Firecracker, eBPF, DevSecOps, Systems Engineering
+Tags: AI Agent, Sandboxing, Linux, DevSecOps, Mindset
 
 ## Summary
-Mengapa prompt guardrail selalu gagal? Keamanan agen AI otonom menuntut isolasi di level kernel dan jaringan.
+Mengapa prompt guardrail selalu gagal? Keamanan agen AI otonom menuntut isolasi sistem dan jaringan dari luar agen.
 
 ## Content
-Sepuluh tahun belakangan, kerumitan Linux rapi dibungkus di balik *cloud* dan Kubernetes. Kebanyakan engineer terbiasa tidak lagi menyentuh `namespaces`, `cgroups`, atau *system call*. Selama kontainer berjalan dan fitur rilis tepat waktu, abstraksi itu dianggap cukup.
+Sepuluh tahun belakangan, kerumitan sistem operasi rapi dibungkus di balik *cloud* dan Kubernetes. Kebanyakan engineer terbiasa tidak lagi memikirkan bagaimana izin berkas, memori, atau isolasi proses bekerja di level bawah. Selama kontainer berjalan dan fitur rilis tepat waktu, abstraksi itu dianggap cukup.
 
 Masalahnya, abstraksi hanya menyembunyikan kompleksitas, tidak menghilangkannya. Saat AI Agent hadir, kenyamanan itu mendadak hilang.
 
-Berbeda dari aplikasi biasa yang deterministik, agen AI diberi akses mengeksekusi perintah terminal, memasang paket `npm`/`pip`, membaca file lokal, hingga memanggil API eksternal. Di mata sistem keamanan, agen ini adalah proses *untrusted* yang perilakunya dinamis.
-
-Risiko barunya nyata: mulai dari *Indirect Prompt Injection* lewat file yang dibaca agen, sampai *resource exhaustion* (CPU spike atau OOM) yang menjatuhkan node host.
+Berbeda dari aplikasi biasa yang alur kodenya deterministik, agen AI diberi otonomi untuk bertindak: mengeksekusi perintah terminal, memasang dependensi baru, hingga memanggil API eksternal. Di mata sistem keamanan, agen ini bukan lagi aplikasi internal yang aman, melainkan entitas baru yang perilakunya dinamis dan tidak bisa diprediksi.
 
 ## "You Don't Ask a Process to Police Itself"
 
 Saat ingin mengamankan agen AI, refleks pertama banyak tim adalah menambah instruksi di *system prompt*:  
 *"Jangan hapus file sensitif"* atau *"Jangan kirim data internal ke luar."*
 
-Di infrastruktur terikat regulasi ketat seperti pemrosesan pembayaran, ada satu prinsip lama: **"You don't ask a process to police itself."**
+Di infrastruktur terikat regulasi ketat seperti pemrosesan pembayaran, ada satu prinsip lama yang tidak pernah berubah: **"You don't ask a process to police itself."** (Jangan pernah menyuruh sebuah proses mengawasi dirinya sendiri).
 
-Menitipkan keamanan pada *prompt* sama konyolnya dengan meminta proses di memori komputer berjanji tidak mengintip memori tetangganya. Sekali terkena masukan asing yang manipulatif, instruksi di *prompt* itu sirna. Kernel Linux tidak membatasi akses berkas karena sebuah proses dianggap "patuh", melainkan karena *mount namespace* dan izin *filesystem* memang tidak pernah memberinya jalan.
+Menitipkan keamanan pada *prompt* sama konyolnya dengan meminta sebuah aplikasi berjanji untuk tidak mengintip memori milik aplikasi tetangganya. Sekali terkena masukan asing yang manipulatif (*prompt injection*), instruksi di dalam *prompt* itu sirna. 
 
-## Sandboxing di Level Sistem
+Sistem operasi tidak membatasi akses berkas karena sebuah proses dianggap "patuh", melainkan karena sistem memang tidak pernah memberi kunci akses ke sana.
 
-Mengamankan agen otonom butuh pembatasan fisik dari luar proses:
+## Membangun Tembok dari Luar
 
-- **Isolasi Kernel**: Gunakan Firecracker microVM atau gVisor agar agen berjalan di kernel terpisah, menutup celah *container escape* yang berbagi kernel host.
-- **Syscall & Resource Limits**: Terapkan `seccomp-bpf` untuk memblokir *syscall* berbahaya dan `cgroups v2` untuk membatasi RAM/CPU.
-- **Batasi Egress Jaringan**: Pakai eBPF atau proxy *egress* untuk mengunci koneksi keluar, terutama ke IP metadata cloud (`169.254.169.254`).
-- **Scoped Credentials**: Gunakan token *short-lived* dengan izin paling minimal (*least privilege*).
+Mengamankan agen otonom tidak butuh instruksi moral, melainkan tiga tembok batas yang dingin dan pasti dari luar proses:
 
-Secerdas apa pun model AI, ia tetaplah proses biasa yang berjalan di atas sistem operasi. Keahlian *low-level systems engineering* tidak pernah usang—ia hanya kembali ke permukaan saat kita memberi otonomi eksekusi kepada perangkat lunak.
+Pertama, **pisahkan lingkungan eksekusinya secara total**. Jangan biarkan agen berbagi kernel yang sama dengan sistem utama. Kurung ia di dalam virtualisasi mikro agar ketika terjadi kesalahan atau eksploitasi, dampak pengrusakannya berhenti di ruang kerjanya sendiri.
+
+Kedua, **kunci saluran komunikasi keluar**. Batasi lalu lintas jaringan agen hanya ke tujuan yang benar-benar diizinkan. Jika agen tidak punya saluran keluar ke server asing, ia tidak akan bisa membocorkan data internal apa pun.
+
+Ketiga, **berikan hak akses yang langsung hangus**. Jangan pernah menanam kredensial permanen di lingkungan agen. Berikan token sementara dengan wewenang sekecil mungkin yang otomatis kedaluwarsa setelah tugas selesai.
+
+Secerdas apa pun model AI, ia tetaplah proses biasa yang berjalan di atas sistem operasi. Keahlian memahami batas isolasi sistem tidak pernah usang—ia hanya kembali ke permukaan saat kita memberi otonomi eksekusi kepada perangkat lunak.
 
 
 ---
