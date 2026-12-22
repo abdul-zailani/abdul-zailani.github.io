@@ -1,19 +1,23 @@
-<header style="view-transition-name: site-header;" class="sticky top-0 left-0 w-full z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-colors duration-300">
+<header style="view-transition-name: site-header;" class="sticky top-0 left-0 w-full z-50 bg-[#FFFEFC]/95 dark:bg-slate-950/90 backdrop-blur-md border-b-2 border-[#0F2942]/15 dark:border-slate-800 shadow-xs transition-colors duration-300">
+  <div class="h-1 w-full hazard-stripe" aria-hidden="true"></div>
   <div class="max-w-[1200px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
     <!-- Brand Logo / Name -->
     <div class="flex items-center min-w-0">
-      <a class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-200 flex items-center gap-2 group truncate" href="/">
-        <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400 group-hover:scale-125 transition-transform duration-300"></span>
-        <span class="text-gradient font-bold truncate">Abdul Aziz Zailani</span>
+      <a class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#0F2942] dark:text-slate-100 hover:text-[#EA580C] dark:hover:text-orange-400 transition-all duration-200 flex items-center gap-2.5 group truncate" href="/">
+        <span class="w-7 h-7 shrink-0 rounded-md bg-[#0F2942] text-amber-400 flex items-center justify-center shadow-xs group-hover:bg-[#EA580C] group-hover:text-white transition-colors duration-200">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">anchor</span>
+        </span>
+        <span class="font-bold truncate">Abdul Aziz Zailani</span>
+        <span class="hidden sm:inline-block shrink-0 font-mono text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#EFECE6] text-[#334E68] border border-[#D9D4C9]">DOCK-01</span>
       </a>
     </div>
 
     <!-- Desktop Navigation -->
     <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url == '/' or page.url == '/index.html' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/">About</a>
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/projects/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/projects/">Projects</a>
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/blog/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 shadow-xs{% else %}text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-900/80{% endif %}" href="/blog/">Blog</a>
-      <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-all duration-200" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url == '/' or page.url == '/index.html' %}text-white bg-[#0F2942] shadow-xs{% else %}text-[#334E68] dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/">About</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/projects/' %}text-white bg-[#0F2942] shadow-xs{% else %}text-[#334E68] dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/projects/">Projects</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/blog/' %}text-white bg-[#0F2942] shadow-xs{% else %}text-[#334E68] dark:text-slate-300 hover:text-[#0F2942] dark:hover:text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/blog/">Blog</a>
+      <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#EA580C] dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50 transition-all duration-200" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
         <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
         <span>CV</span>
       </a>
@@ -40,11 +44,11 @@
   </div>
 
   <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-fade-in-down shadow-lg">
-    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url == '/' or page.url == '/index.html' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/">About</a>
-    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url contains '/projects/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
-    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url contains '/blog/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
-    <a class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
+  <div id="mobile-menu" class="hidden md:hidden border-b border-[#D9D4C9] dark:border-slate-800 bg-[#FFFEFC]/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-fade-in-down shadow-lg">
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url == '/' or page.url == '/index.html' %}text-white bg-[#0F2942]{% else %}text-[#334E68] dark:text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/">About</a>
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/projects/' %}text-white bg-[#0F2942]{% else %}text-[#334E68] dark:text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/blog/' %}text-white bg-[#0F2942]{% else %}text-[#334E68] dark:text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
+    <a class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-base font-semibold text-[#EA580C] dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50 transition-colors" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
       <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
       <span>Download CV (PDF)</span>
     </a>
