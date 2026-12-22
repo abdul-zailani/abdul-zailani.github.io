@@ -30,51 +30,84 @@
   }
 
   body {
-    @apply antialiased text-slate-900 dark:text-slate-100 bg-surface dark:bg-slate-950 selection:bg-emerald-500/20 selection:text-emerald-600 dark:selection:text-emerald-300;
+    @apply antialiased text-slate-900 dark:text-slate-100 bg-surface dark:bg-slate-950 selection:bg-orange-500/20 selection:text-orange-700 dark:selection:text-orange-300;
+    background-image: radial-gradient(rgba(15, 41, 66, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3 {
+    font-family: "Space Grotesk", "Geist", system-ui, sans-serif;
   }
 }
 
 @layer components {
-  /* Modern Glassmorphic Container (GPU-friendly) */
+  /* Harbor Safety Hazard Stripe */
+  .hazard-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      #EA580C,
+      #EA580C 8px,
+      #0F2942 8px,
+      #0F2942 16px
+    );
+  }
+
+  /* Shipping Container Corrugated Accent */
+  .container-ribs {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(15, 41, 66, 0.04) 0px,
+      rgba(15, 41, 66, 0.04) 6px,
+      transparent 6px,
+      transparent 14px
+    );
+  }
+
+  /* Stencil Container Serial Tag */
+  .stencil-tag {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[11px] font-bold uppercase tracking-widest bg-[#0F2942] text-amber-300 border border-[#0F2942];
+  }
+
+  /* Industrial Wharf Card (GPU-friendly) */
   .glass-card {
-    @apply bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-sm transition-all duration-300;
+    @apply bg-[#FFFEFC]/95 dark:bg-slate-900/95 border border-[#D9D4C9] dark:border-slate-800 rounded-xl shadow-[0_2px_0_0_rgba(15,41,66,0.08)] transition-all duration-300;
   }
 
-  /* Interactive Hover Lift Card */
+  /* Shipping Container Hover Card */
   .card-modern {
-    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500/40 dark:hover:border-emerald-400/40 relative overflow-hidden;
+    @apply bg-[#FFFEFC] dark:bg-slate-900/90 border border-[#D9D4C9] dark:border-slate-800 rounded-xl p-4 sm:p-6 shadow-[0_3px_0_0_rgba(15,41,66,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_-8px_rgba(15,41,66,0.18)] hover:border-[#EA580C]/60 dark:hover:border-orange-400/50 relative overflow-hidden;
   }
 
-  /* Subtle Gradient Glow Top Border for Featured Cards */
+  /* Corrugated Steel Top Border for Featured Container Cards */
   .card-glow-border {
-    @apply relative before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-emerald-600 before:via-teal-500 before:to-green-400 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300;
+    @apply relative before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-gradient-to-r before:from-[#0F2942] before:via-[#1D63ED] before:to-[#EA580C] before:opacity-80 hover:before:opacity-100 before:transition-opacity before:duration-300;
   }
 
-  /* Modern Buttons */
+  /* Industrial Harbor Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 hover:from-emerald-500 hover:via-emerald-500 hover:to-teal-500 shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] shadow-[0_3px_0_0_#9A3412] hover:shadow-[0_4px_12px_rgba(234,88,12,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-[#0F2942] dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-[#F5F3EF] dark:hover:bg-slate-700/80 border border-[#CBD5E1] dark:border-slate-700 shadow-[0_2px_0_0_rgba(15,41,66,0.1)] hover:border-[#0F2942] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED] focus-visible:ring-offset-2;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-[#334E68] dark:text-slate-400 hover:text-[#0F2942] dark:hover:text-slate-100 hover:bg-[#EAE6DC]/70 dark:hover:bg-slate-800/80 transition-all duration-200;
   }
 
-  /* Tech Badge Pill */
+  /* Cargo / Tech Badge Pill */
   .badge-tech {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 transition-colors duration-200;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[#EFECE6] dark:bg-slate-800/90 text-[#0F2942] dark:text-slate-300 border border-[#D9D4C9] dark:border-slate-700 transition-colors duration-200;
   }
 
   /* Gradient Text Accent */
   .text-gradient {
-    @apply bg-gradient-to-r from-slate-900 via-emerald-950 to-teal-900 dark:from-white dark:via-slate-100 dark:to-emerald-200 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#0F2942] via-[#1D4ED8] to-[#0F2942] dark:from-white dark:via-slate-100 dark:to-orange-200 bg-clip-text text-transparent;
   }
 
   .text-gradient-accent {
-    @apply bg-gradient-to-r from-emerald-600 via-teal-600 to-green-500 dark:from-emerald-400 dark:via-teal-400 dark:to-green-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#0F2942] via-[#1D63ED] to-[#EA580C] dark:from-sky-400 dark:via-blue-400 dark:to-orange-400 bg-clip-text text-transparent;
   }
 
   /* Post Content Typography & Reading Comfort Tuning */
@@ -123,11 +156,11 @@
   }
 
   .post-content a {
-    @apply text-emerald-600 dark:text-emerald-400 font-medium underline underline-offset-4 decoration-emerald-500/40 hover:decoration-emerald-500 transition-colors;
+    @apply text-[#1D63ED] dark:text-sky-400 font-medium underline underline-offset-4 decoration-[#1D63ED]/40 hover:decoration-[#EA580C] hover:text-[#EA580C] transition-colors;
   }
 
   .post-content blockquote {
-    @apply my-8 pl-5 py-3 border-l-4 border-emerald-500 italic bg-slate-50/90 dark:bg-slate-900/60 rounded-r-xl text-slate-700 dark:text-slate-300 shadow-sm;
+    @apply my-8 pl-5 py-3 border-l-4 border-[#EA580C] italic bg-[#EFECE6]/70 dark:bg-slate-900/60 rounded-r-xl text-[#334E68] dark:text-slate-300 shadow-sm;
   }
 
   .post-content blockquote p {
