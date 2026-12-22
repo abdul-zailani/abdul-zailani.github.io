@@ -10,6 +10,14 @@ const REQUIRED_FRONTMATTER = ['layout', 'title', 'date', 'description', 'reading
 const FORBIDDEN_RAW_TAGS = [/\[!SUMMARY\]/i, /\[!NOTE\]/i, /\[!CAUTION\]/i, /\[!WARNING\]/i, /\[!IMPORTANT\]/i, /\[!TIP\]/i];
 const FORBIDDEN_PLACEHOLDERS = [/\{\{title\}\}/i, /\{\{hook\}\}/i, /\{\{summary\}\}/i, /\{\{[^}]*\}\}/, /\[TODO\]/i, /\[TBD\]/i, /\[FILL ME\]/i];
 const FORBIDDEN_INTERNAL_LABELS = [/\(GEO-Optimized\)/i, /Direct Answer:/i, /AI-Generated/i, /Claude Draft/i, /Prompt:/i];
+const SLOP_PATTERNS = [
+  { name: 'Em-dash / spaced en-dash (—)', regex: /—|\s–\s/ },
+  { name: 'Frasa klise AI', regex: /\b(di era digital|di era cloud-native|di era generative ai|lanskap teknologi|solusi inovatif|solusi revolusioner|game-changer|tak dapat dipungkiri|mari kita bedah|yuk simak|let that sink in|full stop|bukan sekadar|bukan hanya|bom waktu yang siap meledak|piala keberhasilan|sihir hitam|tentu saja tidak|key takeaways|gambar docker|insinyur muda)\b/i },
+  { name: 'Pola kontras AI (bukan ..., melainkan ...)', regex: /\bbukan\b[^.\n]{1,80}\bmelainkan\b/i },
+  { name: 'Pertanyaan retoris berjawab sendiri', regex: /\b(Mengapa|Hasilnya)\?\s+(Karena|Saat|Ketika)/i },
+];
+const STRICT_MODE = process.argv.includes('--strict');
+const MAX_READING_MINUTES = 5;
 
 // Patterns allowed in Jekyll liquid tags
 const ALLOWED_LIQUID_PATTERN = /\{\{\s*['"]?[^'"]*['"]?\s*\|\s*(relative_url|absolute_url|url_encode|escape|date_to_xmlschema|date:[^}]+)\s*\}\}/;
@@ -26,6 +34,7 @@ async function validatePosts() {
   }
 
   let totalErrors = 0;
+  let totalSlopWarnings = 0;
   let totalWords = 0;
 
   for (const file of files) {
@@ -60,14 +69,24 @@ async function validatePosts() {
       }
     }
 
-    // Validasi format reading_time
+    // Validasi format reading_time & batas maksimal 5 min read
+    const calculatedMin = Math.max(1, Math.ceil(stats.minutes));
+    const expectedText = `${calculatedMin} min read`;
     if (parsed.data.reading_time) {
-      const calculatedMin = Math.max(1, Math.ceil(stats.minutes));
-      const expectedText = `${calculatedMin} min read`;
       // Verifikasi jika estimasi terlalu jauh berbeda (lebih dari selisih 3 menit)
       const currentMin = parseInt(parsed.data.reading_time);
       if (!isNaN(currentMin) && Math.abs(currentMin - calculatedMin) > 3) {
         console.warn(`  ⚠️ [${file}] Peringatan durasi baca: tercatat "${parsed.data.reading_time}", estimasi akurat "${expectedText}" (${stats.words} kata).`);
+      }
+    }
+    if (calculatedMin > MAX_READING_MINUTES) {
+      const msg = `[${file}] Melebihi batas maksimal ${MAX_READING_MINUTES} min read: estimasi ${expectedText} (${stats.words} kata). Padatkan atau pecah menjadi seri.`;
+      if (STRICT_MODE) {
+        console.error(`❌ ${msg}`);
+        totalErrors++;
+      } else {
+        console.warn(`  ⚠️ ${msg}`);
+        totalSlopWarnings++;
       }
     }
 
@@ -100,6 +119,19 @@ async function validatePosts() {
           totalErrors++;
         }
       }
+
+      // Cek pola Anti-Slop
+      for (const rule of SLOP_PATTERNS) {
+        if (rule.regex.test(line)) {
+          if (STRICT_MODE) {
+            console.error(`❌ [${file}:${lineNum}] Anti-Slop (${rule.name}): "${line.trim()}"`);
+            totalErrors++;
+          } else {
+            console.warn(`  ⚠️ [${file}:${lineNum}] Anti-Slop (${rule.name}): "${line.trim()}"`);
+            totalSlopWarnings++;
+          }
+        }
+      }
     });
   }
 
@@ -109,7 +141,8 @@ async function validatePosts() {
   }
 
   const avgWords = Math.round(totalWords / files.length);
-  console.log(`✅ [AST Sanitizer & Quality Linter] ${files.length} artikel tervalidasi bersih (Total ${totalWords.toLocaleString()} kata, rata-rata ${avgWords} kata/pos).`);
+  const warnNote = totalSlopWarnings > 0 ? ` (${totalSlopWarnings} peringatan anti-slop; jalankan dengan --strict untuk blokir)` : '';
+  console.log(`✅ [AST Sanitizer & Quality Linter] ${files.length} artikel tervalidasi bersih${warnNote} (Total ${totalWords.toLocaleString()} kata, rata-rata ${avgWords} kata/pos).`);
 }
 
 validatePosts();

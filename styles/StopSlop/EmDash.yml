@@ -1,0 +1,7 @@
+extends: existence
+message: "Hindari tanda pisah '%s' (pola AI slop). Gunakan koma, titik, titik dua, atau tanda kurung biasa."
+level: error
+nonword: true
+tokens:
+  - "—"
+  - " – "
