@@ -1,10 +1,10 @@
 <header class="sticky top-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-xs transition-all duration-300">
   <div class="max-w-[1200px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
     <!-- Brand Logo / Name -->
-    <div class="flex items-center">
-      <a class="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-200 flex items-center gap-2 group" href="/">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400 group-hover:scale-125 transition-transform duration-300"></span>
-        <span class="text-gradient font-bold">Abdul Aziz Zailani</span>
+    <div class="flex items-center min-w-0">
+      <a class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-200 flex items-center gap-2 group truncate" href="/">
+        <span class="w-2.5 h-2.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400 group-hover:scale-125 transition-transform duration-300"></span>
+        <span class="text-gradient font-bold truncate">Abdul Aziz Zailani</span>
       </a>
     </div>
 
@@ -25,36 +25,36 @@
     </nav>
 
     <!-- Mobile Navigation Actions -->
-    <div class="flex items-center gap-2 md:hidden">
-      <button id="mobile-search-open-button" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 p-2 focus:outline-none rounded-xl" aria-label="Search">
+    <div class="flex items-center gap-1 sm:gap-2 md:hidden shrink-0">
+      <button id="mobile-search-open-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors" aria-label="Search">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
       </button>
-      <button id="mobile-menu-button" class="text-slate-700 dark:text-slate-300 hover:text-blue-600 p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl" aria-label="Toggle Menu" aria-expanded="false">
+      <button id="mobile-menu-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors" aria-label="Toggle Menu" aria-expanded="false">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-4 space-y-2 animate-fade-in-down">
-    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url == '/' or page.url == '/index.html' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/">About</a>
-    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url contains '/projects/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
-    <a class="block px-3 py-2 rounded-xl text-base font-semibold {% if page.url contains '/blog/' %}text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
+  <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-fade-in-down shadow-lg">
+    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url == '/' or page.url == '/index.html' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/">About</a>
+    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url contains '/projects/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
+    <a class="block px-3.5 py-2.5 rounded-xl text-base font-semibold transition-colors {% if page.url contains '/blog/' %}text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50{% else %}text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
   </div>
 
   <!-- Search Modal Overlay -->
-  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4 transition-opacity duration-300">
-    <div id="search-modal-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden animate-scale-in">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+  <div id="search-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-md flex items-start justify-center pt-4 sm:pt-20 px-3 sm:px-4 transition-opacity duration-300">
+    <div id="search-modal-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden animate-scale-in">
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2.5 text-slate-900 dark:text-slate-100 font-semibold text-sm">
-          <span class="material-symbols-outlined text-[20px] text-blue-600 dark:text-blue-400">search</span>
+          <span class="material-symbols-outlined text-[20px] text-emerald-600 dark:text-emerald-400">search</span>
           <span>Search Articles & Content</span>
         </div>
-        <button id="search-close-button" class="text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close search">
+        <button id="search-close-button" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close search">
           <span class="material-symbols-outlined text-[20px]">close</span>
         </button>
       </div>
-      <div class="p-5 overflow-y-auto max-h-[calc(80vh-65px)]">
+      <div class="p-4 sm:p-5 overflow-y-auto max-h-[calc(85dvh-65px)]">
         <div id="pagefind-search-container"></div>
       </div>
     </div>

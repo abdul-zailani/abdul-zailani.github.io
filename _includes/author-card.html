@@ -1,5 +1,5 @@
 <!-- Reusable Author Profile Card Component -->
-<div class="author-card author-profile-box my-10 p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-xs transition-all">
+<div class="author-card author-profile-box my-8 sm:my-10 p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 shadow-xs transition-all">
   <img src="{{ site.author.picture | default: 'https://avatars.githubusercontent.com/u/15291772?v=4' }}"
        alt="{{ site.author.name }}"
        class="profile-avatar w-16 h-16 rounded-full border-2 border-blue-500/60 object-cover flex-shrink-0"
@@ -12,7 +12,7 @@
     <p class="text-xs font-mono font-medium text-blue-600 dark:text-blue-400 mb-2">{{ site.author.role | default: "Site Reliability Engineer / DevOps" }}</p>
     <p class="profile-bio text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">{{ site.author.bio | default: "Site Reliability Engineer interested in Kubernetes, Automation, Cloud Infrastructure, and Observability." }}</p>
 
-    <div class="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
       {% if site.github_username %}
         <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">GitHub ↗</a>
       {% endif %}

@@ -6,8 +6,8 @@ keywords: Blog SRE, DevOps Blog, Cloud Infrastructure, Abdul Aziz Zailani, Kuber
 permalink: /blog/
 ---
 <!-- Main Canvas -->
-<main class="flex-grow py-12 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
-  <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll">
+<main class="flex-grow py-8 sm:py-12 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
+  <header class="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 reveal-on-scroll">
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-mono text-xs font-semibold mb-3">
         <span class="material-symbols-outlined text-sm" aria-hidden="true">edit_note</span>
@@ -21,14 +21,14 @@ permalink: /blog/
       </p>
     </div>
 
-    <button onclick="document.getElementById('search-open-button')?.click()" class="btn-secondary w-fit">
+    <button onclick="document.getElementById('search-open-button')?.click()" class="btn-secondary w-full sm:w-fit">
       <span class="material-symbols-outlined text-lg text-blue-600 dark:text-blue-400">search</span>
       <span>Search Posts</span>
     </button>
   </header>
 
   <!-- Blog Cards Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 reveal-on-scroll">
     {% for post in site.posts %}
     <article class="card-modern card-glow-border flex flex-col justify-between">
       <a class="flex flex-col gap-3 group" href="{{ post.url | relative_url }}">
