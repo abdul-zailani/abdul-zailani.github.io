@@ -1,6 +1,6 @@
 ---
 name: anti-slop-writing
-description: "When writing, rewriting, or editing blog posts in _posts/ for abdul-zailani.github.io. Enforces crisp, human, Indonesian SRE/DevOps prose free of AI slop tells (em-dashes, contrast reveals, stock openers, rhetorical self-answers, emoji callout boxes, and redundant padding)."
+description: "When writing, rewriting, or editing blog posts in _posts/ for abdul-zailani.github.io. Enforces crisp, human, Indonesian SRE/DevOps prose free of AI slop tells (em-dashes, contrast reveals, stock openers, rhetorical self-answers, emoji callout boxes, tutorial-style CLI step-by-step padding, and redundant padding)."
 ---
 
 # Anti-Slop Writing & Editing Skill
@@ -30,14 +30,18 @@ Gunakan panduan ini setiap kali menulis, merevisi, atau merapikan artikel di `_p
 5. **Dilarang memakai terjemahan kaku atau metafora berlebihan.**
    - Hindari: *"bom waktu yang siap meledak"*, *"piala keberhasilan"*, *"sihir hitam"*, *"game-changer"*, *"solusi inovatif/revolusioner"*, *"gambar Docker"* (tulis: *image* Docker), *"insinyur muda"* (tulis: engineer baru / junior), *"perkakas berat"* (tulis: *tooling* berat).
 
-6. **Batas keras panjang artikel: maksimal 5 min read (~950 kata).**
+6. **Dilarang memakai format tutorial teknikal step-by-step.**
+   - Hindari: Penomoran instruksi troubleshooting CLI (`1. Jalankan dig...`, `2. Jalankan tcpdump...`), blok perintah terminal bertingkat, atau format *how-to guide*.
+   - Perbaikan: Tulis dalam bentuk esai/opini praktisi SRE yang membahas pola pikir, abstraksi sistem, dan trade-off di produksi.
+
+7. **Batas keras panjang artikel: maksimal 5 min read (~950 kata).**
    - Target ideal: **3–4 min read** (~550–750 kata) agar pembaca tidak bosan.
    - Batas maksimum mutlak: **5 min read** (maksimal ~950–1.000 kata isi). Jika topik terlalu luas, pecah menjadi seri 2 bagian alih-alih memaksakan satu artikel panjang.
    - Jika artikel sudah memiliki infografis atau diagram, **jangan** menulis ulang isi infografis yang sama dalam *numbered list* lalu mengulangnya lagi dalam tabel HTML.
 
 ## Standar Kualitas Teknis
 
-- **Fakta konkret lebih baik dari klaim umum:** Sebutkan mekanisme, perintah, atau berkas nyatanya (`ndots:5`, `nf_conntrack_max`, `memory.max` vs `memory.limit_in_bytes`, `dmesg`, `journalctl`, `ss`, `dig`, `tcpdump`, `strace`, `bubblewrap`, `seccomp-bpf`).
+- **Fakta konkret lebih baik dari klaim umum:** Sebutkan mekanisme, konsep, atau berkas nyatanya (`ndots:5`, `nf_conntrack_max`, `memory.max` vs `memory.limit_in_bytes`, `dmesg`, `journalctl`, `ss`, `dig`, `tcpdump`, `strace`, `bubblewrap`, `seccomp-bpf`).
 - **Verifikasi istilah & riset:** Pastikan setiap kasus nyata, nomor CVE, skor CVSS, tanggal kejadian, dan URL referensi sudah dicek kebenarannya sebelum ditulis.
 - **Render Jekyll/HTML rapi:** Di dalam blok HTML mentah (`<table>`, `<td>`), gunakan tag HTML (`<code>`, `<em>`) alih-alih sintaks Markdown (`` `...` ``, `*...*`).
 
