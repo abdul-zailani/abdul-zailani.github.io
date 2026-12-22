@@ -84,9 +84,9 @@
     @apply relative before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-gradient-to-r before:from-[#0F2942] before:via-[#1D63ED] before:to-[#EA580C] before:opacity-80 hover:before:opacity-100 before:transition-opacity before:duration-300;
   }
 
-  /* Industrial Harbor Buttons */
+  /* Industrial Harbor Buttons (WCAG 2.1 AA >= 4.5:1) */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] shadow-[0_3px_0_0_#9A3412] hover:shadow-[0_4px_12px_rgba(234,88,12,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] shadow-[0_3px_0_0_#7C2D12] hover:shadow-[0_4px_12px_rgba(194,65,12,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2;
   }
 
   .btn-secondary {
@@ -157,7 +157,7 @@
   }
 
   .post-content a {
-    @apply text-[#1D63ED] dark:text-sky-400 font-medium underline underline-offset-4 decoration-[#1D63ED]/40 hover:decoration-[#EA580C] hover:text-[#EA580C] transition-colors;
+    @apply text-[#1D63ED] dark:text-sky-400 font-medium underline underline-offset-4 decoration-[#1D63ED]/40 hover:decoration-[#C2410C] dark:hover:decoration-orange-400 hover:text-[#C2410C] dark:hover:text-orange-400 transition-colors;
   }
 
   .post-content blockquote {
@@ -214,4 +214,15 @@
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
