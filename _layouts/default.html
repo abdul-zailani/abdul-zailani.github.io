@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}" class="scroll-smooth">
   {%- include head.html -%}
-  <body class="antialiased min-h-screen flex flex-col overflow-x-clip bg-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+  <body class="relative antialiased min-h-screen flex flex-col overflow-x-clip bg-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <!-- Global Harbor Island Atmospheric Background -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <img src="{{ '/assets/images/harbor-island-hero.jpg' | relative_url }}" alt="" class="w-full h-full object-cover object-right opacity-25 dark:opacity-15" loading="eager">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#F5F3EF]/75 via-[#F5F3EF]/60 to-[#F5F3EF]/85 dark:from-slate-950/85 dark:via-slate-950/75 dark:to-slate-950/90"></div>
+    </div>
     {%- include header.html -%}
     <div class="flex-1 flex flex-col w-full">
       {{ content }}
