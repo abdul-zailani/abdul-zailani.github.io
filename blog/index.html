@@ -22,7 +22,7 @@ permalink: /blog/
     </div>
 
     <button onclick="document.getElementById('search-open-button')?.click()" class="btn-secondary w-full sm:w-fit">
-      <span class="material-symbols-outlined text-lg text-blue-600 dark:text-blue-400">search</span>
+      <span class="material-symbols-outlined text-lg text-[#EA580C] dark:text-orange-400">search</span>
       <span>Search Posts</span>
     </button>
   </header>
@@ -35,7 +35,7 @@ permalink: /blog/
         <div class="flex items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
           <div class="flex items-center gap-2">
             <span class="flex items-center gap-1">
-              <span class="material-symbols-outlined text-[15px] text-blue-600 dark:text-blue-400" aria-hidden="true">calendar_today</span>
+              <span class="material-symbols-outlined text-[15px] text-[#EA580C] dark:text-orange-400" aria-hidden="true">calendar_today</span>
               {{ post.date | date: "%b %d, %Y" }}
             </span>
             <span>•</span>
@@ -47,7 +47,7 @@ permalink: /blog/
           {% endif %}
         </div>
 
-        <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+        <h2 class="text-xl font-bold text-[#0F2942] dark:text-slate-100 group-hover:text-[#1D63ED] dark:group-hover:text-sky-400 transition-colors leading-snug">
           {{ post.title }}
         </h2>
 
@@ -61,7 +61,7 @@ permalink: /blog/
       </a>
 
       <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-        <a href="{{ post.url | relative_url }}" class="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+        <a href="{{ post.url | relative_url }}" class="font-bold text-[#1D63ED] dark:text-sky-400 hover:text-[#EA580C] hover:underline inline-flex items-center gap-1">
           Read Full Article
           <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
         </a>
