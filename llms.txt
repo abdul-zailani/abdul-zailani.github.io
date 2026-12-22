@@ -22,7 +22,6 @@
 
 ## Proyek & Showcase
 - [Plafon Showcase](https://abdul-zailani.github.io/projects/plafon/): Prototip aplikasi static export Next.js.
-- [Interactive Terminal CV](https://abdul-zailani.github.io/terminal/): Resume interaktif berbasis command-line interface.
 
 ## Penulis
 - [Profil & Portofolio](https://abdul-zailani.github.io/): Abdul Aziz Zailani - Site Reliability Engineer & DevOps Specialist.
