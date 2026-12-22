@@ -23,7 +23,7 @@ excerpt: >-
   Menjalankan Terraform dan prompt AI untuk membangun infrastruktur itu cepat.
   Masalahnya muncul ketika produksi bermasalah dan fondasi Linux serta jaringan
   tidak dikuasai.
-reading_time: 3 min read
+reading_time: 4 min read
 image: /assets/images/devops-shortcuts-basics.webp
 last_modified_at: '2026-12-22'
 ---
