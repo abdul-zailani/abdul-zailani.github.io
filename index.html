@@ -7,9 +7,14 @@ keywords: Abdul Aziz, SRE, DevOps, Cloud Infrastructure, Kubernetes, AWS, GCP, S
 ---
 <!-- Main Content Canvas -->
 <main class="flex-grow w-full max-w-[1200px] mx-auto px-4 md:px-8 py-8 sm:py-12 flex flex-col gap-8 sm:gap-12">
-  <!-- Hero Section -->
-  <section class="flex flex-col gap-6 sm:gap-8 w-full">
-    <div class="flex flex-col gap-5 sm:gap-6 max-w-3xl">
+  <!-- Hero Section with Harbor Island Backdrop -->
+  <section class="relative overflow-hidden rounded-2xl border border-[#D9D4C9] dark:border-slate-800 bg-[#F5F3EF] dark:bg-slate-900 p-6 sm:p-8 md:p-10 shadow-[0_3px_0_0_rgba(15,41,66,0.08)] flex flex-col gap-6 sm:gap-8 w-full">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <img src="{{ '/assets/images/harbor-island-hero.jpg' | relative_url }}" alt="" class="w-full h-full object-cover object-right opacity-85 dark:opacity-35" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#F5F3EF] via-[#F5F3EF]/90 to-[#F5F3EF]/20 dark:from-slate-950 dark:via-slate-950/90 dark:to-slate-950/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#F5F3EF] via-transparent to-transparent dark:from-slate-950"></div>
+    </div>
+    <div class="relative z-10 flex flex-col gap-5 sm:gap-6 max-w-3xl">
       <div class="flex flex-col gap-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F2942] border border-[#0F2942] text-amber-300 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider w-fit animate-fade-in-down shadow-xs">
           <span class="w-2 h-2 shrink-0 rounded-full bg-[#EA580C] inline-block animate-pulse" aria-hidden="true"></span>
@@ -44,7 +49,7 @@ keywords: Abdul Aziz, SRE, DevOps, Cloud Infrastructure, Kubernetes, AWS, GCP, S
     </div>
 
     <!-- Impact & Core Domains Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 border-t border-b border-slate-200/80 dark:border-slate-800/80 py-6 sm:py-8">
+    <div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 border-t border-b border-[#0F2942]/10 dark:border-slate-800/80 py-6 sm:py-8">
       <div class="glass-card p-3.5 sm:p-5 flex flex-col gap-1 sm:gap-1.5 hover:-translate-y-1 transition-transform duration-300">
         <div class="flex items-center gap-1.5 sm:gap-2 text-slate-500 dark:text-slate-400">
           <span class="material-symbols-outlined text-base sm:text-lg text-blue-600 dark:text-blue-400" aria-hidden="true">history</span>
