@@ -22,31 +22,31 @@
 
 @layer base {
   :root {
-    /* Color Palette - High Contrast WCAG 2.1 Compliant */
-    --surface: #faf9f8;
-    --surface-dim: #e2e8f0;
-    --surface-bright: #ffffff;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #f8fafc;
-    --surface-container: #f1f5f9;
-    --surface-container-high: #e2e8f0;
-    --surface-container-highest: #cbd5e1;
+    /* Color Palette - Harbor Theme & High Contrast WCAG 2.1 Compliant */
+    --surface: #F5F3EF;
+    --surface-dim: #E7E4DC;
+    --surface-bright: #FFFFFF;
+    --surface-container-lowest: #FFFFFF;
+    --surface-container-low: #FAF9F6;
+    --surface-container: #EFECE6;
+    --surface-container-high: #E5E0D5;
+    --surface-container-highest: #D6CFC0;
     
-    --on-surface: #0f172a;
-    --on-surface-variant: #475569;
-    --outline: #e2e8f0;
-    --outline-variant: #cbd5e1;
+    --on-surface: #0F2942;
+    --on-surface-variant: #334E68;
+    --outline: #DDD8CE;
+    --outline-variant: #CBD5E1;
     
-    --primary: #0f172a;
-    --on-primary: #ffffff;
-    --secondary: #2563eb;
-    --accent: #2563eb;
+    --primary: #0F2942;
+    --on-primary: #FFFFFF;
+    --secondary: #1D63ED;
+    --accent: #1D63ED;
 
-    /* Link Design Tokens - Light Mode (WCAG AA 5.8:1) */
-    --link-color: #2563eb;
-    --link-hover: #0284c7;
-    --link-underline: rgba(37, 99, 235, 0.35);
-    --link-underline-hover: #0284c7;
+    /* Link Design Tokens - Light Mode (WCAG AA >= 4.5:1) */
+    --link-color: #1D63ED;
+    --link-hover: #0F2942;
+    --link-underline: rgba(29, 99, 237, 0.35);
+    --link-underline-hover: #0F2942;
     
     /* Typography */
     --font-main: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -54,6 +54,23 @@
   }
 
   .dark {
+    --surface: #020617;
+    --surface-dim: #0F172A;
+    --surface-bright: #1E293B;
+    --surface-container-lowest: #020617;
+    --surface-container-low: #0F172A;
+    --surface-container: #1E293B;
+    --surface-container-high: #334155;
+    --surface-container-highest: #475569;
+
+    --on-surface: #F1F5F9;
+    --on-surface-variant: #94A3B8;
+    --outline: #1E293B;
+    --outline-variant: #334155;
+
+    --primary: #F1F5F9;
+    --on-primary: #0F172A;
+
     /* Link Design Tokens - Dark Mode (WCAG AAA 8.2:1) */
     --link-color: #60a5fa;
     --link-hover: #38bdf8;
@@ -71,7 +88,7 @@
 
   /* Headings - Clean and Bold */
   h1, h2, h3, h4, h5, h6 {
-    color: #0f172a;
+    color: var(--on-surface);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.25;
@@ -84,7 +101,6 @@
 
   /* Links - Base Interaction */
   a {
-    color: var(--link-color);
     text-decoration: none;
     transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
                 text-decoration-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
@@ -92,10 +108,6 @@
                 background-color 0.2s ease,
                 transform 0.15s ease,
                 box-shadow 0.2s ease;
-
-    &:hover {
-      color: var(--link-hover);
-    }
   }
 
   /* Code - Engineering Focus */
