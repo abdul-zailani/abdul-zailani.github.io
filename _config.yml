@@ -50,11 +50,6 @@ include:
   - _next
   - projects
 
-# Explicitly control navigation items in the header
-header_pages:
-  - projects/index.html
-  - blog/index.html
-
 defaults:
   - scope:
       path: ""

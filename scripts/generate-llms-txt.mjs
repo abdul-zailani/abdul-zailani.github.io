@@ -51,7 +51,6 @@ async function generateLlms() {
 
   llmsTxt += `\n## Proyek & Showcase\n`;
   llmsTxt += `- [Plafon Showcase](${BASE_URL}/projects/plafon/): Prototip aplikasi static export Next.js.\n`;
-  llmsTxt += `- [Interactive Terminal CV](${BASE_URL}/terminal/): Resume interaktif berbasis command-line interface.\n`;
 
   llmsTxt += `\n## Penulis\n`;
   llmsTxt += `- [Profil & Portofolio](${BASE_URL}/): Abdul Aziz Zailani - Site Reliability Engineer & DevOps Specialist.\n`;
