@@ -71,3 +71,9 @@ AI sangat membantu untuk mempercepat penulisan konfigurasi, tetapi tanggung jawa
 > *"There are no real shortcuts in DevOps. Master the basics, and the advanced tools will actually make sense."*
 
 Terraform, Kubernetes, dan AI adalah alat pengungkit bagi engineer yang sudah mengerti cara kerja sistem di bawahnya. Ketika fondasi Linux dan jaringan sudah matang, alat-alat di lapisan atas menjadi jauh lebih mudah dikendalikan.
+
+### Baca Juga
+
+- [Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026](/2026/09/10/membongkar-mitos-entry-level-devops-2019-vs-now/)
+- [Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer](/2026/08/17/outsource-thinking-vs-understanding-ai/)
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)

@@ -402,4 +402,10 @@ Apakah arsitektur CI/CD di tim Anda masih menggunakan pendekatan pemuatan skrip 
 
 ---
 
+### Baca Juga
+
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

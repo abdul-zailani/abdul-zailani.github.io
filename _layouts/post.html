@@ -518,6 +518,43 @@ layout: default
       <!-- Author Profile Card at bottom of article (Reusable Component) -->
       {% include author-card.html %}
 
+      <!-- Related Posts (Internal Linking for Readers & Crawlers) -->
+      {%- assign max_related = 3 -%}
+      {%- assign related_count = 0 -%}
+      {%- capture related_cards -%}
+        {%- for post in site.posts -%}
+          {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+          {%- assign same_topic = false -%}
+          {%- for cat in post.categories -%}
+            {%- if page.categories contains cat -%}{%- assign same_topic = true -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+          {%- unless same_topic -%}
+            {%- for tag in post.tags -%}
+              {%- if page.tags contains tag -%}{%- assign same_topic = true -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endunless -%}
+          {%- if same_topic -%}
+            <a href="{{ post.url | relative_url }}" class="group flex flex-col justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-emerald-500/60 dark:hover:border-emerald-400/50 transition-all">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">{{ post.categories | first | default: "SRE" }}</span>
+                <h3 class="mt-1 text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug line-clamp-2">{{ post.title | escape }}</h3>
+              </div>
+              <span class="mt-3 text-xs font-mono text-slate-500 dark:text-slate-400">{{ post.reading_time | default: "Baca selengkapnya →" }}</span>
+            </a>
+            {%- assign related_count = related_count | plus: 1 -%}
+            {%- if related_count >= max_related -%}{%- break -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if related_count > 0 -%}
+      <section aria-labelledby="related-posts-heading" class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800">
+        <h2 id="related-posts-heading" class="text-base font-bold uppercase tracking-wider font-mono text-slate-700 dark:text-slate-300 mb-4">Artikel Terkait</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {{ related_cards }}
+        </div>
+      </section>
+      {%- endif -%}
+
       <!-- Custom Giscus Comment System with IntersectionObserver -->
       <div id="comments-container" class="comments-section mt-12 border-t border-border-subtle pt-8">
         <div id="giscus-target"></div>

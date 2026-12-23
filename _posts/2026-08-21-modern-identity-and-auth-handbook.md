@@ -20,6 +20,9 @@ tags:
 description: >-
   Buku panduan arsitektur modern identity, authentication infrastructure,
   Cognito, BFF proxy, dan SRE runbook mitigasi kegagalan sistemik.
+excerpt: >-
+  Buku panduan arsitektur modern identity, authentication infrastructure,
+  Cognito, BFF proxy, dan SRE runbook mitigasi kegagalan sistemik.
 reading_time: 11 min read
 image: /assets/images/infra-preview.webp
 mermaid: true
@@ -267,5 +270,11 @@ Bagaimana tim Anda mengelola token sesi dan autentikasi pengguna saat ini? Apaka
 *   [Netflix Technology Blog: Evolution of Edge Identity & Passports](https://netflixtechblog.com/)
 
 ---
+
+### Baca Juga
+
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

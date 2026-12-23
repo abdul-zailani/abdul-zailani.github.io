@@ -14,6 +14,9 @@ tags:
 description: >-
   Bagaimana cara mendelegasikan wewenang keputusan kepada Agentic AI secara aman
   tanpa kehilangan kontrol operasional infrastruktur Anda.
+excerpt: >-
+  Bagaimana cara mendelegasikan wewenang keputusan kepada Agentic AI secara aman
+  tanpa kehilangan kontrol operasional infrastruktur Anda.
 reading_time: 5 min read
 image: /assets/images/og/mendesain-alur-kerja-agentic-ai.webp
 mermaid: true
@@ -140,5 +143,11 @@ Bagaimana dengan sistem di organisasi Anda saat ini? Apakah Anda sudah siap mend
 * [LangChain / LangGraph: Multi-Agent Orchestration Patterns](https://www.langchain.com/)
 
 ---
+
+### Baca Juga
+
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

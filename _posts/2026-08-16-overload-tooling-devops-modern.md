@@ -15,6 +15,10 @@ description: >-
   Mengapa tumpukan alat DevOps yang terlalu banyak justru menurunkan
   produktivitas pengembang dan bagaimana Platform Engineering menjadi jalan
   keluarnya.
+excerpt: >-
+  Mengapa tumpukan alat DevOps yang terlalu banyak justru menurunkan
+  produktivitas pengembang dan bagaimana Platform Engineering menjadi jalan
+  keluarnya.
 reading_time: 4 min read
 mermaid: true
 image: /assets/images/og/overload-tooling-devops-modern.webp
@@ -128,5 +132,11 @@ Bagaimana kondisi tumpukan perkakas di organisasi Anda saat ini? Apakah Anda mer
 * [Gartner: Platform Engineering as a Top Strategic Technology Trend](https://www.gartner.com/en/articles/what-is-platform-engineering)
 
 ---
+
+### Baca Juga
+
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

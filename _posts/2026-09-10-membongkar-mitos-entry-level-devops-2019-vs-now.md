@@ -178,4 +178,10 @@ Apakah Anda sedang merasakan ketatnya persyaratan lowongan kerja DevOps saat ini
   </ul>
 </div>
 
+### Baca Juga
+
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
+- [Menjadi Junior Engineer Superpower di Era AI: Panduan Bertumbuh Cepat](/2026/08/18/ai-superpower-junior-engineer/)
+
 [← Kembali ke Beranda Blog]({{ '/blog/' | relative_url }})

@@ -219,4 +219,10 @@ Tiga tindakan yang bisa Anda jalankan hari ini untuk mengamankan kluster:
   </ul>
 </div>
 
+### Baca Juga
+
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
