@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 150ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 200ms cubic-bezier(0, 0, 0.2, 1) both vt-fade-in;
+  }
+  @keyframes vt-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes vt-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply antialiased text-zinc-900 dark:text-zinc-100 bg-surface dark:bg-zinc-950 selection:bg-emerald-500/20 selection:text-emerald-800 dark:selection:text-emerald-300;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", "Geist", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Minimal Editorial Surface Card */
+  .card-minimal {
+    @apply bg-white dark:bg-zinc-900/70 border border-stone-200 dark:border-zinc-800 rounded-xl transition-colors duration-200 hover:border-stone-300 dark:hover:border-zinc-700;
+  }
+
+  /* Primary & Secondary Editorial Buttons (WCAG AA >= 4.5:1) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-zinc-800 dark:text-zinc-200 bg-white dark:bg-zinc-900 hover:bg-stone-100 dark:hover:bg-zinc-800 border border-stone-200 dark:border-zinc-800 hover:border-stone-300 dark:hover:border-zinc-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-stone-100 dark:hover:bg-zinc-800/70 transition-colors duration-150;
+  }
+
+  /* Subtle Tech Tag */
+  .badge-tech {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-stone-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 border border-stone-200/80 dark:border-zinc-700/80;
+  }
+
+  /* Section Eyebrow Label */
+  .section-label {
+    @apply font-mono text-xs font-medium uppercase tracking-widest text-emerald-700 dark:text-emerald-400;
+  }
+
+  /* Post Content Typography & Reading Comfort */
+  .post-content {
+    @apply text-base sm:text-[17px] leading-[1.78] text-zinc-800 dark:text-zinc-200 tracking-normal break-words;
+  }
+
+  .post-content p {
+    @apply mb-5 sm:mb-6 text-zinc-800 dark:text-zinc-200 leading-[1.78];
+  }
+
+  .post-content h2 {
+    @apply text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 mt-10 sm:mt-12 mb-4 tracking-tight border-b border-stone-200 dark:border-zinc-800 pb-2.5 leading-snug scroll-mt-24;
+  }
+
+  .post-content h3 {
+    @apply text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-100 mt-8 sm:mt-9 mb-3 tracking-tight leading-snug scroll-mt-24;
+  }
+
+  .post-content h4 {
+    @apply text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100 mt-7 mb-2.5 leading-snug scroll-mt-24;
+  }
+
+  .post-content ul {
+    list-style-type: disc;
+    @apply my-5 pl-6 space-y-2 text-zinc-800 dark:text-zinc-200;
+  }
+
+  .post-content ol {
+    list-style-type: decimal;
+    @apply my-5 pl-6 space-y-2 text-zinc-800 dark:text-zinc-200;
+  }
+
+  .post-content li {
+    @apply my-1 leading-[1.72];
+  }
+
+  .post-content ul ul {
+    list-style-type: circle;
+    @apply my-2 pl-5 space-y-1;
+  }
+
+  .post-content ol ol {
+    list-style-type: lower-alpha;
+    @apply my-2 pl-5 space-y-1;
+  }
+
+  .post-content a {
+    @apply text-emerald-700 dark:text-emerald-400 font-medium underline underline-offset-4 decoration-emerald-700/35 dark:decoration-emerald-400/35 hover:decoration-emerald-700 dark:hover:decoration-emerald-400 transition-colors;
+  }
+
+  .post-content blockquote {
+    @apply my-7 pl-4 py-2 border-l-2 border-emerald-600 dark:border-emerald-400 italic text-zinc-600 dark:text-zinc-300 bg-stone-100/60 dark:bg-zinc-900/50 rounded-r-lg;
+  }
+
+  .post-content blockquote p {
+    @apply mb-0;
+  }
+
+  .post-content hr {
+    @apply my-10 border-stone-200 dark:border-zinc-800;
+  }
+
+  .post-content table {
+    @apply block sm:table w-full overflow-x-auto my-6 sm:my-8 border-collapse text-xs sm:text-sm rounded-lg border border-stone-200 dark:border-zinc-800;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .post-content th {
+    @apply bg-stone-100 dark:bg-zinc-900 font-semibold text-zinc-900 dark:text-zinc-100 px-3 sm:px-4 py-2.5 text-left border-b border-stone-200 dark:border-zinc-800 whitespace-nowrap;
+  }
+
+  .post-content td {
+    @apply px-3 sm:px-4 py-2.5 border-b border-stone-200/70 dark:border-zinc-800/70 text-zinc-700 dark:text-zinc-300;
+  }
+
+  .post-content tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .post-content pre {
+    @apply max-w-full overflow-x-auto rounded-lg;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .post-content code:not(pre code) {
+    @apply px-1.5 py-0.5 rounded text-[13.5px] sm:text-[14px] font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-stone-200/80 dark:border-zinc-700/80 break-words;
+  }
+
+  .post-content img {
+    @apply max-w-full h-auto rounded-lg my-6 sm:my-8 mx-auto border border-stone-200/80 dark:border-zinc-800/80;
+  }
+}
+
+/* Subtle Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
