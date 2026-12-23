@@ -197,3 +197,9 @@ Dengan mengembalikan praktik dasar ke standar *Zero Trust*, kita dapat memastika
 * [CISA Advisory — Supply Chain & CI/CD Hardening Guidance](https://www.cisa.gov/resources-tools/all-resources/alerts-advisories)
 * [SLSA Framework (Supply-chain Levels for Software Artifacts) Specifications](https://slsa.dev)
 * [GitHub Docs — About security hardening for GitHub Actions (OIDC & SHA Pinning)](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions)
+
+### Baca Juga
+
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
+- [Refactoring Arsitektur Jenkins CI/CD: Mengapa Groovy load Adalah Anti-Pattern](/2026/08/29/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)

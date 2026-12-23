@@ -1,8 +1,6 @@
 ---
 layout: post
-title: >-
-  Belajar Mengelola Infrastruktur Kesehatan Digital Skala Nasional: From Private
-  Sector ke GovTech
+title: 'Mengelola Infrastruktur Kesehatan Digital Skala Nasional: Catatan DevOps & SRE'
 date: '2026-12-19 07:00:00 +0700'
 categories:
   - Career
@@ -124,3 +122,9 @@ Pada akhirnya, esensi dari *engineering*—di mana pun kita berkarya—adalah me
 ---
 
 > *"Setiap sektor memiliki medan perjuangannya sendiri. Keahlian terbaik seorang engineer lahir dari kemampuannya beradaptasi dan membawa manfaat di mana pun ia ditempatkan."*
+
+### Baca Juga
+
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)

@@ -14,6 +14,9 @@ tags:
 description: >-
   Panduan membangun guardrails keamanan Agen AI pada klaster Amazon EKS untuk
   membatasi hak akses sistem otonom secara terprogram.
+excerpt: >-
+  Panduan membangun guardrails keamanan Agen AI pada klaster Amazon EKS untuk
+  membatasi hak akses sistem otonom secara terprogram.
 reading_time: 5 min read
 image: /assets/images/og/membangun-guardrails-keamanan-agen-ai-eks.webp
 mermaid: true
@@ -147,5 +150,11 @@ Bagaimana tim Anda mengamankan sistem otomatisasi dan agen AI saat ini? Apakah s
 * [Martin Fowler: Circuit Breaker Pattern in Cloud Systems](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 ---
+
+### Baca Juga
+
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

@@ -14,6 +14,9 @@ tags:
 description: >-
   Strategi praktis bagi junior engineer untuk memanfaatkan kecerdasan buatan
   sebagai pengungkit karir tanpa kehilangan esensi kemampuan teknis mendasar.
+excerpt: >-
+  Strategi praktis bagi junior engineer untuk memanfaatkan kecerdasan buatan
+  sebagai pengungkit karir tanpa kehilangan esensi kemampuan teknis mendasar.
 reading_time: 4 min read
 image: /assets/images/ai-superpower-junior.webp
 mermaid: true
@@ -119,5 +122,11 @@ Sebagai *engineer*, strategi apa yang paling efektif bagi Anda dalam memanfaatka
 3. [**PwC**](https://www.pwc.com/us/en/tech-effect/ai-analytics/generative-ai-for-software-development.html) - *10 ways GenAI improves software development* (Tren transisi peran pengembang menuju AI-augmented system designers).
 
 ---
+
+### Baca Juga
+
+- [Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer](/2026/08/17/outsource-thinking-vs-understanding-ai/)
+- [Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026](/2026/09/10/membongkar-mitos-entry-level-devops-2019-vs-now/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

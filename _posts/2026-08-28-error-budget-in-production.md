@@ -249,4 +249,10 @@ Bagaimana tim Anda menyeimbangkan antara kecepatan rilis fitur dan kestabilan si
 
 ---
 
+### Baca Juga
+
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Mengelola Infrastruktur Kesehatan Digital Skala Nasional: Catatan DevOps & SRE](/2026/12/19/membangun-jembatan-digital-ke-sektor-kesehatan-nasional/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

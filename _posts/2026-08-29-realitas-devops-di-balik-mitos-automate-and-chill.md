@@ -228,4 +228,10 @@ Pernahkah Anda mengalami badai alarm atau insiden CrashLoopBackOff di jam-jam ge
 
 ---
 
+### Baca Juga
+
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [Refactoring Arsitektur Jenkins CI/CD: Mengapa Groovy load Adalah Anti-Pattern](/2026/08/29/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

@@ -13,6 +13,9 @@ tags:
 description: >-
   Penerapan alur kerja AI tanpa pembenahan proses bisnis internal hanya akan
   mempercepat kekacauan operasional organisasi Anda.
+excerpt: >-
+  Penerapan alur kerja AI tanpa pembenahan proses bisnis internal hanya akan
+  mempercepat kekacauan operasional organisasi Anda.
 reading_time: 6 min read
 image: /assets/images/xplore_day_2026_photo_1.webp
 mermaid: true
@@ -150,5 +153,11 @@ Apakah tim Anda sudah memiliki alur kerja yang rapi sebelum mengadopsi AI, atau 
 * [Gene Kim: The Phoenix Project & DevOps Principles](https://itrevolution.com/book/the-phoenix-project/)
 
 ---
+
+### Baca Juga
+
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Jangan Suruh AI Agent Mengawasi Dirinya Sendiri
+title: 'Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri'
 date: '2026-12-21 21:30:00 +0700'
 categories:
   - DevOps
@@ -80,3 +80,9 @@ Model bahasa sangat cepat menulis kode di lapisan abstraksi tinggi, mulai dari *
 * **Jejak rahasia di level OS:** Menaruh API key di *environment variable* atau berkas `.env` di *workspace* agen sangat berisiko karena setiap proses anak bisa membacanya lewat perintah *shell* atau `/proc/<pid>/environ`. Pemahaman *trust boundary* di level OS menjelaskan mengapa kredensial perlu dipindah ke *short-lived token* (OIDC/STS) atau injeksi di level *proxy*.
 
 Secerdas apa pun model AI, di mata mesin ia tetaplah proses biasa di atas sistem operasi. Abstraksi boleh terus naik, tetapi keamanan selalu ditegakkan di lapisan terbawah: di *kernel*, *filesystem*, dan paket jaringan.
+
+### Baca Juga
+
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)

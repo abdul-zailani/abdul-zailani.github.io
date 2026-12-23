@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Outsource Thinking vs Deep Understanding di Era AI
+title: 'Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer'
 date: '2026-08-17 08:30:00 +0700'
 categories:
   - Karir
@@ -11,6 +11,9 @@ tags:
   - Mindset
   - Career
 description: >-
+  Mengapa mengandalkan AI untuk berpikir kritis adalah jebakan berbahaya bagi
+  insinyur perangkat lunak dan bagaimana membangun pemahaman mendalam.
+excerpt: >-
   Mengapa mengandalkan AI untuk berpikir kritis adalah jebakan berbahaya bagi
   insinyur perangkat lunak dan bagaimana membangun pemahaman mendalam.
 reading_time: 4 min read
@@ -122,5 +125,11 @@ Bagaimana Anda memanfaatkan AI dalam alur kerja harian? Apakah lebih sering mend
 * [Martin Fowler: Patterns of Distributed Systems Architecture](https://martinfowler.com/articles/patterns-of-distributed-systems/)
 
 ---
+
+### Baca Juga
+
+- [Menjadi Junior Engineer Superpower di Era AI: Panduan Bertumbuh Cepat](/2026/08/18/ai-superpower-junior-engineer/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
