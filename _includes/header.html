@@ -1,10 +1,10 @@
-<header style="view-transition-name: site-header;" class="sticky top-0 left-0 w-full z-50 bg-[#FFFEFC]/95 dark:bg-slate-950/90 backdrop-blur-md border-b-2 border-[#0F2942]/15 dark:border-slate-800 shadow-xs transition-colors duration-300">
+<header style="view-transition-name: site-header;" class="sticky top-0 left-0 w-full z-50 bg-[#FAFAF8]/95 dark:bg-slate-950/90 backdrop-blur-md border-b-2 border-[#1A2634]/15 dark:border-slate-800 shadow-xs transition-colors duration-300">
   <div class="h-1 w-full hazard-stripe" aria-hidden="true"></div>
   <div class="max-w-[1200px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
     <!-- Brand Logo / Name -->
     <div class="flex items-center min-w-0">
-      <a class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#0F2942] dark:text-slate-100 hover:text-[#EA580C] dark:hover:text-orange-400 transition-all duration-200 flex items-center gap-2.5 group truncate" href="/">
-        <span class="w-7 h-7 shrink-0 rounded-md bg-[#0F2942] text-amber-400 flex items-center justify-center shadow-xs group-hover:bg-[#EA580C] group-hover:text-white transition-colors duration-200">
+      <a class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#1A2634] dark:text-slate-100 hover:text-[#D97706] dark:hover:text-amber-400 transition-all duration-200 flex items-center gap-2.5 group truncate" href="/">
+        <span class="w-7 h-7 shrink-0 rounded-md bg-[#1A2634] text-amber-300 flex items-center justify-center shadow-xs group-hover:bg-[#D97706] group-hover:text-white transition-colors duration-200">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">anchor</span>
         </span>
         <span class="font-bold truncate">Abdul Aziz Zailani</span>
@@ -14,10 +14,10 @@
 
     <!-- Desktop Navigation -->
     <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url == '/' or page.url == '/index.html' %}!text-white bg-[#0F2942] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#0F2942] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/">About</a>
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/projects/' %}!text-white bg-[#0F2942] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#0F2942] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/projects/">Projects</a>
-      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/blog/' %}!text-white bg-[#0F2942] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#0F2942] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/blog/">Blog</a>
-      <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold !text-[#C2410C] dark:!text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50 transition-all duration-200" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url == '/' or page.url == '/index.html' %}!text-white bg-[#1A2634] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#1A2634] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/">About</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/projects/' %}!text-white bg-[#1A2634] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#1A2634] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/projects/">Projects</a>
+      <a class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 {% if page.url contains '/blog/' %}!text-white bg-[#1A2634] shadow-xs{% else %}!text-[#334E68] dark:!text-slate-300 hover:!text-[#1A2634] dark:hover:!text-white hover:bg-[#EFECE6] dark:hover:bg-slate-900/80{% endif %}" href="/blog/">Blog</a>
+      <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold !text-[#B45309] dark:!text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-all duration-200" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
         <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
         <span>CV</span>
       </a>
@@ -25,14 +25,14 @@
       <div class="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
 
       <!-- Search Trigger Button -->
-      <button id="search-open-button" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[#334E68] hover:text-[#0F2942] dark:text-slate-400 dark:hover:text-slate-100 bg-[#EFECE6]/90 dark:bg-slate-900/90 hover:bg-[#E5E0D5] dark:hover:bg-slate-800/80 border border-[#D9D4C9] dark:border-slate-800/80 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]" aria-label="Search posts (Cmd+K)">
+      <button id="search-open-button" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-[#334E68] hover:text-[#1A2634] dark:text-slate-400 dark:hover:text-slate-100 bg-[#EFECE6]/90 dark:bg-slate-900/90 hover:bg-[#E5E0D5] dark:hover:bg-slate-800/80 border border-[#D9D4C9] dark:border-slate-800/80 rounded-lg transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]" aria-label="Search posts (Cmd+K)">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
         <span>Search</span>
         <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded shadow-2xs text-slate-500 dark:text-slate-400">⌘K</kbd>
       </button>
 
       <!-- Theme Toggle Button -->
-      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-[#334E68] hover:text-[#0F2942] dark:text-slate-400 dark:hover:text-slate-100 hover:bg-[#EFECE6] dark:hover:bg-slate-800/80 border border-transparent hover:border-[#D9D4C9] dark:hover:border-slate-700 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]" aria-label="Toggle dark mode">
+      <button id="theme-toggle" type="button" class="p-2 rounded-lg text-[#334E68] hover:text-[#1A2634] dark:text-slate-400 dark:hover:text-slate-100 hover:bg-[#EFECE6] dark:hover:bg-slate-800/80 border border-transparent hover:border-[#D9D4C9] dark:hover:border-slate-700 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]" aria-label="Toggle dark mode">
         <svg class="w-[18px] h-[18px] hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         <svg class="w-[18px] h-[18px] block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
@@ -40,25 +40,25 @@
 
     <!-- Mobile Navigation Actions -->
     <div class="flex items-center gap-1 sm:gap-2 md:hidden shrink-0">
-      <button id="mobile-theme-toggle" type="button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#0F2942] dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-orange-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg transition-colors" aria-label="Toggle dark mode">
+      <button id="mobile-theme-toggle" type="button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1A2634] dark:text-slate-300 hover:text-[#B45309] dark:hover:text-amber-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-lg transition-colors" aria-label="Toggle dark mode">
         <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
-      <button id="mobile-search-open-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#0F2942] dark:text-slate-300 hover:text-[#EA580C] dark:hover:text-orange-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg transition-colors" aria-label="Search">
+      <button id="mobile-search-open-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1A2634] dark:text-slate-300 hover:text-[#D97706] dark:hover:text-amber-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-lg transition-colors" aria-label="Search">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
       </button>
-      <button id="mobile-menu-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#0F2942] dark:text-slate-300 hover:text-[#EA580C] dark:hover:text-orange-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded-lg transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+      <button id="mobile-menu-button" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1A2634] dark:text-slate-300 hover:text-[#D97706] dark:hover:text-amber-400 hover:bg-[#EFECE6] dark:hover:bg-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-lg transition-colors" aria-label="Toggle Menu" aria-expanded="false">
         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-b border-[#D9D4C9] dark:border-slate-800 bg-[#FFFEFC]/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-fade-in-down shadow-lg">
-    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url == '/' or page.url == '/index.html' %}!text-white bg-[#0F2942]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/">About</a>
-    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/projects/' %}!text-white bg-[#0F2942]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
-    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/blog/' %}!text-white bg-[#0F2942]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
-    <a class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-base font-semibold !text-[#C2410C] dark:!text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50 transition-colors" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
+  <div id="mobile-menu" class="hidden md:hidden border-b border-[#D9D4C9] dark:border-slate-800 bg-[#FAFAF8]/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1.5 animate-fade-in-down shadow-lg">
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url == '/' or page.url == '/index.html' %}!text-white bg-[#1A2634]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/">About</a>
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/projects/' %}!text-white bg-[#1A2634]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/projects/">Projects</a>
+    <a class="block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors {% if page.url contains '/blog/' %}!text-white bg-[#1A2634]{% else %}!text-[#334E68] dark:!text-slate-300 hover:bg-[#EFECE6] dark:hover:bg-slate-900{% endif %}" href="/blog/">Blog</a>
+    <a class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-base font-semibold !text-[#B45309] dark:!text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-colors" href="https://abdul-zailani.github.io/resume-as-code/out/cv.pdf" download="cv-abdul-aziz-zailani.pdf" target="_blank" rel="noopener noreferrer">
       <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
       <span>Download CV (PDF)</span>
     </a>
@@ -69,7 +69,7 @@
     <div id="search-modal-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden animate-scale-in">
       <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800">
         <div class="flex items-center gap-2.5 text-slate-900 dark:text-slate-100 font-semibold text-sm">
-          <span class="material-symbols-outlined text-[20px] text-[#EA580C] dark:text-orange-400">search</span>
+          <span class="material-symbols-outlined text-[20px] text-[#D97706] dark:text-amber-400">search</span>
           <span>Search Articles & Content</span>
         </div>
         <button id="search-close-button" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Close search">

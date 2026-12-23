@@ -106,6 +106,7 @@ DEPENDENCIES
   jekyll-seo-tag (~> 2.8)
   jekyll-sitemap (~> 1.4)
   minima (~> 2.5)
+  sass-embedded (~> 1.69)
   webrick (~> 1.8)
 
 BUNDLED WITH
