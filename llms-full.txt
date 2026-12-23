@@ -1,6 +1,6 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-22T16:27:29.288Z
+Generated At: 2026-12-23T14:11:48.506Z
 
 ---
 
@@ -206,10 +206,10 @@ Bagi **rekruter & hiring manager**, menyusun deskripsi pekerjaan yang terfokus a
 URL: https://abdul-zailani.github.io/2026/12/19/membangun-jembatan-digital-ke-sektor-kesehatan-nasional/
 Date: 2026-12-19 07:00:00 +0700
 Reading Time: 3 min read
-Tags: career, infrastructure, public-service, govtech, scale, reliability, digital-health
+Tags: career, devops, sre, infrastructure, cloud-infrastructure, public-service, govtech, peruri, scale, reliability, digital-health
 
 ## Summary
-Refleksi transisi dari sektor swasta ke infrastruktur kesehatan nasional—tentang bagaimana setiap sektor memiliki tantangan, konteks, dan prioritas teknisnya masing-masing.
+Refleksi DevOps dan SRE dalam transisi dari sektor swasta ke infrastruktur kesehatan nasional di ekosistem GovTech (Peruri INA Digital Health)—tantangan skala, keandalan publik, dan prioritas teknis.
 
 ## Content
 <div class="my-8 text-center">

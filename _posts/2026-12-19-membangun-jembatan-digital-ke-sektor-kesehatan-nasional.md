@@ -9,16 +9,20 @@ categories:
   - Cloud Infrastructure
 tags:
   - career
+  - devops
+  - sre
   - infrastructure
+  - cloud-infrastructure
   - public-service
   - govtech
+  - peruri
   - scale
   - reliability
   - digital-health
 description: >-
-  Refleksi transisi dari sektor swasta ke infrastruktur kesehatan
-  nasional—tentang bagaimana setiap sektor memiliki tantangan, konteks, dan
-  prioritas teknisnya masing-masing.
+  Refleksi DevOps dan SRE dalam transisi dari sektor swasta ke infrastruktur
+  kesehatan nasional di ekosistem GovTech (Peruri INA Digital Health)—tantangan
+  skala, keandalan publik, dan prioritas teknis.
 excerpt: >-
   Setiap sektor memiliki konteks teknisnya sendiri. Dari inovasi cepat di sektor
   swasta hingga keandalan publik di skala nasional, ini pelajaran tentang
