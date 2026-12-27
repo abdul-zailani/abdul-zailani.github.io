@@ -74,3 +74,9 @@ Menjaga sistem tetap aman dan pulih cepat saat jumlah personel terbatas bergantu
 ## Penutup
 
 Kesiapan operasional di hari libur mencerminkan kedisiplinan arsitektur sepanjang tahun. Sistem yang tangguh tetap mampu membatasi kerusakan saat harus berjalan dalam mode darurat, sehingga tim yang berjaga bisa memulihkan layanan secara bertahap tanpa mengorbankan integritas data.
+
+### Baca Juga
+
+- [Jangan Suruh AI Agent Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
+- [Pipeline Hijau Bukan Pipeline Aman: Keamanan CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [Error Budget in Production](/2026/08/28/error-budget-in-production/)
