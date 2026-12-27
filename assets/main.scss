@@ -20,8 +20,7 @@
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
-@layer base {
-  :root {
+:root {
     /* Color Palette - Harbor Theme & High Contrast WCAG 2.1 Compliant */
     --surface: #F5F3EF;
     --surface-dim: #E7E4DC;
@@ -128,6 +127,17 @@
   code {
     padding: 0.2em 0.4em;
   }
+
+.dark .post-content,
+.dark .post-content p,
+.dark .post-content li,
+.dark .post-content strong,
+.dark .post-content em,
+.dark .post-content h2,
+.dark .post-content h3,
+.dark .post-content h4,
+.dark .post-header h1 {
+  color: var(--on-surface);
 }
 
 .post-title {
