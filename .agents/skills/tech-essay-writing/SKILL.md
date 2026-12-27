@@ -32,6 +32,10 @@ Tujuan utama skill ini adalah menghasilkan tulisan opini/pemikiran (*thought lea
   2. **Realita Operasional & Kasus Nyata:** Hadirkan 2–3 contoh kegagalan/kasus konkret di produksi secara padat, fokus pada pola pikir dan asumsi yang salah.
   3. **Prinsip & Kebiasaan Praktis:** Rangkum 3 poin mindset atau kebiasaan kerja yang realistis untuk mengatasi dilema tersebut.
   4. **Penutup:** 1 paragraf sintesis yang menegaskan perspektif praktisi tanpa *comment-bait*.
+- **Format Judul & Kelengkapan Standar Artikel:**
+  - **Judul (`title`):** Gunakan pola `[Topik/Konteks Tajam]: [Subjudul Teknis/Pernyataan Praktisi]` (contoh: `Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri`).
+  - **Cover Image:** Pasang `image: /assets/images/<slug>.webp` di *frontmatter* dan blok `<figure><picture>` (WebP + *fallback* JPG/PNG) di awal artikel.
+  - **Tautan Internal (`### Baca Juga`):** Di bagian paling bawah setelah Penutup, wajib sertakan `### Baca Juga` berisi 3 tautan internal ke artikel relevan di `_posts/` menggunakan format `/YYYY/MM/DD/<slug>/`.
 
 ---
 
