@@ -1,6 +1,8 @@
 ---
 layout: post
-title: Libur Panjang dan Uji Nyali Ketahanan Sistem Produksi
+title: >-
+  Keamanan Siber Libur Panjang: Menguji Isolasi Sistem Saat Tim Mode Skeleton
+  Crew
 date: '2026-12-27 23:20:00 +0700'
 categories:
   - SRE

@@ -1,10 +1,10 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-27T16:43:12.334Z
+Generated At: 2026-12-27T16:55:45.255Z
 
 ---
 
-# Libur Panjang dan Uji Nyali Ketahanan Sistem Produksi
+# Keamanan Siber Libur Panjang: Menguji Isolasi Sistem Saat Tim Mode Skeleton Crew
 URL: https://abdul-zailani.github.io/2026/12/27/libur-panjang-dan-uji-ketahanan-sistem-produksi/
 Date: 2026-12-27 23:20:00 +0700
 Reading Time: 4 min read
