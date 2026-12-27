@@ -1,6 +1,6 @@
 # Abdul Aziz Zailani - Complete Technical Blog Corpus
 Site URL: https://abdul-zailani.github.io
-Generated At: 2026-12-27T16:29:43.307Z
+Generated At: 2026-12-27T16:37:56.302Z
 
 ---
 
@@ -68,10 +68,10 @@ Kesiapan operasional di hari libur mencerminkan kedisiplinan arsitektur sepanjan
 
 ---
 
-# Jangan Suruh AI Agent Mengawasi Dirinya Sendiri
+# Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri
 URL: https://abdul-zailani.github.io/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/
 Date: 2026-12-21 21:30:00 +0700
-Reading Time: 5 min read
+Reading Time: 6 min read
 Tags: AI Agent, Sandboxing, Linux, DevSecOps, Mindset
 
 ## Summary
@@ -136,6 +136,12 @@ Model bahasa sangat cepat menulis kode di lapisan abstraksi tinggi, mulai dari *
 * **Jejak rahasia di level OS:** Menaruh API key di *environment variable* atau berkas `.env` di *workspace* agen sangat berisiko karena setiap proses anak bisa membacanya lewat perintah *shell* atau `/proc/<pid>/environ`. Pemahaman *trust boundary* di level OS menjelaskan mengapa kredensial perlu dipindah ke *short-lived token* (OIDC/STS) atau injeksi di level *proxy*.
 
 Secerdas apa pun model AI, di mata mesin ia tetaplah proses biasa di atas sistem operasi. Abstraksi boleh terus naik, tetapi keamanan selalu ditegakkan di lapisan terbawah: di *kernel*, *filesystem*, dan paket jaringan.
+
+### Baca Juga
+
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)
 
 
 ---
@@ -266,14 +272,14 @@ Bagi **rekruter & hiring manager**, menyusun deskripsi pekerjaan yang terfokus a
 
 ---
 
-# Belajar Mengelola Infrastruktur Kesehatan Digital Skala Nasional: From Private Sector ke GovTech
+# Mengelola Infrastruktur Kesehatan Digital Skala Nasional: Catatan DevOps & SRE
 URL: https://abdul-zailani.github.io/2026/12/19/membangun-jembatan-digital-ke-sektor-kesehatan-nasional/
 Date: 2026-12-19 07:00:00 +0700
-Reading Time: 3 min read
-Tags: career, infrastructure, public-service, govtech, scale, reliability, digital-health
+Reading Time: 4 min read
+Tags: career, devops, sre, infrastructure, cloud-infrastructure, public-service, govtech, peruri, scale, reliability, digital-health
 
 ## Summary
-Refleksi transisi dari sektor swasta ke infrastruktur kesehatan nasional—tentang bagaimana setiap sektor memiliki tantangan, konteks, dan prioritas teknisnya masing-masing.
+Refleksi DevOps dan SRE dalam transisi dari sektor swasta ke infrastruktur kesehatan nasional di ekosistem GovTech (Peruri INA Digital Health)—tantangan skala, keandalan publik, dan prioritas teknis.
 
 ## Content
 <div class="my-8 text-center">
@@ -369,6 +375,12 @@ Pada akhirnya, esensi dari *engineering*—di mana pun kita berkarya—adalah me
 
 > *"Setiap sektor memiliki medan perjuangannya sendiri. Keahlian terbaik seorang engineer lahir dari kemampuannya beradaptasi dan membawa manfaat di mana pun ia ditempatkan."*
 
+### Baca Juga
+
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+
 
 ---
 
@@ -425,6 +437,12 @@ AI sangat membantu untuk mempercepat penulisan konfigurasi, tetapi tanggung jawa
 > *"There are no real shortcuts in DevOps. Master the basics, and the advanced tools will actually make sense."*
 
 Terraform, Kubernetes, dan AI adalah alat pengungkit bagi engineer yang sudah mengerti cara kerja sistem di bawahnya. Ketika fondasi Linux dan jaringan sudah matang, alat-alat di lapisan atas menjadi jauh lebih mudah dikendalikan.
+
+### Baca Juga
+
+- [Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026](/2026/09/10/membongkar-mitos-entry-level-devops-2019-vs-now/)
+- [Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer](/2026/08/17/outsource-thinking-vs-understanding-ai/)
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)
 
 
 ---
@@ -607,6 +625,12 @@ Dengan mengembalikan praktik dasar ke standar *Zero Trust*, kita dapat memastika
 * [SLSA Framework (Supply-chain Levels for Software Artifacts) Specifications](https://slsa.dev)
 * [GitHub Docs — About security hardening for GitHub Actions (OIDC & SHA Pinning)](https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions)
 
+### Baca Juga
+
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
+- [Refactoring Arsitektur Jenkins CI/CD: Mengapa Groovy load Adalah Anti-Pattern](/2026/08/29/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)
+
 
 ---
 
@@ -770,6 +794,12 @@ Apakah Anda sedang merasakan ketatnya persyaratan lowongan kerja DevOps saat ini
     <li><strong class="text-text-primary">T-Shaped Skillset</strong> (Keahlian Berbentuk T) : Kerangka kompetensi di mana seseorang memiliki pemahaman mendalam pada satu bidang spesifik (garis vertikal) sekaligus pemahaman dasar yang luas di berbagai bidang terkait (garis horizontal).</li>
   </ul>
 </div>
+
+### Baca Juga
+
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
+- [Menjadi Junior Engineer Superpower di Era AI: Panduan Bertumbuh Cepat](/2026/08/18/ai-superpower-junior-engineer/)
 
 [← Kembali ke Beranda Blog]({{ '/blog/' | relative_url }})
 
@@ -976,6 +1006,12 @@ Tiga tindakan yang bisa Anda jalankan hari ini untuk mengamankan kluster:
     <li><strong>Blast Radius</strong>: Skala atau luasnya dampak kerusakan yang ditimbulkan pada infrastruktur dan bisnis ketika sebuah insiden keamanan atau kegagalan sistem terjadi.</li>
   </ul>
 </div>
+
+### Baca Juga
+
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [SRE & Security Handbook: Modern Identity & Authentication Infrastructure](/2026/08/21/modern-identity-and-auth-handbook/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -1192,6 +1228,12 @@ Pernahkah Anda mengalami badai alarm atau insiden CrashLoopBackOff di jam-jam ge
 
 ---
 
+### Baca Juga
+
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [Refactoring Arsitektur Jenkins CI/CD: Mengapa Groovy load Adalah Anti-Pattern](/2026/08/29/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
 
@@ -1200,7 +1242,7 @@ Pernahkah Anda mengalami badai alarm atau insiden CrashLoopBackOff di jam-jam ge
 # Refactoring Arsitektur Jenkins CI/CD: Mengapa Menggunakan Groovy 'load' Adalah Anti-Pattern dan Cara Memperbaikinya
 URL: https://abdul-zailani.github.io/2026/08/29/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern/
 Date: 2026-08-29 21:40:00 +0700
-Reading Time: 10 min read
+Reading Time: 11 min read
 Tags: Jenkins, CI/CD, DevOps, Shared Library, JCasC, Groovy, SRE, Platform Engineering
 
 ## Summary
@@ -1579,6 +1621,12 @@ Apakah arsitektur CI/CD di tim Anda masih menggunakan pendekatan pemuatan skrip 
 
 ---
 
+### Baca Juga
+
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
 
@@ -1817,6 +1865,12 @@ Bagaimana tim Anda menyeimbangkan antara kecepatan rilis fitur dan kestabilan si
 * [Sloth: Easy Prometheus SLO generator](https://sloth.dev/)
 
 ---
+
+### Baca Juga
+
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+- [Overload Tooling dalam DevOps Modern: Solusi Platform Engineering](/2026/08/16/overload-tooling-devops-modern/)
+- [Mengelola Infrastruktur Kesehatan Digital Skala Nasional: Catatan DevOps & SRE](/2026/12/19/membangun-jembatan-digital-ke-sektor-kesehatan-nasional/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -2075,6 +2129,12 @@ Bagaimana tim Anda mengelola token sesi dan autentikasi pengguna saat ini? Apaka
 
 ---
 
+### Baca Juga
+
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
+- [Pipeline Hijau ≠ Pipeline Aman: Realitas Keamanan Supply Chain & CI/CD](/2026/12/18/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
 
@@ -2083,7 +2143,7 @@ Bagaimana tim Anda mengelola token sesi dan autentikasi pengguna saat ini? Apaka
 # Menjadi Junior Engineer Superpower di Era AI: Panduan Bertumbuh Cepat
 URL: https://abdul-zailani.github.io/2026/08/18/ai-superpower-junior-engineer/
 Date: 2026-08-18 09:00:00 +0700
-Reading Time: 4 min read
+Reading Time: 5 min read
 Tags: Karir, Junior Engineer, AI, Productivity, Software Engineering
 
 ## Summary
@@ -2190,12 +2250,18 @@ Sebagai *engineer*, strategi apa yang paling efektif bagi Anda dalam memanfaatka
 
 ---
 
+### Baca Juga
+
+- [Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer](/2026/08/17/outsource-thinking-vs-understanding-ai/)
+- [Membongkar Mitos Entry-Level DevOps: Dari Payung 2019 ke Labirin Fraktal 2026](/2026/09/10/membongkar-mitos-entry-level-devops-2019-vs-now/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
+
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
 
 ---
 
-# Outsource Thinking vs Deep Understanding di Era AI
+# Outsource Thinking vs Deep Understanding: Jebakan AI Coding bagi Software Engineer
 URL: https://abdul-zailani.github.io/2026/08/17/outsource-thinking-vs-understanding-ai/
 Date: 2026-08-17 08:30:00 +0700
 Reading Time: 4 min read
@@ -2308,6 +2374,12 @@ Bagaimana Anda memanfaatkan AI dalam alur kerja harian? Apakah lebih sering mend
 * [Martin Fowler: Patterns of Distributed Systems Architecture](https://martinfowler.com/articles/patterns-of-distributed-systems/)
 
 ---
+
+### Baca Juga
+
+- [Menjadi Junior Engineer Superpower di Era AI: Panduan Bertumbuh Cepat](/2026/08/18/ai-superpower-junior-engineer/)
+- [Bahaya Shortcut DevOps: Belajar Terraform & AI Tanpa Fondasi Linux](/2026/12/19/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka/)
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -2431,6 +2503,12 @@ Bagaimana kondisi tumpukan perkakas di organisasi Anda saat ini? Apakah Anda mer
 * [Gartner: Platform Engineering as a Top Strategic Technology Trend](https://www.gartner.com/en/articles/what-is-platform-engineering)
 
 ---
+
+### Baca Juga
+
+- [Realitas DevOps di Balik Mitos Automate and Chill](/2026/08/29/realitas-devops-di-balik-mitos-automate-and-chill/)
+- [Implementasi Error Budget di Produksi: Praktik Nyata Melampaui Teori SRE](/2026/08/28/error-budget-in-production/)
+- [Rekrutmen DevOps vs Realitas: Mengapa Lowongan Menuntut Skill 5 Tim?](/2026/12/19/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -2567,6 +2645,12 @@ Bagaimana dengan sistem di organisasi Anda saat ini? Apakah Anda sudah siap mend
 * [LangChain / LangGraph: Multi-Agent Orchestration Patterns](https://www.langchain.com/)
 
 ---
+
+### Baca Juga
+
+- [Alur Kerja AI: Mengapa AI Tidak Memperbaiki Proses Rusak](/2026/08/14/ai-tidak-menyelesaikan-alur-kerja-yang-rusak/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -2710,6 +2794,12 @@ Bagaimana tim Anda mengamankan sistem otomatisasi dan agen AI saat ini? Apakah s
 * [Martin Fowler: Circuit Breaker Pattern in Cloud Systems](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 ---
+
+### Baca Juga
+
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Dosa Fatal di Kubernetes: Bahaya Menyimpan Password di ConfigMap](/2026/08/30/bahaya-simpan-password-di-configmap-kubernetes/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 
@@ -2857,6 +2947,12 @@ Apakah tim Anda sudah memiliki alur kerja yang rapi sebelum mengadopsi AI, atau 
 * [Gene Kim: The Phoenix Project & DevOps Principles](https://itrevolution.com/book/the-phoenix-project/)
 
 ---
+
+### Baca Juga
+
+- [Mendesain Alur Kerja Agentic AI: Delegasi Otoritas Aman](/2026/08/16/mendesain-alur-kerja-agentic-ai/)
+- [Guardrails Keamanan Agen AI: Proteksi Otonom di Kubernetes EKS](/2026/08/16/membangun-guardrails-keamanan-agen-ai-eks/)
+- [Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri](/2026/12/21/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri/)
 
 [← Kembali ke Daftar Artikel]({{ '/blog/' | relative_url }})
 

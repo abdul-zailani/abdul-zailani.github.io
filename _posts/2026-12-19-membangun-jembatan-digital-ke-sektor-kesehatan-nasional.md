@@ -25,7 +25,7 @@ excerpt: >-
   Setiap sektor memiliki konteks teknisnya sendiri. Dari inovasi cepat di sektor
   swasta hingga keandalan publik di skala nasional, ini pelajaran tentang
   penyesuaian fokus engineering.
-reading_time: 3 min read
+reading_time: 4 min read
 image: /assets/images/og/membangun-jembatan-digital-ke-sektor-kesehatan-nasional.webp
 last_modified_at: '2026-12-19'
 ---

@@ -1,6 +1,8 @@
 ---
 layout: post
-title: 'Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri'
+title: >-
+  Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya
+  Sendiri
 date: '2026-12-21 21:30:00 +0700'
 categories:
   - DevOps
@@ -17,7 +19,7 @@ description: >-
 excerpt: >-
   Prompt guardrails gagal saat AI Agent menghadapi prompt injection. Pelajari
   studi kasus nyata, isolasi OS, dan mengapa fondasi low-level kembali krusial.
-reading_time: 5 min read
+reading_time: 6 min read
 image: /assets/images/ai-agent-sandboxing-isolation.webp
 last_modified_at: '2026-12-22'
 ---

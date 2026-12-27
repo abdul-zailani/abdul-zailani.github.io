@@ -17,7 +17,7 @@ description: >-
 excerpt: >-
   Strategi praktis bagi junior engineer untuk memanfaatkan kecerdasan buatan
   sebagai pengungkit karir tanpa kehilangan esensi kemampuan teknis mendasar.
-reading_time: 4 min read
+reading_time: 5 min read
 image: /assets/images/ai-superpower-junior.webp
 mermaid: true
 last_modified_at: '2026-12-19'
