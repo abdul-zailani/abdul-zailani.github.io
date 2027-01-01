@@ -1,3 +1,4 @@
+{%- assign placement = include.placement | default: 'footer' -%}
 {%- assign share_url = page.url | absolute_url -%}
 {%- assign share_title = page.title -%}
 {%- assign share_summary = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 180 -%}
@@ -6,19 +7,72 @@
 {%- assign encoded_title = share_title | url_encode -%}
 {%- assign encoded_text = share_full_text | url_encode -%}
 
-<section aria-label="Bagikan artikel" class="post-share-box mt-8 pt-6 border-t border-dashed border-border-subtle flex items-center gap-4">
-  <span class="font-mono text-xs font-semibold text-text-muted uppercase tracking-wider">Bagikan Artikel:</span>
+{%- capture share_popover_html -%}
+  {%- for platform in site.data.share.platforms -%}
+    {%- assign platform_href = platform.link | replace: 'TITLE', encoded_title | replace: 'TEXT', encoded_text | replace: 'URL', encoded_url -%}
+    <a href="{{ platform_href }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke {{ platform.type }}" aria-label="Bagikan ke {{ platform.type }}" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 {{ platform.hover_class }} transition-colors">
+      {%- if platform.fill_mode == 'currentColor' -%}
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ platform.svg }}</svg>
+      {%- else -%}
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ platform.svg }}</svg>
+      {%- endif -%}
+    </a>
+  {%- endfor -%}
 
-  <div class="relative inline-block">
+  <button type="button" data-share-action="copy-summary" title="Salin Judul, Ringkasan & Link" aria-label="Salin judul, ringkasan, dan link" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+  </button>
+
+  <button type="button" data-share-action="copy-link" title="Salin Link" aria-label="Salin link artikel" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+  </button>
+
+  <button type="button" data-share-action="story-card" title="Unduh Kartu Story (PNG)" aria-label="Unduh gambar Kartu Story" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#EA580C] dark:text-orange-400 border border-slate-200/80 dark:border-slate-700 hover:border-[#EA580C] transition-colors cursor-pointer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+  </button>
+{%- endcapture -%}
+
+{%- if placement == 'header' -%}
+<div class="share-widget relative inline-block shrink-0" data-placement="header">
+  <button
+    type="button"
+    data-share-trigger
+    class="flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:text-[#EA580C] dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C]/60 dark:hover:border-orange-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED] transition-all cursor-pointer"
+    aria-label="Bagikan artikel"
+    aria-expanded="false"
+    title="Bagikan artikel"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+  </button>
+
+  <div data-share-popover class="hidden absolute top-11 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 shadow-xl z-50 flex items-center gap-1.5">
+    {{ share_popover_html }}
+  </div>
+</div>
+{%- else -%}
+<section aria-label="Bagikan artikel" class="post-share-box my-8 p-4 sm:px-5 sm:py-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+  <div class="min-w-0">
+    <span class="font-mono text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider block">Bagikan Artikel</span>
+    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">Kirim judul, ringkasan, dan tautan catatan ini ke rekan Anda.</p>
+  </div>
+
+  <div class="share-widget relative inline-block shrink-0" data-placement="footer">
     <button
       id="share-trigger-btn"
       type="button"
-      class="share-trigger-btn flex items-center justify-center w-10 h-10 rounded-full bg-surface-secondary text-primary hover:bg-primary hover:text-on-primary border border-border-subtle focus-visible:ring-2 focus-visible:ring-secondary transition-all cursor-pointer"
+      data-share-trigger
+      class="flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-[#EA580C] dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C]/60 dark:hover:border-orange-400/60 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED] transition-all cursor-pointer"
       aria-label="Bagikan artikel"
       aria-expanded="false"
-      aria-controls="share-popover"
+      title="Bagikan artikel"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="18" cy="5" r="3"></circle>
         <circle cx="6" cy="12" r="3"></circle>
         <circle cx="18" cy="19" r="3"></circle>
@@ -27,30 +81,8 @@
       </svg>
     </button>
 
-    <!-- Desktop / Fallback Compact Icon Popover -->
-    <div id="share-popover" class="hidden absolute bottom-12 left-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 shadow-lg z-50 flex items-center gap-1.5">
-      {%- for platform in site.data.share.platforms -%}
-        {%- assign platform_href = platform.link | replace: 'TITLE', encoded_title | replace: 'TEXT', encoded_text | replace: 'URL', encoded_url -%}
-        <a href="{{ platform_href }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke {{ platform.type }}" aria-label="Bagikan ke {{ platform.type }}" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 {{ platform.hover_class }} transition-colors">
-          {%- if platform.fill_mode == 'currentColor' -%}
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ platform.svg }}</svg>
-          {%- else -%}
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ platform.svg }}</svg>
-          {%- endif -%}
-        </a>
-      {%- endfor -%}
-
-      <button id="copy-summary-btn" type="button" title="Salin Judul, Ringkasan & Link" aria-label="Salin judul, ringkasan, dan link" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-      </button>
-
-      <button id="copy-link-btn" type="button" title="Salin Link" aria-label="Salin link artikel" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-      </button>
-
-      <button id="download-card-btn" type="button" title="Unduh Kartu Story (PNG)" aria-label="Unduh gambar Kartu Story" class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#EA580C] dark:text-orange-400 border border-slate-200/80 dark:border-slate-700 hover:border-[#EA580C] transition-colors cursor-pointer">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-      </button>
+    <div id="share-popover" data-share-popover class="hidden absolute bottom-12 right-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2 shadow-xl z-50 flex items-center gap-1.5">
+      {{ share_popover_html }}
     </div>
   </div>
 </section>
@@ -67,7 +99,7 @@
     "slug": {{ page.slug | default: "post" | jsonify }},
     "authorName": {{ site.author.name | default: "Abdul Aziz Zailani" | jsonify }},
     "authorRole": {{ site.author.role | default: "Site Reliability Engineer / DevOps" | jsonify }},
-    "avatarUrl": {{ site.author.picture | default: "https://avatars.githubusercontent.com/u/15291772?v=4" | jsonify }},
+    "avatarUrl": {{ site.author.picture | default: "https://avatars.githubusercontent.com/u/199733690?v=4" | jsonify }},
     "siteHost": {{ site.url | default: "https://abdul-zailani.github.io" | jsonify }},
     "siteLabel": {{ site.url | default: "https://abdul-zailani.github.io" | remove: "https://" | remove: "http://" | jsonify }},
     "storyScriptUrl": {{ '/assets/js/story-card.js' | relative_url | jsonify }}
@@ -76,6 +108,9 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.__postSharingInit) return;
+    window.__postSharingInit = true;
+
     const dataEl = document.getElementById("post-share-data");
     if (!dataEl) return;
 
@@ -92,34 +127,19 @@
       ? `${shareTitle}\n\n${postData.desc}\n\n${shareUrl}`
       : `${shareTitle}\n\n${shareUrl}`;
 
-    const triggerBtn = document.getElementById("share-trigger-btn");
-    const popover = document.getElementById("share-popover");
-    const copySummaryBtn = document.getElementById("copy-summary-btn");
-    const copyLinkBtn = document.getElementById("copy-link-btn");
-    const storyBtn = document.getElementById("download-card-btn");
+    const widgets = Array.from(document.querySelectorAll(".share-widget"));
 
-    function openPopover() {
-      if (!popover || !triggerBtn) return;
-      popover.classList.remove("hidden");
-      triggerBtn.setAttribute("aria-expanded", "true");
+    function closeAllPopovers(exceptWidget) {
+      widgets.forEach((w) => {
+        if (w === exceptWidget) return;
+        const pop = w.querySelector("[data-share-popover]");
+        const btn = w.querySelector("[data-share-trigger]");
+        pop?.classList.add("hidden");
+        btn?.setAttribute("aria-expanded", "false");
+      });
     }
 
-    function closePopover() {
-      if (!popover || !triggerBtn) return;
-      popover.classList.add("hidden");
-      triggerBtn.setAttribute("aria-expanded", "false");
-    }
-
-    function togglePopover() {
-      if (!popover) return;
-      if (popover.classList.contains("hidden")) {
-        openPopover();
-      } else {
-        closePopover();
-      }
-    }
-
-    function flashCheck(btn) {
+    function flashCheck(btn, widget) {
       const svg = btn?.querySelector("svg");
       if (!svg) return;
       const orig = svg.innerHTML;
@@ -128,54 +148,22 @@
       setTimeout(() => {
         svg.innerHTML = orig;
         btn.classList.remove("border-emerald-500", "text-emerald-600", "dark:text-emerald-400");
-        closePopover();
+        const pop = widget?.querySelector("[data-share-popover]");
+        const trigger = widget?.querySelector("[data-share-trigger]");
+        pop?.classList.add("hidden");
+        trigger?.setAttribute("aria-expanded", "false");
       }, 1200);
     }
 
-    async function copyText(text, btn) {
+    async function copyText(text, btn, widget) {
       if (!navigator.clipboard) return;
       try {
         await navigator.clipboard.writeText(text);
-        flashCheck(btn);
+        flashCheck(btn, widget);
       } catch (err) {
         console.error("Clipboard copy failed:", err);
       }
     }
-
-    triggerBtn?.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: shareTitle,
-            text: postData.desc ? `${shareTitle}\n\n${postData.desc}` : shareTitle,
-            url: shareUrl
-          });
-        } catch (err) {
-          if (err.name !== "AbortError") {
-            togglePopover();
-          }
-        }
-      } else {
-        togglePopover();
-      }
-    });
-
-    document.addEventListener("click", (e) => {
-      if (popover && !popover.contains(e.target) && e.target !== triggerBtn && !triggerBtn?.contains(e.target)) {
-        closePopover();
-      }
-    });
-
-    copySummaryBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      copyText(shareSummaryText, copySummaryBtn);
-    });
-
-    copyLinkBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      copyText(shareUrl, copyLinkBtn);
-    });
 
     let storyLoaderPromise = null;
     function loadStoryCardScript() {
@@ -193,25 +181,72 @@
       return storyLoaderPromise;
     }
 
-    storyBtn?.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      storyBtn.style.opacity = "0.6";
-      try {
-        await loadStoryCardScript();
-        const imgBlob = await window.generateBlogStoryCard(postData);
-        const fileName = `story-${postData.slug || "article"}.png`;
-        const link = document.createElement("a");
-        const blobUrl = URL.createObjectURL(imgBlob);
-        link.href = blobUrl;
-        link.download = fileName;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
-        closePopover();
-      } catch (err) {
-        console.error("Story card error:", err);
-      } finally {
-        storyBtn.style.opacity = "1";
+    widgets.forEach((widget) => {
+      const triggerBtn = widget.querySelector("[data-share-trigger]");
+      const popover = widget.querySelector("[data-share-popover]");
+
+      triggerBtn?.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: shareTitle,
+              text: postData.desc ? `${shareTitle}\n\n${postData.desc}` : shareTitle,
+              url: shareUrl
+            });
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              closeAllPopovers(widget);
+              const isHidden = popover?.classList.toggle("hidden");
+              triggerBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+            }
+          }
+        } else {
+          closeAllPopovers(widget);
+          const isHidden = popover?.classList.toggle("hidden");
+          triggerBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        }
+      });
+
+      widget.querySelector('[data-share-action="copy-summary"]')?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(shareSummaryText, e.currentTarget, widget);
+      });
+
+      widget.querySelector('[data-share-action="copy-link"]')?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyText(shareUrl, e.currentTarget, widget);
+      });
+
+      widget.querySelector('[data-share-action="story-card"]')?.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        btn.style.opacity = "0.6";
+        try {
+          await loadStoryCardScript();
+          const imgBlob = await window.generateBlogStoryCard(postData);
+          const fileName = `story-${postData.slug || "article"}.png`;
+          const link = document.createElement("a");
+          const blobUrl = URL.createObjectURL(imgBlob);
+          link.href = blobUrl;
+          link.download = fileName;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          popover?.classList.add("hidden");
+          triggerBtn?.setAttribute("aria-expanded", "false");
+        } catch (err) {
+          console.error("Story card error:", err);
+        } finally {
+          btn.style.opacity = "1";
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!widgets.some((w) => w.contains(e.target))) {
+        closeAllPopovers(null);
       }
     });
   });
 </script>
+{%- endif -%}

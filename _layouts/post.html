@@ -20,7 +20,7 @@ layout: default
       </nav>
       
       <div class="sidebar-profile-mini flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 mt-auto">
-        <div class="w-9 h-9 rounded-full bg-cover border border-slate-300 dark:border-slate-700 shrink-0" style="background-image: url('https://avatars.githubusercontent.com/u/15291772?v=4');"></div>
+        <div class="w-9 h-9 rounded-full bg-cover border border-slate-300 dark:border-slate-700 shrink-0" style="background-image: url('{{ site.author.picture | default: "https://avatars.githubusercontent.com/u/199733690?v=4" }}');"></div>
         <div class="min-w-0">
           <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 block truncate">Abdul Aziz</span>
           <span class="text-[11px] text-slate-500 dark:text-slate-400 block truncate">SRE / DevOps</span>
@@ -34,24 +34,65 @@ layout: default
       <meta itemprop="proficiencyLevel" content="Expert">
       <meta itemprop="inLanguage" content="id-ID">
       {%- if page.tags -%}<meta itemprop="keywords" content="{{ page.tags | join: ', ' }}">{%- endif -%}
-      <header class="post-header mb-8 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <header class="post-header mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-slate-200 dark:border-slate-800">
+        {%- assign p_cats_str = page.categories | join: ',' | downcase -%}
+        {%- assign p_tags_str = page.tags | join: ',' | downcase -%}
+        {%- assign p_meta_str = p_cats_str | append: ',' | append: p_tags_str -%}
+        {%- assign p_topic_slug = 'sre' -%}
+        {%- assign p_topic_label = 'SRE & Arsitektur' -%}
+        {%- if p_meta_str contains 'ai agent' or p_meta_str contains 'agentic ai' or p_meta_str contains 'aiagents' or page.tags contains 'AI' or page.tags contains 'ai' -%}
+          {%- assign p_topic_slug = 'ai' -%}
+          {%- assign p_topic_label = 'AI & Agentic' -%}
+        {%- elsif p_meta_str contains 'security' or p_meta_str contains 'keamanan' or p_meta_str contains 'devsecops' or p_meta_str contains 'ci/cd' or p_meta_str contains 'ci-cd' or p_meta_str contains 'sandboxing' or p_meta_str contains 'secrets management' -%}
+          {%- assign p_topic_slug = 'security' -%}
+          {%- assign p_topic_label = 'Keamanan & CI/CD' -%}
+        {%- elsif p_cats_str contains 'devops' or p_meta_str contains 'kubernetes' or p_meta_str contains 'cloud infrastructure' or p_meta_str contains 'cloud-infrastructure' or p_meta_str contains 'infrastruktur' or p_meta_str contains 'cloud native' or p_meta_str contains 'terraform' or p_meta_str contains 'linux' -%}
+          {%- assign p_topic_slug = 'devops' -%}
+          {%- assign p_topic_label = 'DevOps & Cloud' -%}
+        {%- elsif p_cats_str contains 'karir' or p_cats_str contains 'karier' or p_cats_str contains 'career' or p_meta_str contains 'mindset' or p_meta_str contains 'junior engineer' -%}
+          {%- assign p_topic_slug = 'career' -%}
+          {%- assign p_topic_label = 'Karier & Mindset' -%}
+        {%- endif -%}
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <a href="{{ '/blog/?topic=' | append: p_topic_slug | relative_url }}" class="badge-tech hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors">
+            {{ p_topic_label }}
+          </a>
+          {%- for tag in page.tags limit: 2 -%}
+          <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 font-mono text-[11px]">#{{ tag }}</span>
+          {%- endfor -%}
+        </div>
+
         <h1 class="text-2xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight" itemprop="name headline">{{ page.title | escape }}</h1>
-        <div class="post-meta flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
-          {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-          {%- assign pdate = page.date | date_to_xmlschema -%}
-          <time class="dt-published" datetime="{{ pdate }}" itemprop="datePublished" title="Tanggal Diterbitkan">
-            📅 Diterbitkan: {{ pdate | date: date_format }}
-          </time>
-          {%- if page.last_modified_at -%}
-            <span class="bullet-divider text-slate-400" aria-hidden="true" role="presentation">•</span>
-            <time class="dt-modified" datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified" title="Terakhir Diperbarui">
-              🔄 Diperbarui: {{ page.last_modified_at | date: date_format }}
+
+        <div class="flex items-center justify-between gap-3">
+          <div class="post-meta flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400">
+            {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+            {%- assign pdate = page.date | date_to_xmlschema -%}
+            {%- assign pub_str = page.date | date: date_format -%}
+            <time class="dt-published inline-flex items-center gap-1.5 whitespace-nowrap" datetime="{{ pdate }}" itemprop="datePublished" title="Tanggal Diterbitkan">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#EA580C] dark:text-orange-400" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>{{ pub_str }}</span>
             </time>
-          {%- endif -%}
-          {%- if page.reading_time -%}
-            <span class="bullet-divider text-slate-400" aria-hidden="true" role="presentation">•</span>
-            <span class="reading-time">⏱️ {{ page.reading_time }}</span>
-          {%- endif -%}
+            {%- if page.last_modified_at -%}
+              {%- assign mod_str = page.last_modified_at | date: date_format -%}
+              {%- if mod_str != pub_str -%}
+                <time class="dt-modified inline-flex items-center gap-1.5 whitespace-nowrap" datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified" title="Terakhir Diperbarui">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                  <span>Diperbarui {{ mod_str }}</span>
+                </time>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if page.reading_time -%}
+              <span class="reading-time inline-flex items-center gap-1.5 whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#1D63ED] dark:text-sky-400" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>{{ page.reading_time }}</span>
+              </span>
+            {%- endif -%}
+          </div>
+
+          <!-- Header Quick Share Trigger -->
+          {% include post-sharing.html placement="header" %}
         </div>
       </header>
 
