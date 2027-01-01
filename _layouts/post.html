@@ -1,6 +1,11 @@
 ---
 layout: default
 ---
+<!-- Reading Progress Bar -->
+<div id="reading-progress-container" class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none" aria-hidden="true">
+  <div id="reading-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#1D63ED] via-[#0EA5E9] to-[#EA580C] transition-[width] duration-75 ease-out"></div>
+</div>
+
 <main class="flex-1 w-full max-w-[1200px] mx-auto px-3 sm:px-4 md:px-8 py-6 sm:py-8">
   <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] lg:grid-cols-[240px_1fr_240px] gap-6 lg:gap-8 items-start">
     <!-- Left Sidebar (id="sidebar") -->
@@ -49,6 +54,23 @@ layout: default
           {%- endif -%}
         </div>
       </header>
+
+      <!-- Mobile & Tablet Collapsible Table of Contents -->
+      <nav id="mobile-toc-wrapper" aria-label="Daftar isi artikel" class="lg:hidden mb-8">
+        <details id="mobile-toc-details" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 px-4 py-3">
+          <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 select-none">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-[#EA580C] dark:text-orange-400" aria-hidden="true">toc</span>
+              <span>Daftar Isi</span>
+              <span id="mobile-toc-count" class="text-[11px] font-normal text-slate-500 dark:text-slate-400"></span>
+            </span>
+            <span class="material-symbols-outlined text-lg text-slate-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <ul id="mobile-dynamic-toc" class="mt-3 pt-3 border-t border-slate-200/80 dark:border-slate-700/80 space-y-2 text-sm">
+            <!-- populated dynamically via JS -->
+          </ul>
+        </details>
+      </nav>
 
       <div class="post-content e-content" itemprop="articleBody">
         {{ content }}
@@ -555,15 +577,62 @@ layout: default
       </section>
       {%- endif -%}
 
-      <!-- Custom Giscus Comment System with IntersectionObserver -->
-      <div id="comments-container" class="comments-section mt-12 border-t border-border-subtle pt-8">
+      {%- if page.previous or page.next -%}
+      <!-- Previous / Next Article Navigation -->
+      <nav aria-label="Navigasi artikel sebelumnya dan berikutnya" class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {%- if page.previous -%}
+        <a href="{{ page.previous.url | relative_url }}" class="group flex flex-col justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-[#1D63ED]/60 dark:hover:border-sky-400/60 transition-all">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
+            Artikel Sebelumnya
+          </span>
+          <span class="mt-1.5 text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#1D63ED] dark:group-hover:text-sky-400 leading-snug line-clamp-2">{{ page.previous.title | escape }}</span>
+        </a>
+        {%- else -%}
+        <div></div>
+        {%- endif -%}
+
+        {%- if page.next -%}
+        <a href="{{ page.next.url | relative_url }}" class="group flex flex-col justify-between sm:items-end sm:text-right p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-[#1D63ED]/60 dark:hover:border-sky-400/60 transition-all">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            Artikel Berikutnya
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+          </span>
+          <span class="mt-1.5 text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-[#1D63ED] dark:group-hover:text-sky-400 leading-snug line-clamp-2">{{ page.next.title | escape }}</span>
+        </a>
+        {%- endif -%}
+      </nav>
+      {%- endif -%}
+
+      <!-- Custom Giscus Comment System with IntersectionObserver & Theme Sync -->
+      <div id="comments-container" class="comments-section mt-10 border-t border-border-subtle pt-8">
         <div id="giscus-target"></div>
       </div>
       <script>
         (function() {
           const target = document.getElementById('comments-container');
           if (!target) return;
-          
+
+          function getGiscusTheme() {
+            return document.documentElement.classList.contains('dark') ? 'noborder_dark' : 'light';
+          }
+
+          function syncGiscusTheme() {
+            const iframe = document.querySelector('iframe.giscus-frame');
+            if (iframe && iframe.contentWindow) {
+              iframe.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: getGiscusTheme() } } },
+                'https://giscus.app'
+              );
+            }
+          }
+
+          const themeObserver = new MutationObserver(syncGiscusTheme);
+          themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class']
+          });
+
           function loadGiscus() {
             if (document.querySelector('script[src*="giscus.app/client.js"]')) return;
             const script = document.createElement('script');
@@ -579,7 +648,7 @@ layout: default
             script.setAttribute('data-reactions-enabled', '1');
             script.setAttribute('data-emit-metadata', '0');
             script.setAttribute('data-input-position', 'top');
-            script.setAttribute('data-theme', 'noborder_dark');
+            script.setAttribute('data-theme', getGiscusTheme());
             script.setAttribute('data-lang', 'id');
             script.setAttribute('data-loading', 'lazy');
             document.getElementById('giscus-target').appendChild(script);
@@ -617,39 +686,79 @@ layout: default
   </div>
 </main>
 
-<!-- Dynamic TOC Generation & Throttled Scroll Spy -->
+<!-- Dynamic TOC Generation, Reading Progress & Throttled Scroll Spy -->
 <script>
   document.addEventListener("DOMContentLoaded", function() {
+    const progressBar = document.getElementById("reading-progress-bar");
+    const postArticle = document.querySelector("article.post");
     const tocWrapper = document.getElementById("toc-wrapper");
     const tocList = document.getElementById("dynamic-toc");
+    const mobileTocWrapper = document.getElementById("mobile-toc-wrapper");
+    const mobileTocList = document.getElementById("mobile-dynamic-toc");
+    const mobileTocCount = document.getElementById("mobile-toc-count");
+    const mobileTocDetails = document.getElementById("mobile-toc-details");
     const headings = document.querySelectorAll(".post-content h2, .post-content h3");
-    
-    if (!tocList || !tocWrapper || headings.length === 0) {
-      if (tocWrapper) tocWrapper.style.display = "none";
-      return;
-    }
-    
-    // Generate TOC Items with clean IDs
-    headings.forEach((heading, index) => {
-      const generatedId = heading.id || "heading-" + index;
-      heading.id = generatedId;
-      const li = document.createElement("li");
-      li.className = "toc-item toc-" + heading.tagName.toLowerCase();
-      const a = document.createElement("a");
-      a.href = "#" + generatedId;
-      if (heading.tagName.toLowerCase() === "h3") {
-        a.classList.add("toc-h3");
-      }
-      a.textContent = (heading.innerText || heading.textContent).replace(/^[#\s]+/, '');
-      li.appendChild(a);
-      tocList.appendChild(li);
-    });
 
-    // Throttled Scroll Spy using requestAnimationFrame
+    function updateReadingProgress() {
+      if (!progressBar || !postArticle) return;
+      const rect = postArticle.getBoundingClientRect();
+      const totalScrollable = postArticle.offsetHeight - window.innerHeight;
+      if (totalScrollable <= 0) {
+        progressBar.style.width = "100%";
+        return;
+      }
+      const scrolled = Math.min(Math.max(-rect.top, 0), totalScrollable);
+      const pct = Math.round((scrolled / totalScrollable) * 100);
+      progressBar.style.width = pct + "%";
+    }
+
+    if (headings.length === 0) {
+      if (tocWrapper) tocWrapper.style.display = "none";
+      if (mobileTocWrapper) mobileTocWrapper.style.display = "none";
+    } else {
+      headings.forEach((heading, index) => {
+        const generatedId = heading.id || "heading-" + index;
+        heading.id = generatedId;
+        heading.classList.add("scroll-mt-24");
+        const headingText = (heading.innerText || heading.textContent).replace(/^[#\s]+/, '');
+        const isH3 = heading.tagName.toLowerCase() === "h3";
+
+        if (tocList) {
+          const li = document.createElement("li");
+          li.className = "toc-item toc-" + heading.tagName.toLowerCase();
+          const a = document.createElement("a");
+          a.href = "#" + generatedId;
+          if (isH3) a.classList.add("toc-h3");
+          a.textContent = headingText;
+          li.appendChild(a);
+          tocList.appendChild(li);
+        }
+
+        if (mobileTocList) {
+          const mLi = document.createElement("li");
+          mLi.className = isH3 ? "pl-4 text-slate-600 dark:text-slate-400" : "font-medium text-slate-800 dark:text-slate-200";
+          const mA = document.createElement("a");
+          mA.href = "#" + generatedId;
+          mA.className = "block py-0.5 hover:text-[#1D63ED] dark:hover:text-sky-400 transition-colors";
+          mA.textContent = headingText;
+          mA.addEventListener("click", () => {
+            if (mobileTocDetails) mobileTocDetails.open = false;
+          });
+          mLi.appendChild(mA);
+          mobileTocList.appendChild(mLi);
+        }
+      });
+
+      if (mobileTocCount) {
+        mobileTocCount.textContent = `(${headings.length})`;
+      }
+    }
+
+    // Throttled Scroll Spy & Progress Bar using requestAnimationFrame
     const tocLinks = document.querySelectorAll("#toc-wrapper .toc-item a");
-    if (tocLinks.length === 0) return;
 
     function updateActiveToc() {
+      if (tocLinks.length === 0) return;
       const headerHeight = document.querySelector('header')?.offsetHeight || 64;
       const threshold = headerHeight + 30;
       let current = "";
@@ -675,6 +784,7 @@ layout: default
       if (!ticking) {
         window.requestAnimationFrame(function() {
           updateActiveToc();
+          updateReadingProgress();
           ticking = false;
         });
         ticking = true;
@@ -682,6 +792,7 @@ layout: default
     }, { passive: true });
 
     updateActiveToc();
+    updateReadingProgress();
   });
 </script>
 
