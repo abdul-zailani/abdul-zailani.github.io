@@ -22,7 +22,7 @@ excerpt: >-
   27 Desember 2026. Di saat tim menipis karena libur akhir tahun, desain isolasi
   sistem menentukan seberapa besar dampak yang tersisa.
 reading_time: 4 min read
-image: /assets/images/holiday-resilience-blast-radius.webp
+image: /assets/images/og/libur-panjang-dan-uji-ketahanan-sistem-produksi.png
 last_modified_at: '2026-12-27'
 ---
 

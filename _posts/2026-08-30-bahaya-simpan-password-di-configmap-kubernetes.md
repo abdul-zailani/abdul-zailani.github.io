@@ -23,7 +23,7 @@ excerpt: >-
   celah keamanan fatal. Simak bedah risiko, matriks solusi, dan panduan
   remediasinya.
 reading_time: 6 min read
-image: /assets/images/passwords-in-configmaps.webp
+image: /assets/images/og/bahaya-simpan-password-di-configmap-kubernetes.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

@@ -26,7 +26,7 @@ excerpt: >-
   swasta hingga keandalan publik di skala nasional, ini pelajaran tentang
   penyesuaian fokus engineering.
 reading_time: 4 min read
-image: /assets/images/og/membangun-jembatan-digital-ke-sektor-kesehatan-nasional.webp
+image: /assets/images/og/membangun-jembatan-digital-ke-sektor-kesehatan-nasional.png
 last_modified_at: '2026-12-19'
 ---
 

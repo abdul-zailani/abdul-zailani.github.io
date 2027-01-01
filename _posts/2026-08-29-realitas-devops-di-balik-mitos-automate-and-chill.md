@@ -23,7 +23,7 @@ excerpt: >-
   Otomasi bukan tiket untuk duduk santai. Simak anatomi beban kerja SRE nyata,
   mitigasi CrashLoopBackOff, etcd timeout, dan cara menghindari burnout on-call.
 reading_time: 8 min read
-image: /assets/images/real-devops-job-vs-myth.webp
+image: /assets/images/og/realitas-devops-di-balik-mitos-automate-and-chill.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

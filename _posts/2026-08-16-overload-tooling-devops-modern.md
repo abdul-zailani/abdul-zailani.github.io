@@ -21,7 +21,7 @@ excerpt: >-
   keluarnya.
 reading_time: 4 min read
 mermaid: true
-image: /assets/images/og/overload-tooling-devops-modern.webp
+image: /assets/images/og/overload-tooling-devops-modern.png
 last_modified_at: '2026-12-19'
 ---
 

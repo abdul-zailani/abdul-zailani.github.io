@@ -21,7 +21,7 @@ excerpt: >-
   berbeda? Simak analisis fenomena credential inflation dan panduan navigasi
   kariernya.
 reading_time: 5 min read
-image: /assets/images/devops-team-for-5-companies-cropped.webp
+image: /assets/images/og/rekrutmen-devops-lebih-berat-dari-memasukkan-jaringan-ke-orkestrator.png
 last_modified_at: '2026-12-19'
 ---
 

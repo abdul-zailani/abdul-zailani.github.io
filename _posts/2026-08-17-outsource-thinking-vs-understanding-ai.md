@@ -17,7 +17,7 @@ excerpt: >-
   Mengapa mengandalkan AI untuk berpikir kritis adalah jebakan berbahaya bagi
   insinyur perangkat lunak dan bagaimana membangun pemahaman mendalam.
 reading_time: 4 min read
-image: /assets/images/thinking-vs-understanding.webp
+image: /assets/images/og/outsource-thinking-vs-understanding-ai.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

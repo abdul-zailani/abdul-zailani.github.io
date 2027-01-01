@@ -25,7 +25,7 @@ excerpt: >-
   memicu double checkout, memory leak di Jenkins Master, dan beban pemeliharaan
   masif. Simak strategi refactoring ke native Jenkins Shared Library.
 reading_time: 11 min read
-image: /assets/images/jenkins-shared-library-anti-pattern.webp
+image: /assets/images/og/arsitektur-jenkins-shared-library-mengapa-groovy-load-adalah-anti-pattern.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

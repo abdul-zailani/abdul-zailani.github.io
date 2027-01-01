@@ -16,7 +16,10 @@ async function optimizeImages() {
     return;
   }
 
-  const files = await glob('assets/images/**/*.{png,jpg,jpeg}', { posix: true });
+  const files = await glob('assets/images/**/*.{png,jpg,jpeg}', {
+    posix: true,
+    ignore: ['assets/images/og/**'],
+  });
 
   if (files.length === 0) {
     console.log('ℹ️ Tidak ada gambar (PNG/JPG) yang perlu dioptimasi.');

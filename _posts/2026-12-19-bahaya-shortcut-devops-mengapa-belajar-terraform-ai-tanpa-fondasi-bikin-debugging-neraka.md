@@ -24,7 +24,7 @@ excerpt: >-
   Masalahnya muncul ketika produksi bermasalah dan fondasi Linux serta jaringan
   tidak dikuasai.
 reading_time: 4 min read
-image: /assets/images/devops-shortcuts-basics.webp
+image: /assets/images/og/bahaya-shortcut-devops-mengapa-belajar-terraform-ai-tanpa-fondasi-bikin-debugging-neraka.png
 last_modified_at: '2026-12-22'
 ---
 

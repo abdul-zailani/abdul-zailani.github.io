@@ -25,7 +25,7 @@ excerpt: >-
   pipeline itu sendiri. Pelajari 4 pilar pengamanan CI/CD & AI agent untuk tim
   DevOps & SRE.
 reading_time: 7 min read
-image: /assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.webp
+image: /assets/images/og/pipeline-hijau-bukan-pipeline-aman-keamanan-ci-cd.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---
