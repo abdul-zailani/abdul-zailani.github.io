@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "Blog SRE, DevOps & Cloud Infra | Abdul Aziz Zailani"
+lang: id-ID
 description: "Catatan teknis dan artikel seputar SRE, DevOps, Cloud Infrastructure (AWS/GCP), Kubernetes, CI/CD pipeline, dan platform engineering oleh Abdul Aziz Zailani."
 keywords: Blog SRE, DevOps Blog, Cloud Infrastructure, Abdul Aziz Zailani, Kubernetes, CI/CD, Platform Engineering
 permalink: /blog/
@@ -101,7 +102,7 @@ permalink: /blog/
           </div>
 
           {% if post.featured %}
-          <span class="stencil-tag">PRIORITY CARGO</span>
+          <span class="stencil-tag">ARTIKEL PILIHAN</span>
           {% else %}
           <span class="badge-tech text-[11px] py-0.5 px-2">{{ primary_label }}</span>
           {% endif %}
@@ -127,7 +128,7 @@ permalink: /blog/
           {% endfor %}
         </div>
         <a href="{{ post.url | relative_url }}" class="font-bold text-[#1D63ED] dark:text-sky-400 hover:text-[#C2410C] dark:hover:text-orange-400 hover:underline inline-flex items-center gap-1 shrink-0">
-          Baca
+          Baca Selengkapnya
           <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
@@ -141,19 +142,19 @@ permalink: /blog/
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F2942] text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-3">
         <span class="material-symbols-outlined text-sm text-[#EA580C]" aria-hidden="true">edit_note</span>
-        <span>HARBOR LOGBOOK // SRE &amp; PLATFORM NOTES</span>
+        <span>HARBOR LOGBOOK // CATATAN SRE &amp; PLATFORM</span>
       </div>
       <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 mb-3">
         Blog &amp; Catatan Teknis
       </h1>
       <p class="text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-        Deep dives into site reliability engineering, production architecture, database migrations, and cloud platform infrastructure.
+        Catatan mendalam seputar site reliability engineering, arsitektur produksi, migrasi database, dan infrastruktur platform cloud.
       </p>
     </div>
 
     <button onclick="document.getElementById('search-open-button')?.click()" class="btn-secondary w-full sm:w-fit">
       <span class="material-symbols-outlined text-lg text-[#EA580C] dark:text-orange-400">search</span>
-      <span>Search Posts</span>
+      <span>Cari Artikel</span>
     </button>
   </header>
 

@@ -9,7 +9,7 @@
     "name": "{{ site.title }}",
     "alternateName": ["Aziz", "Abdul Aziz Zailani"],
     "jobTitle": "Senior Site Reliability Engineer & Cloud DevOps Specialist",
-    "description": "{{ site.description }}",
+    "description": {{ page.description | default: site.description | jsonify }},
     "url": "{{ site.url }}",
     "image": "https://avatars.githubusercontent.com/u/199733690?v=4",
     "sameAs": [
