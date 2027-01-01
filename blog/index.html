@@ -5,9 +5,139 @@ description: "Catatan teknis dan artikel seputar SRE, DevOps, Cloud Infrastructu
 keywords: Blog SRE, DevOps Blog, Cloud Infrastructure, Abdul Aziz Zailani, Kubernetes, CI/CD, Platform Engineering
 permalink: /blog/
 ---
+{%- assign count_all = site.posts | size -%}
+{%- assign count_ai = 0 -%}
+{%- assign count_sre = 0 -%}
+{%- assign count_devops = 0 -%}
+{%- assign count_security = 0 -%}
+{%- assign count_career = 0 -%}
+
+{%- capture post_cards_html -%}
+  {%- for post in site.posts -%}
+    {%- assign cats_str = post.categories | join: ',' | downcase -%}
+    {%- assign tags_str = post.tags | join: ',' | downcase -%}
+    {%- assign meta_str = cats_str | append: ',' | append: tags_str -%}
+
+    {%- assign is_ai = false -%}
+    {%- assign is_sre = false -%}
+    {%- assign is_devops = false -%}
+    {%- assign is_security = false -%}
+    {%- assign is_career = false -%}
+
+    {%- if meta_str contains 'ai agent' or meta_str contains 'agentic ai' or meta_str contains 'aiagents' or post.tags contains 'AI' or post.tags contains 'ai' -%}
+      {%- assign is_ai = true -%}
+      {%- assign count_ai = count_ai | plus: 1 -%}
+    {%- endif -%}
+
+    {%- if meta_str contains 'security' or meta_str contains 'keamanan' or meta_str contains 'devsecops' or meta_str contains 'ci/cd' or meta_str contains 'ci-cd' or meta_str contains 'sandboxing' or meta_str contains 'secrets management' -%}
+      {%- assign is_security = true -%}
+      {%- assign count_security = count_security | plus: 1 -%}
+    {%- endif -%}
+
+    {%- if cats_str contains 'sre' or cats_str contains 'arsitektur' or cats_str contains 'architecture' or meta_str contains 'error budget' or meta_str contains 'observability' or meta_str contains 'resiliensi' or meta_str contains 'high availability' or meta_str contains 'platform engineering' or meta_str contains 'alert fatigue' -%}
+      {%- assign is_sre = true -%}
+      {%- assign count_sre = count_sre | plus: 1 -%}
+    {%- endif -%}
+
+    {%- if cats_str contains 'devops' or meta_str contains 'kubernetes' or meta_str contains 'cloud infrastructure' or meta_str contains 'cloud-infrastructure' or meta_str contains 'infrastruktur' or meta_str contains 'cloud native' or meta_str contains 'terraform' or meta_str contains 'linux' -%}
+      {%- assign is_devops = true -%}
+      {%- assign count_devops = count_devops | plus: 1 -%}
+    {%- endif -%}
+
+    {%- if cats_str contains 'karir' or cats_str contains 'karier' or cats_str contains 'career' or meta_str contains 'mindset' or meta_str contains 'junior engineer' -%}
+      {%- assign is_career = true -%}
+      {%- assign count_career = count_career | plus: 1 -%}
+    {%- endif -%}
+
+    {%- assign topic_list = '' -%}
+    {%- assign primary_label = 'Engineering' -%}
+    {%- if is_ai -%}
+      {%- assign topic_list = topic_list | append: 'ai,' -%}
+      {%- assign primary_label = 'AI & Agentic' -%}
+    {%- endif -%}
+    {%- if is_security -%}
+      {%- assign topic_list = topic_list | append: 'security,' -%}
+      {%- if primary_label == 'Engineering' -%}{%- assign primary_label = 'Keamanan & CI/CD' -%}{%- endif -%}
+    {%- endif -%}
+    {%- if is_sre -%}
+      {%- assign topic_list = topic_list | append: 'sre,' -%}
+      {%- if primary_label == 'Engineering' -%}{%- assign primary_label = 'SRE & Arsitektur' -%}{%- endif -%}
+    {%- endif -%}
+    {%- if is_devops -%}
+      {%- assign topic_list = topic_list | append: 'devops,' -%}
+      {%- if primary_label == 'Engineering' -%}{%- assign primary_label = 'DevOps & Cloud' -%}{%- endif -%}
+    {%- endif -%}
+    {%- if is_career -%}
+      {%- assign topic_list = topic_list | append: 'career,' -%}
+      {%- if primary_label == 'Engineering' -%}{%- assign primary_label = 'Karier & Mindset' -%}{%- endif -%}
+    {%- endif -%}
+    {%- if topic_list == '' -%}
+      {%- assign topic_list = 'sre,' -%}
+      {%- assign count_sre = count_sre | plus: 1 -%}
+      {%- assign primary_label = 'SRE & Arsitektur' -%}
+    {%- endif -%}
+
+    {%- assign minutes_num = post.reading_time | split: ' ' | first | plus: 0 -%}
+    {%- if minutes_num == 0 -%}
+      {%- assign minutes_num = post.content | number_of_words | divided_by: 200 | plus: 1 -%}
+    {%- endif -%}
+
+    <article
+      class="blog-post-card card-modern card-glow-border flex flex-col justify-between"
+      data-topics="{{ topic_list }}"
+      data-date="{{ post.date | date: '%s' }}"
+      data-minutes="{{ minutes_num }}"
+      data-order="{{ forloop.index0 }}"
+    >
+      <a class="flex flex-col gap-3 group" href="{{ post.url | relative_url }}">
+        <div class="flex items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px] text-[#EA580C] dark:text-orange-400" aria-hidden="true">calendar_today</span>
+              {{ post.date | date: "%b %d, %Y" }}
+            </span>
+            <span>•</span>
+            <span>{% if post.reading_time %}{{ post.reading_time }}{% else %}{{ minutes_num }} min read{% endif %}</span>
+          </div>
+
+          {% if post.featured %}
+          <span class="stencil-tag">PRIORITY CARGO</span>
+          {% else %}
+          <span class="badge-tech text-[11px] py-0.5 px-2">{{ primary_label }}</span>
+          {% endif %}
+        </div>
+
+        <h2 class="text-xl font-bold text-[#0F2942] dark:text-slate-100 group-hover:text-[#1D63ED] dark:group-hover:text-sky-400 transition-colors leading-snug">
+          {{ post.title }}
+        </h2>
+
+        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+          {% if post.description %}
+            {{ post.description }}
+          {% else %}
+            {{ post.excerpt | strip_html | truncatewords: 28 }}
+          {% endif %}
+        </p>
+      </a>
+
+      <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          {% for tag in post.tags limit: 2 %}
+          <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <a href="{{ post.url | relative_url }}" class="font-bold text-[#1D63ED] dark:text-sky-400 hover:text-[#C2410C] dark:hover:text-orange-400 hover:underline inline-flex items-center gap-1 shrink-0">
+          Baca
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </article>
+  {%- endfor -%}
+{%- endcapture -%}
+
 <!-- Main Canvas -->
 <main class="flex-grow py-8 sm:py-12 px-4 md:px-8 max-w-[1200px] mx-auto w-full">
-  <header class="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
+  <header class="mb-6 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
     <div>
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F2942] text-amber-300 font-mono text-xs font-bold uppercase tracking-wider mb-3">
         <span class="material-symbols-outlined text-sm text-[#EA580C]" aria-hidden="true">edit_note</span>
@@ -27,46 +157,160 @@ permalink: /blog/
     </button>
   </header>
 
-  <!-- Blog Cards Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 reveal-on-scroll">
-    {% for post in site.posts %}
-    <article class="card-modern card-glow-border flex flex-col justify-between">
-      <a class="flex flex-col gap-3 group" href="{{ post.url | relative_url }}">
-        <div class="flex items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
-          <div class="flex items-center gap-2">
-            <span class="flex items-center gap-1">
-              <span class="material-symbols-outlined text-[15px] text-[#EA580C] dark:text-orange-400" aria-hidden="true">calendar_today</span>
-              {{ post.date | date: "%b %d, %Y" }}
-            </span>
-            <span>•</span>
-            <span>{% if post.reading_time %}{{ post.reading_time }}{% else %}{{ post.content | number_of_words | divided_by: 200 | plus: 1 }} min read{% endif %}</span>
-          </div>
-
-          {% if post.featured %}
-          <span class="stencil-tag">PRIORITY CARGO</span>
-          {% endif %}
-        </div>
-
-        <h2 class="text-xl font-bold text-[#0F2942] dark:text-slate-100 group-hover:text-[#1D63ED] dark:group-hover:text-sky-400 transition-colors leading-snug">
-          {{ post.title }}
-        </h2>
-
-        <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
-          {% if post.description %}
-            {{ post.description }}
-          {% else %}
-            {{ post.excerpt | strip_html | truncatewords: 28 }}
-          {% endif %}
-        </p>
-      </a>
-
-      <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-        <a href="{{ post.url | relative_url }}" class="font-bold text-[#1D63ED] dark:text-sky-400 hover:text-[#C2410C] dark:hover:text-orange-400 hover:underline inline-flex items-center gap-1">
-          Read Full Article
-          <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
-        </a>
+  <!-- Topic Filter & Sort Toolbar -->
+  <section aria-label="Filter dan sortir artikel" class="mb-6 sm:mb-8 p-4 rounded-xl bg-[#FFFEFC]/90 dark:bg-slate-900/80 border border-[#D9D4C9] dark:border-slate-800 shadow-xs">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div id="topic-filter-bar" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter topik artikel">
+        <button type="button" data-topic="all" aria-pressed="true" class="topic-pill active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-[#0F2942] text-white border-[#0F2942] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500">
+          <span>Semua</span>
+          <span class="opacity-80">({{ count_all }})</span>
+        </button>
+        <button type="button" data-topic="ai" aria-pressed="false" class="topic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#EA580C]">
+          <span>AI &amp; Agentic</span>
+          <span class="opacity-70">({{ count_ai }})</span>
+        </button>
+        <button type="button" data-topic="sre" aria-pressed="false" class="topic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#EA580C]">
+          <span>SRE &amp; Arsitektur</span>
+          <span class="opacity-70">({{ count_sre }})</span>
+        </button>
+        <button type="button" data-topic="devops" aria-pressed="false" class="topic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#EA580C]">
+          <span>DevOps &amp; Cloud</span>
+          <span class="opacity-70">({{ count_devops }})</span>
+        </button>
+        <button type="button" data-topic="security" aria-pressed="false" class="topic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#EA580C]">
+          <span>Keamanan &amp; CI/CD</span>
+          <span class="opacity-70">({{ count_security }})</span>
+        </button>
+        <button type="button" data-topic="career" aria-pressed="false" class="topic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-[#EA580C]">
+          <span>Karier &amp; Mindset</span>
+          <span class="opacity-70">({{ count_career }})</span>
+        </button>
       </div>
-    </article>
-    {% endfor %}
+
+      <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+        <span id="blog-result-count" class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Menampilkan {{ count_all }} dari {{ count_all }} artikel
+        </span>
+        <label for="blog-sort-select" class="sr-only">Urutkan artikel</label>
+        <select id="blog-sort-select" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1D63ED] cursor-pointer">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="fastest">Tercepat Dibaca</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Cards Grid -->
+  <div id="blog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 reveal-on-scroll">
+    {{ post_cards_html }}
+  </div>
+
+  <!-- Empty State -->
+  <div id="blog-empty-state" class="hidden text-center py-12 px-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 mt-6">
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">Tidak ada artikel untuk topik ini.</p>
+    <button type="button" id="blog-reset-filter" class="btn-secondary text-xs">Tampilkan Semua Artikel</button>
   </div>
 </main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const grid = document.getElementById('blog-cards-grid');
+    const pills = Array.from(document.querySelectorAll('.topic-pill'));
+    const sortSelect = document.getElementById('blog-sort-select');
+    const countLabel = document.getElementById('blog-result-count');
+    const emptyState = document.getElementById('blog-empty-state');
+    const resetBtn = document.getElementById('blog-reset-filter');
+    if (!grid || pills.length === 0) return;
+
+    const cards = Array.from(grid.querySelectorAll('.blog-post-card'));
+    const totalCount = cards.length;
+    const validTopics = new Set(pills.map(p => p.dataset.topic));
+
+    const activeClasses = ['bg-[#0F2942]', 'text-white', 'border-[#0F2942]', 'dark:bg-sky-500', 'dark:text-slate-950', 'dark:border-sky-500'];
+    const inactiveClasses = ['bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700'];
+
+    let currentTopic = 'all';
+    let currentSort = 'newest';
+
+    function updateUrlParams(topic) {
+      try {
+        const url = new URL(window.location.href);
+        if (topic === 'all') {
+          url.searchParams.delete('topic');
+        } else {
+          url.searchParams.set('topic', topic);
+        }
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {
+        // Ignore history errors on restricted origins
+      }
+    }
+
+    function applyFilterAndSort() {
+      const sorted = [...cards].sort((a, b) => {
+        if (currentSort === 'oldest') {
+          return Number(a.dataset.date) - Number(b.dataset.date);
+        }
+        if (currentSort === 'fastest') {
+          const diff = Number(a.dataset.minutes) - Number(b.dataset.minutes);
+          return diff !== 0 ? diff : Number(b.dataset.date) - Number(a.dataset.date);
+        }
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      });
+
+      let visibleCount = 0;
+      sorted.forEach(card => {
+        grid.appendChild(card);
+        const topics = (card.dataset.topics || '').split(',');
+        const matches = currentTopic === 'all' || topics.includes(currentTopic);
+        card.classList.toggle('hidden', !matches);
+        if (matches) visibleCount++;
+      });
+
+      pills.forEach(pill => {
+        const isSelected = pill.dataset.topic === currentTopic;
+        pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        pill.classList.remove(...(isSelected ? inactiveClasses : activeClasses));
+        pill.classList.add(...(isSelected ? activeClasses : inactiveClasses));
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Menampilkan ${visibleCount} dari ${totalCount} artikel`;
+      }
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentTopic = pill.dataset.topic || 'all';
+        updateUrlParams(currentTopic);
+        applyFilterAndSort();
+      });
+    });
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', () => {
+        currentSort = sortSelect.value || 'newest';
+        applyFilterAndSort();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        currentTopic = 'all';
+        updateUrlParams('all');
+        applyFilterAndSort();
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialTopic = (params.get('topic') || 'all').toLowerCase();
+    if (validTopics.has(initialTopic)) {
+      currentTopic = initialTopic;
+    }
+    applyFilterAndSort();
+  });
+</script>
