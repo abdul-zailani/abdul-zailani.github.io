@@ -2,6 +2,7 @@
 module.exports = {
   darkMode: "class",
   content: [
+    "./_data/**/*.yml",
     "./_includes/**/*.{html,js}",
     "./_layouts/**/*.{html,js}",
     "./_posts/**/*.{html,md}",
