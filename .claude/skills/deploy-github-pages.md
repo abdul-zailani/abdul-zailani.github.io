@@ -48,11 +48,11 @@ npm run deploy
 
 ---
 
-## Alur Rilis Artikel Baru (Main + GitHub Pages + Cleanup)
+## Alur Rilis Artikel Baru (PR ke Main + GitHub Pages + Cleanup)
 
 1. Pastikan artikel baru lolos `node scripts/sanitize-content.mjs --strict` (0 error untuk berkas baru) dan `node_modules/` terpasang (`npm ci` di worktree baru).
-2. Build aset artikel (`npm run build:css`, `npm run optimize:images`, `npm run build:seo`), lalu commit artikel baru, gambar `.jpg`/`.webp`, kartu OG, `llms.txt`, dan `llms-full.txt`, kemudian push ke `origin main`.
-3. Jalankan `./build-deploy.sh` (`JEKYLL_ENV=production`) untuk membangun `_site/` (termasuk Pagefind, sitemap, dan minifikasi HTML) lalu force-push ke branch `gh-pages`.
+2. Build aset artikel (`npm run build:css`, `npm run optimize:images`, `npm run build:seo`), lalu commit artikel baru, gambar `.jpg`/`.webp`, kartu OG, `llms.txt`, dan `llms-full.txt` pada **feature branch** (dilarang push langsung ke `main`), kemudian buat Pull Request ke `main` dengan deskripsi 1 baris (`gh pr create`) dan merge PR.
+3. Setelah PR ter-merge ke `main`, jalankan `./build-deploy.sh` (`JEKYLL_ENV=production`) dari commit `main` terbaru untuk membangun `_site/` (termasuk Pagefind, sitemap, dan minifikasi HTML) lalu force-push ke branch `gh-pages`.
 4. **Bersihkan mutasi working tree:** `build-deploy.sh` menjalankan `optimize:posts` dan `optimize:images` yang dapat mengubah `last_modified_at` di `_posts/*.md`, `assets/css/tailwind.min.css`, `assets/images/og/*.webp`, dan `llms-full.txt`. Setelah deploy selesai, pulihkan perubahan tak diinginkan dengan `git checkout -- _posts/ assets/css/ assets/images/og/ llms-full.txt` bila tidak berniat menyertakannya dalam commit terpisah.
 5. **Verifikasi rilis:** Cek workflow `pages build and deployment` (`gh run list --limit 3`) dan pastikan URL artikel mengembalikan `HTTP/2 200` via `curl -fsSI`.
 
