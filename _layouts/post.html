@@ -77,32 +77,46 @@ layout: default
       </div>
 
       <!-- Share Button Component -->
-      <div class="post-share-box mt-8 pt-6 border-t border-dashed border-border-subtle flex items-center gap-4">
-        <span class="font-mono text-xs font-semibold text-text-muted uppercase tracking-wider">Bagikan Artikel:</span>
-        <div class="relative inline-block">
-          <!-- Single Share Trigger Button -->
-          <button id="share-trigger-btn" class="share-trigger-btn flex items-center justify-center w-10 h-10 rounded-full bg-surface-secondary text-primary hover:bg-primary hover:text-on-primary border border-border-subtle focus-visible:ring-2 focus-visible:ring-secondary transition-all cursor-pointer" aria-label="Bagikan artikel">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+      <div class="post-share-box mt-8 pt-6 border-t border-dashed border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <span class="font-mono text-xs font-semibold text-text-muted uppercase tracking-wider shrink-0">Bagikan Artikel:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Native Share (Text + Link Only, No Image) -->
+          <button id="share-trigger-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0F2942] text-white hover:bg-[#1D63ED] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors cursor-pointer" aria-label="Bagikan judul, ringkasan, dan link artikel">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Bagikan</span>
           </button>
-          
-          <!-- Fallback Desktop Sharing Popover (Hidden by default) -->
-          <div id="share-popover" class="share-popover hidden absolute bottom-12 left-0 sm:left-1/2 sm:-translate-x-1/2 bg-surface-primary border border-border-subtle rounded-lg p-2 shadow-lg z-50 flex gap-2">
-            <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" title="Twitter / X" class="w-8 h-8 flex items-center justify-center rounded bg-surface-secondary hover:bg-secondary hover:text-on-secondary text-primary transition-colors focus-visible:ring-2 focus-visible:ring-secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-            </a>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-8 h-8 flex items-center justify-center rounded bg-surface-secondary hover:bg-secondary hover:text-on-secondary text-primary transition-colors focus-visible:ring-2 focus-visible:ring-secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            </a>
-            <a href="https://api.whatsapp.com/send?text={{ page.title | url_encode }}%20{{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-8 h-8 flex items-center justify-center rounded bg-surface-secondary hover:bg-secondary hover:text-on-secondary text-primary transition-colors focus-visible:ring-2 focus-visible:ring-secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            </a>
-            <button id="download-card-btn" title="Unduh Gambar (Insta Story)" aria-label="Unduh gambar Insta Story untuk artikel ini" class="w-8 h-8 flex items-center justify-center rounded bg-surface-secondary hover:bg-secondary hover:text-on-secondary text-primary transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-secondary border-none">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            </button>
-            <button id="copy-link-btn" title="Salin Link" class="w-8 h-8 flex items-center justify-center rounded bg-surface-secondary hover:bg-secondary hover:text-on-secondary text-primary transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-secondary border-none">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-            </button>
-          </div>
+
+          <!-- Copy Title + Summary + URL -->
+          <button id="copy-summary-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer" title="Salin judul, ringkasan, dan link URL">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span>Salin Ringkasan</span>
+          </button>
+
+          <!-- Copy URL Only -->
+          <button id="copy-link-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors cursor-pointer" title="Salin link URL saja">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span>Salin Link</span>
+          </button>
+
+          <!-- Dedicated Story Card Image Button (Optional) -->
+          <button id="download-card-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer" title="Buat gambar Insta Story (opsional)" aria-label="Buat atau bagikan gambar Insta Story untuk artikel ini">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#EA580C] dark:text-orange-400" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            <span>Kartu Story</span>
+          </button>
+
+          <!-- Direct Platform Links -->
+          {%- assign post_abs_url = page.url | absolute_url -%}
+          {%- assign wa_summary = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 180 -%}
+          {%- assign wa_text = page.title | append: " - " | append: wa_summary | append: " " | append: post_abs_url -%}
+          <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke X / Twitter" aria-label="Bagikan ke X / Twitter" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke LinkedIn" aria-label="Bagikan ke LinkedIn" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="https://api.whatsapp.com/send?text={{ wa_text | url_encode }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke WhatsApp" aria-label="Bagikan ke WhatsApp" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
         </div>
       </div>
 
@@ -124,106 +138,114 @@ layout: default
           };
           const shareTitle = postData.title;
           const shareUrl = window.location.href;
+          const shareSummaryText = postData.desc
+            ? `${shareTitle}\n\n${postData.desc}\n\n${shareUrl}`
+            : `${shareTitle}\n\n${shareUrl}`;
+
           const shareTriggerBtn = document.getElementById("share-trigger-btn");
-          const sharePopover = document.getElementById("share-popover");
-          
-          shareTriggerBtn.addEventListener("click", async (e) => {
-            e.stopPropagation();
-            
-            // Check if browser supports Native Web Share API with files
-            if (navigator.share && navigator.canShare) {
-              shareTriggerBtn.style.opacity = "0.7";
+          const copySummaryBtn = document.getElementById("copy-summary-btn");
+          const copyBtn = document.getElementById("copy-link-btn");
+          const downloadCardBtn = document.getElementById("download-card-btn");
+
+          function flashButtonLabel(btn, tempLabel) {
+            if (!btn) return;
+            const span = btn.querySelector("span");
+            if (!span) return;
+            const origText = span.textContent;
+            span.textContent = tempLabel;
+            btn.classList.add("border-emerald-500", "text-emerald-600", "dark:text-emerald-400");
+            setTimeout(() => {
+              span.textContent = origText;
+              btn.classList.remove("border-emerald-500", "text-emerald-600", "dark:text-emerald-400");
+            }, 1600);
+          }
+
+          // Primary Share: Text + Summary + URL only (never forces Story image)
+          if (shareTriggerBtn) {
+            shareTriggerBtn.addEventListener("click", async () => {
+              if (navigator.share) {
+                try {
+                  await navigator.share({
+                    title: shareTitle,
+                    text: postData.desc ? `${shareTitle}\n\n${postData.desc}` : shareTitle,
+                    url: shareUrl
+                  });
+                } catch (err) {
+                  if (err.name !== "AbortError") {
+                    console.warn("Web Share error:", err);
+                  }
+                }
+              } else {
+                try {
+                  await navigator.clipboard.writeText(shareSummaryText);
+                  flashButtonLabel(shareTriggerBtn, "Ringkasan Disalin");
+                } catch (err) {
+                  console.error("Gagal menyalin ringkasan:", err);
+                }
+              }
+            });
+          }
+
+          // Copy Title + Summary + URL
+          if (copySummaryBtn) {
+            copySummaryBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(shareSummaryText);
+                flashButtonLabel(copySummaryBtn, "Tersalin!");
+              } catch (err) {
+                console.error("Gagal menyalin ringkasan:", err);
+              }
+            });
+          }
+
+          // Copy Link Only
+          if (copyBtn) {
+            copyBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(shareUrl);
+                flashButtonLabel(copyBtn, "Tersalin!");
+              } catch (err) {
+                console.error("Gagal menyalin link:", err);
+              }
+            });
+          }
+
+          // Optional Story Card Image: Share with image on mobile if supported, else download PNG
+          if (downloadCardBtn) {
+            downloadCardBtn.addEventListener("click", async () => {
+              downloadCardBtn.style.opacity = "0.7";
+              const labelSpan = downloadCardBtn.querySelector("span");
+              const origText = labelSpan ? labelSpan.textContent : "";
+              if (labelSpan) labelSpan.textContent = "Membuat...";
               try {
                 const imgBlob = await generateShareCard();
-                const file = new File([imgBlob], "story-share-card.png", { type: "image/png" });
-                
-                if (navigator.canShare({ files: [file] })) {
+                const fileName = `story-${postData.slug || "article"}.png`;
+                const file = new File([imgBlob], fileName, { type: "image/png" });
+
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
                   await navigator.share({
                     files: [file],
                     title: shareTitle,
-                    text: "Baca artikel ini: " + shareTitle + " " + shareUrl
+                    text: `${shareTitle} ${shareUrl}`
                   });
                 } else {
-                  // Fallback if file sharing not allowed by browser security
-                  await navigator.share({
-                    title: shareTitle,
-                    text: "Baca artikel ini: " + shareTitle,
-                    url: shareUrl
-                  });
+                  const link = document.createElement("a");
+                  const blobUrl = URL.createObjectURL(imgBlob);
+                  link.href = blobUrl;
+                  link.download = fileName;
+                  link.click();
+                  setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
                 }
               } catch (err) {
                 if (err.name !== "AbortError") {
-                  console.warn("⚠️ Web Share error:", err);
-                  togglePopover();
+                  console.error("Gagal memproses Kartu Story:", err);
                 }
               } finally {
-                shareTriggerBtn.style.opacity = "1";
+                downloadCardBtn.style.opacity = "1";
+                if (labelSpan) labelSpan.textContent = origText;
               }
-            } else {
-              togglePopover();
-            }
-          });
-          
-          function togglePopover() {
-            if (sharePopover.style.display === "none" || sharePopover.style.display === "") {
-              sharePopover.style.display = "flex";
-              shareTriggerBtn.style.transform = "rotate(15deg) scale(1.05)";
-              shareTriggerBtn.style.borderColor = "#a6e3a1";
-            } else {
-              closePopover();
-            }
-          }
-          
-          function closePopover() {
-            sharePopover.style.display = "none";
-            shareTriggerBtn.style.transform = "none";
-            shareTriggerBtn.style.borderColor = "#45475a";
-          }
-          
-          document.addEventListener("click", function(e) {
-            if (!sharePopover.contains(e.target) && e.target !== shareTriggerBtn) {
-              closePopover();
-            }
-          });
-          
-          // Copy Link Button
-          const copyBtn = document.getElementById("copy-link-btn");
-          copyBtn.addEventListener("click", function(e) {
-            e.stopPropagation();
-            navigator.clipboard.writeText(shareUrl).then(() => {
-              const origColor = copyBtn.style.color;
-              copyBtn.style.color = "#a6e3a1";
-              const svgEl = copyBtn.querySelector("svg");
-              const origSvg = svgEl.innerHTML;
-              svgEl.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
-              setTimeout(() => {
-                copyBtn.style.color = origColor;
-                svgEl.innerHTML = origSvg;
-                closePopover();
-              }, 1500);
-            }).catch(err => {
-              console.error("Gagal menyalin link:", err);
             });
-          });
-
-          // Download Card Button (Desktop/Manual)
-          const downloadCardBtn = document.getElementById("download-card-btn");
-          downloadCardBtn.addEventListener("click", async function(e) {
-            e.stopPropagation();
-            downloadCardBtn.style.opacity = "0.7";
-            try {
-              const imgBlob = await generateShareCard();
-              const link = document.createElement("a");
-              link.href = URL.createObjectURL(imgBlob);
-              link.download = "story-share-card.png";
-              link.click();
-              closePopover();
-            } catch (err) {
-              console.error("Gagal generate gambar:", err);
-            } finally {
-              downloadCardBtn.style.opacity = "1";
-            }
-          });
+          }
 
           // Draw custom share card on canvas for Insta Stories / Socials (1080x1920)
           function generateShareCard() {
