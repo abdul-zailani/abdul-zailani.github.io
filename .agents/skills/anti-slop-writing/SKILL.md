@@ -12,9 +12,11 @@ Gunakan panduan ini setiap kali menulis, merevisi, atau merapikan artikel di `_p
 1. **Dilarang memakai em-dash (`—`) dan en-dash (`–`) sebagai pembatas kalimat.**
    - Ganti dengan titik (`.`), koma (`,`), titik dua (`:`), atau tanda kurung `(...)`.
    - Pola `kata—penjelasan sisipan—lanjutan` adalah penanda AI paling mencolok.
+   - Hindari juga en-dash (`–`) tanpa spasi pada rentang angka atau tahun (misalnya tulis `2022 hingga 2026`, bukan `2022–2026`) agar lolos pemeriksaan `grep -nE "—|–"`.
 
 2. **Dilarang memakai pola kontras dramatis (*contrast reveal*).**
    - Hindari: *"bukan X, melainkan Y"*, *"bukan sekadar X, tapi Y"*, *"bukan hanya X, tetapi Y"*, *"X adalah A, bukan B"* (contoh: *"Jadikan AI sebagai Tutor, Bukan Autopilot"*).
+   - Hindari juga varian pendek *"lakukan X, bukan Y"* meski tanpa kata *"melainkan"*; ubah menjadi pernyataan positif langsung.
    - Perbaikan: Langsung nyatakan fakta dan alasannya dalam kalimat aktif biasa.
 
 3. **Dilarang memakai pertanyaan retoris berjawab sendiri.**

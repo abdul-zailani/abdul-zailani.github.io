@@ -13,10 +13,10 @@ Deploy this Jekyll + Tailwind + Node.js website locally to GitHub Pages (`gh-pag
 
 ```bash
 # Check Node.js version
-node --version  # Should be 18+ (currently using 20)
+/home/aazizzailani/.local/node/bin/node --version  # Local host v22 (CI uses 20)
 
 # Check Ruby version
-ruby --version   # Should be 3.3+ (currently using 3.0.2)
+ruby --version   # Local host 3.0.2 (CI uses 3.3+)
 
 # Check if dependencies are installed
 npm ci 2>/dev/null || npm install
@@ -36,6 +36,7 @@ sudo apt-get update && sudo apt-get install -y ruby-full ruby-jekyll bundler
 **Single command deployment:**
 
 ```bash
+export PATH="/home/aazizzailani/.local/node/bin:$PATH" JEKYLL_ENV=production
 ./build-deploy.sh
 ```
 
@@ -44,6 +45,16 @@ Or via npm script:
 ```bash
 npm run deploy
 ```
+
+---
+
+## Alur Rilis Artikel Baru (Main + GitHub Pages + Cleanup)
+
+1. Pastikan artikel baru lolos `node scripts/sanitize-content.mjs --strict` (0 error untuk berkas baru) dan `node_modules/` terpasang (`npm ci` di worktree baru).
+2. Build aset artikel (`npm run build:css`, `npm run optimize:images`, `npm run build:seo`), lalu commit artikel baru, gambar `.jpg`/`.webp`, kartu OG, `llms.txt`, dan `llms-full.txt`, kemudian push ke `origin main`.
+3. Jalankan `./build-deploy.sh` (`JEKYLL_ENV=production`) untuk membangun `_site/` (termasuk Pagefind, sitemap, dan minifikasi HTML) lalu force-push ke branch `gh-pages`.
+4. **Bersihkan mutasi working tree:** `build-deploy.sh` menjalankan `optimize:posts` dan `optimize:images` yang dapat mengubah `last_modified_at` di `_posts/*.md`, `assets/css/tailwind.min.css`, `assets/images/og/*.webp`, dan `llms-full.txt`. Setelah deploy selesai, pulihkan perubahan tak diinginkan dengan `git checkout -- _posts/ assets/css/ assets/images/og/ llms-full.txt` bila tidak berniat menyertakannya dalam commit terpisah.
+5. **Verifikasi rilis:** Cek workflow `pages build and deployment` (`gh run list --limit 3`) dan pastikan URL artikel mengembalikan `HTTP/2 200` via `curl -fsSI`.
 
 ---
 
@@ -164,7 +175,7 @@ Every file in `_site/` is deployed, including:
 
 ## Sources and assumptions
 
-- Uses Node 20 and Ruby 3.3+ compatible gems (Jekyll 4.3.4)
+- Local host uses Node 22 (`~/.local/node/bin`) and Ruby 3.0.2 (CI uses Node 20 and Ruby 3.3+; lihat skill `local-build` bila menemui `LoadError: sass` akibat `vendor_ruby/colorator`)
 - Assumes SSH keys are configured for GitHub authentication
 - The script creates a **fresh** `gh-pages` commit, overwriting previous content
 - All assets are rebuilt from source (no cached artifacts deployed)

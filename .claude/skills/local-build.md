@@ -145,7 +145,14 @@ npx update-browserslist-db@latest
 
 ### Missing npm packages
 ```bash
-npm ci  # Clean install
+export PATH="/home/aazizzailani/.local/node/bin:$PATH"
+npm ci  # Clean install (wajib di git worktree baru)
+```
+
+### Jekyll build gagal: `cannot load such file -- sass (LoadError)` dari `/usr/lib/ruby/vendor_ruby`
+Pada host Ubuntu dengan paket apt `ruby-colorator`, `/usr/lib/ruby/vendor_ruby/colorator.rb` menjalankan `$:.unshift File.dirname(__FILE__)` sehingga menggeser `vendor_ruby` ke urutan teratas `$LOAD_PATH` dan membayangi `jekyll-sass-converter-3.0.0` dengan versi `vendor_ruby` lama. Perbaiki dengan memasang `colorator` di ruang gem pengguna (jalankan `bundle exec` dengan `BypassSandbox: true` agar `~/.local/share/gem` terbaca):
+```bash
+gem install --user-install colorator -v 1.1.0 --no-document
 ```
 
 ### Jekyll configuration errors
@@ -161,7 +168,7 @@ npm ci  # Clean install
 
 ## Sources and assumptions
 
-- Uses Node 20 and Ruby 3.3+ compatible gems
+- Local host uses Node 22 (`~/.local/node/bin`) and Ruby 3.0.2 (CI uses Node 20 and Ruby 3.3+)
 - Builds to `_site/` directory (not live GitHub Pages)
 - All optimizations are destructive (overwrite existing files)
 - For deployment to GitHub Pages, use the `deploy-github-pages` skill instead

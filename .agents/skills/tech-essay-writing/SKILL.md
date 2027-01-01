@@ -35,6 +35,7 @@ Tujuan utama skill ini adalah menghasilkan tulisan opini/pemikiran (*thought lea
 - **Format Judul & Kelengkapan Standar Artikel:**
   - **Judul (`title`):** Gunakan pola `[Topik/Konteks Tajam]: [Subjudul Teknis/Pernyataan Praktisi]` (contoh: `Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri`).
   - **Cover Image:** Pasang `image: /assets/images/<slug>.webp` di *frontmatter* dan blok `<figure><picture>` (WebP + *fallback* JPG/PNG) di awal artikel.
+    - Untuk tangkapan layar atau meme *portrait* (`width < height`), crop bersih bar status/navigasi OS terlebih dahulu sebelum konversi JPG+WebP, dan gunakan kelas `mx-auto max-w-lg w-full h-auto` (hindari `object-cover max-h-[480px]` agar panel atas/bawah tidak terpotong).
   - **Tautan Internal (`### Baca Juga`):** Di bagian paling bawah setelah Penutup, wajib sertakan `### Baca Juga` berisi 3 tautan internal ke artikel relevan di `_posts/` menggunakan format `/YYYY/MM/DD/<slug>/`.
 
 ---
@@ -55,6 +56,7 @@ Wajib mematuhi seluruh aturan `anti-slop-writing`:
 
 ```bash
 # 1. Jalankan linter sanitasi & durasi baca (wajib 0 error / warning)
+# Pastikan berkas baru memiliki 0 error/warning (artikel lawas pra-refactor bisa memunculkan galat historis saat --strict)
 node scripts/sanitize-content.mjs --strict
 
 # 2. Pastikan 0 em-dash / en-dash pembatas
