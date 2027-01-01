@@ -34,7 +34,7 @@ Tujuan utama skill ini adalah menghasilkan tulisan opini/pemikiran (*thought lea
   4. **Penutup:** 1 paragraf sintesis yang menegaskan perspektif praktisi tanpa *comment-bait*.
 - **Format Judul & Kelengkapan Standar Artikel:**
   - **Judul (`title`):** Gunakan pola `[Topik/Konteks Tajam]: [Subjudul Teknis/Pernyataan Praktisi]` (contoh: `Guardrail AI Agent di Produksi: Mengapa LLM Tidak Bisa Mengawasi Dirinya Sendiri`).
-  - **Cover Image:** Pasang `image: /assets/images/<slug>.webp` di *frontmatter* dan blok `<figure><picture>` (WebP + *fallback* JPG/PNG) di awal artikel.
+  - **Cover Image:** Pasang `image: /assets/images/og/<slug>.png` di *frontmatter* (untuk `og:image` `1200x630` PNG yang ramah WhatsApp/LinkedIn/X), lalu tampilkan gambar ilustrasi isi artikel lewat blok `<figure><picture>` (WebP + *fallback* JPG/PNG) di awal artikel.
     - Untuk tangkapan layar atau meme *portrait* (`width < height`), crop bersih bar status/navigasi OS terlebih dahulu sebelum konversi JPG+WebP, dan gunakan kelas `mx-auto max-w-lg w-full h-auto` (hindari `object-cover max-h-[480px]` agar panel atas/bawah tidak terpotong).
   - **Tautan Internal (`### Baca Juga`):** Di bagian paling bawah setelah Penutup, wajib sertakan `### Baca Juga` berisi 3 tautan internal ke artikel relevan di `_posts/` menggunakan format `/YYYY/MM/DD/<slug>/`.
 

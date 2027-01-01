@@ -22,7 +22,7 @@ excerpt: >-
   menulis kode melonjak tajam. Namun riset empiris menunjukkan biaya verifikasi,
   utang struktur, dan stabilitas produksi tetap menjadi ujian utama engineer.
 reading_time: 4 min read
-image: /assets/images/ai-coding-2022-vs-2026-reflection.webp
+image: /assets/images/og/refleksi-ai-coding-2022-ke-2026-realitas-agen-otonom.png
 last_modified_at: '2027-01-01'
 ---
 

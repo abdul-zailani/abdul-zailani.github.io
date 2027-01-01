@@ -22,7 +22,7 @@ excerpt: >-
   MLOps, hingga GPU infrastructure. Simak cara talenta baru menembus labirin
   DevOps modern.
 reading_time: 7 min read
-image: /assets/images/entry-level-devops-2019-vs-now.webp
+image: /assets/images/og/membongkar-mitos-entry-level-devops-2019-vs-now.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

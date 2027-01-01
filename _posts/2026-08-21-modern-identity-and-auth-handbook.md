@@ -24,7 +24,7 @@ excerpt: >-
   Buku panduan arsitektur modern identity, authentication infrastructure,
   Cognito, BFF proxy, dan SRE runbook mitigasi kegagalan sistemik.
 reading_time: 11 min read
-image: /assets/images/infra-preview.webp
+image: /assets/images/og/modern-identity-and-auth-handbook.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

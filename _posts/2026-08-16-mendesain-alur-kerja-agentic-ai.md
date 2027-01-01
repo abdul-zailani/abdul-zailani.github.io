@@ -18,7 +18,7 @@ excerpt: >-
   Bagaimana cara mendelegasikan wewenang keputusan kepada Agentic AI secara aman
   tanpa kehilangan kontrol operasional infrastruktur Anda.
 reading_time: 5 min read
-image: /assets/images/og/mendesain-alur-kerja-agentic-ai.webp
+image: /assets/images/og/mendesain-alur-kerja-agentic-ai.png
 mermaid: true
 last_modified_at: '2026-12-19'
 ---

@@ -21,7 +21,7 @@ excerpt: >-
   menghitung, memonitor, dan menegakkannya di produksi dengan SLO 99.5%.
 reading_time: 8 min read
 mermaid: true
-image: /assets/images/error-budget-in-production.webp
+image: /assets/images/og/error-budget-in-production.png
 last_modified_at: '2026-12-19'
 ---
 

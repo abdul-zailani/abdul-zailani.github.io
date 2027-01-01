@@ -20,7 +20,7 @@ excerpt: >-
   Prompt guardrails gagal saat AI Agent menghadapi prompt injection. Pelajari
   studi kasus nyata, isolasi OS, dan mengapa fondasi low-level kembali krusial.
 reading_time: 6 min read
-image: /assets/images/ai-agent-sandboxing-isolation.webp
+image: /assets/images/og/jangan-suruh-ai-agent-mengawasi-dirinya-sendiri.png
 last_modified_at: '2026-12-22'
 ---
 
