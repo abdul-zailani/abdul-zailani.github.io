@@ -1,0 +1,186 @@
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_title = page.title -%}
+{%- assign share_summary = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 180 -%}
+{%- assign share_full_text = share_title | append: " - " | append: share_summary | append: " " | append: share_url -%}
+{%- assign encoded_url = share_url | url_encode -%}
+{%- assign encoded_title = share_title | url_encode -%}
+{%- assign encoded_text = share_full_text | url_encode -%}
+
+<section aria-label="Bagikan artikel" class="post-share-box mt-8 pt-6 border-t border-dashed border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <span class="font-mono text-xs font-semibold text-text-muted uppercase tracking-wider shrink-0">Bagikan Artikel:</span>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <!-- Progressive Web Share API (hanya aktif jika browser mendukung navigator.share; kirim teks+URL saja) -->
+    <button id="share-trigger-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#0F2942] text-white hover:bg-[#1D63ED] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 transition-colors cursor-pointer" aria-label="Bagikan judul, ringkasan, dan link artikel">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+      <span>Bagikan</span>
+    </button>
+
+    <!-- Salin Judul + Ringkasan + URL -->
+    <button id="copy-summary-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer" title="Salin judul, ringkasan, dan link URL">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span>Salin Ringkasan</span>
+    </button>
+
+    <!-- Salin Link URL saja -->
+    <button id="copy-link-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#1D63ED] dark:hover:border-sky-400 transition-colors cursor-pointer" title="Salin link URL saja">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+      <span>Salin Link</span>
+    </button>
+
+    <!-- Kartu Story PNG (lazy-loaded on demand) -->
+    <button id="download-card-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-[#EA580C] dark:hover:border-orange-400 transition-colors cursor-pointer" title="Buat gambar Insta Story (opsional)" aria-label="Buat atau bagikan gambar Insta Story untuk artikel ini">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#EA580C] dark:text-orange-400" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span>Kartu Story</span>
+    </button>
+
+    <!-- Data-driven Social Links (_data/share.yml) -->
+    {%- for platform in site.data.share.platforms -%}
+      {%- assign platform_href = platform.link | replace: 'TITLE', encoded_title | replace: 'TEXT', encoded_text | replace: 'URL', encoded_url -%}
+      <a href="{{ platform_href }}" target="_blank" rel="noopener noreferrer" title="Bagikan ke {{ platform.type }}" aria-label="Bagikan ke {{ platform.type }}" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 {{ platform.hover_class }} transition-colors">
+        {%- if platform.fill_mode == 'currentColor' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{{ platform.svg }}</svg>
+        {%- else -%}
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ platform.svg }}</svg>
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script id="post-share-data" type="application/json">
+  {
+    "title": {{ share_title | jsonify }},
+    "desc": {{ share_summary | jsonify }},
+    "date": {{ page.date | date: "%d %b %Y" | jsonify }},
+    "readingTime": {{ page.reading_time | default: "" | jsonify }},
+    "categories": {{ page.categories | jsonify }},
+    "tags": {{ page.tags | jsonify }},
+    "url": {{ share_url | jsonify }},
+    "slug": {{ page.slug | default: "post" | jsonify }},
+    "authorName": {{ site.author.name | default: "Abdul Aziz Zailani" | jsonify }},
+    "authorRole": {{ site.author.role | default: "Site Reliability Engineer / DevOps" | jsonify }},
+    "avatarUrl": {{ site.author.picture | default: "https://avatars.githubusercontent.com/u/15291772?v=4" | jsonify }},
+    "siteHost": {{ site.url | default: "https://abdul-zailani.github.io" | jsonify }},
+    "siteLabel": {{ site.url | default: "https://abdul-zailani.github.io" | remove: "https://" | remove: "http://" | jsonify }},
+    "storyScriptUrl": {{ '/assets/js/story-card.js' | relative_url | jsonify }}
+  }
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const dataEl = document.getElementById("post-share-data");
+    if (!dataEl) return;
+
+    let postData;
+    try {
+      postData = JSON.parse(dataEl.textContent);
+    } catch {
+      return;
+    }
+
+    const shareUrl = window.location.href || postData.url;
+    const shareTitle = postData.title;
+    const shareSummaryText = postData.desc
+      ? `${shareTitle}\n\n${postData.desc}\n\n${shareUrl}`
+      : `${shareTitle}\n\n${shareUrl}`;
+
+    const nativeBtn = document.getElementById("share-trigger-btn");
+    const copySummaryBtn = document.getElementById("copy-summary-btn");
+    const copyLinkBtn = document.getElementById("copy-link-btn");
+    const storyBtn = document.getElementById("download-card-btn");
+
+    function flashLabel(btn, tempLabel) {
+      const span = btn?.querySelector("span");
+      if (!span) return;
+      const orig = span.textContent;
+      span.textContent = tempLabel;
+      btn.classList.add("border-emerald-500", "text-emerald-600", "dark:text-emerald-400");
+      setTimeout(() => {
+        span.textContent = orig;
+        btn.classList.remove("border-emerald-500", "text-emerald-600", "dark:text-emerald-400");
+      }, 1600);
+    }
+
+    async function copyText(text, btn, label) {
+      if (!navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        flashLabel(btn, label);
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+      }
+    }
+
+    if (nativeBtn && navigator.share) {
+      nativeBtn.classList.remove("hidden");
+      nativeBtn.addEventListener("click", async () => {
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: postData.desc ? `${shareTitle}\n\n${postData.desc}` : shareTitle,
+            url: shareUrl
+          });
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            console.warn("Web Share error:", err);
+          }
+        }
+      });
+    }
+
+    copySummaryBtn?.addEventListener("click", () => copyText(shareSummaryText, copySummaryBtn, "Tersalin!"));
+    copyLinkBtn?.addEventListener("click", () => copyText(shareUrl, copyLinkBtn, "Tersalin!"));
+
+    let storyLoaderPromise = null;
+    function loadStoryCardScript() {
+      if (typeof window.generateBlogStoryCard === "function") return Promise.resolve();
+      if (!storyLoaderPromise) {
+        storyLoaderPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = postData.storyScriptUrl;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error("Failed to load story-card.js"));
+          document.body.appendChild(s);
+        });
+      }
+      return storyLoaderPromise;
+    }
+
+    storyBtn?.addEventListener("click", async () => {
+      const span = storyBtn.querySelector("span");
+      const orig = span ? span.textContent : "";
+      storyBtn.style.opacity = "0.7";
+      if (span) span.textContent = "Membuat...";
+      try {
+        await loadStoryCardScript();
+        const imgBlob = await window.generateBlogStoryCard(postData);
+        const fileName = `story-${postData.slug || "article"}.png`;
+        const file = new File([imgBlob], fileName, { type: "image/png" });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: shareTitle,
+            text: `${shareTitle} ${shareUrl}`
+          });
+        } else {
+          const link = document.createElement("a");
+          const blobUrl = URL.createObjectURL(imgBlob);
+          link.href = blobUrl;
+          link.download = fileName;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        }
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          console.error("Story card error:", err);
+        }
+      } finally {
+        storyBtn.style.opacity = "1";
+        if (span) span.textContent = orig;
+      }
+    });
+  });
+</script>
